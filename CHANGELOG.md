@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Changed
+
+- License agreement: the Software includes the applications Licensor distributes (such as Kudos Agent for Revit); a new section on the advertisements their evaluation version shows (what is downloaded, that nothing about you is sent, third-party ads); the trademark sentence excepts them.
+
 ### Fixed
 
 - `Kudos.Agent.Sdk.A2A`: the `a2a_<name>` tools could not be built from the obfuscated package ("Parameter is missing a name") — the tool now comes from a named method that keeps its parameter names; the schema the model sees is unchanged.
