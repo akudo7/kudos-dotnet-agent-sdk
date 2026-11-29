@@ -4,6 +4,8 @@
 
 What you can do depends on the edition of your License Key. The edition is shown in the pane's header and in **⚙ → About this extension** (see [License Key](03-license.md)). The evaluation key is **Pro** for 30 days.
 
+With an evaluation or Basic key, the evaluation version shows a 5-second advertisement over the pane the first time you open it in each Revit session; paid Pro and Unlimited keys show none. The list of advertisements comes from the project's GitHub repository, at most once a day (a plain download — nothing about you or your key is sent).
+
 | | Basic | Pro (and the evaluation) | Unlimited |
 |---|:---:|:---:|:---:|
 | Read the model and answer, tables, past questions, `/compact` | ✓ | ✓ | ✓ |
