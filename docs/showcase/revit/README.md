@@ -2,7 +2,7 @@
 
 An application built on Kudos Agent SDK: an AI agent add-in that runs **inside Autodesk Revit 2027**. This page describes the prototype; the add-in itself is not distributed.
 
-**Demo video:** https://www.youtube.com/watch?v=132ZBmiiJ1g
+**Demo video:** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent inside Revit over A2A
 
 **Documentation:** [User manual](manual/README.md) (with screenshots) · [Installing for evaluation](INSTALL.md) · [Built with Kudos Agent SDK](BUILT-WITH-SDK.md) — which SDK part is behind each feature
 
@@ -12,10 +12,10 @@ An application built on Kudos Agent SDK: an AI agent add-in that runs **inside A
 
 You ask in a chat pane docked in Revit. The agent reads the open model, writes Revit API C# code, runs it inside Revit after you approve it, and answers with a table.
 
-In the demo the request is "How many structural columns are on each level of this model? Answer with a Markdown table.":
+For example, asked "How many structural columns are on each level of this model? Answer with a Markdown table.":
 
 1. The agent reads the model (levels, grids, element counts per category)
-2. It writes C#. The first try uses a property the current Revit API no longer has, fails to compile, and the agent fixes it on its own
+2. It writes C#. When a try uses a property the current Revit API no longer has, it fails to compile and the agent fixes it on its own
 3. Only code that compiles reaches the approval card; the user reads it and presses Approve
 4. The code runs inside Revit and the agent answers with a per-level table
 
