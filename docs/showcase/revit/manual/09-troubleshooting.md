@@ -10,6 +10,7 @@
 | "No model yet — add one in Settings → Models" | Add a model ([Models](04-models.md)) |
 | "… cannot see images — choose a model with image input" when attaching an image | The model in use is text-only. Set an **Image projector** for a local model, or start the llama.cpp server with one and turn on **Image input** ([Models](04-models.md)). PDFs work with any model |
 | The local model does not load (out of GPU memory) | Use a smaller model, a smaller **Context size**, or fewer **GPU layers** — or a llama.cpp server |
+| GPU memory stays full after switching local models | A model that was in use stays loaded until Revit closes — restart Revit after switching to another local model |
 | An answer stops with "Stopped" | You pressed Stop or Esc. Questions you queued are put back in the input |
 | A script failed (✗) | Click the ✗ to let the agent fix its skill ([Fix the Skill](06-fix-the-skill.md)), then ask again in a **New chat** |
 | A model change has no effect | A model change applies from the next **New chat** |
