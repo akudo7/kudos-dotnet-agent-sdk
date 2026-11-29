@@ -1,0 +1,28 @@
+# Built with Kudos Agent SDK
+
+Kudos Agent for Revit is one application of [Kudos Agent SDK](../../../README.md) 1.0.0: the agent loop, the local model, approvals, skills, MCP, A2A, attachments and licensing all come from the SDK; the add-in adds the Revit-specific parts — its tools, the chat pane and Revit's threading. This page maps each feature you see in the [manual](manual/README.md) to the part of the SDK behind it, so you can see what the same SDK gives your own .NET application.
+
+| What you see in Revit | SDK part | Where to read |
+|---|---|---|
+| One conversation per chat, kept as you ask follow-up questions; **New chat** starts another | `AgentSessionBuilder` → `CodingAgentSession`, `RunTurnEventsAsync` | [API — AgentSessionBuilder](../../API.md#agentsessionbuilder), [Sessions](../../SESSIONS.md) |
+| The answer streams in; **Thinking** rows; tool rows with their arguments and results | `AgentEvent` stream (`AgentTextDelta`, `AgentReasoningDelta`, tool events) | [API — AgentEvent](../../API.md#agentevent) |
+| A local model running **inside the Revit process** (GGUF), fast follow-up questions | `Kudos.Agent.Sdk.LlamaSharp` — in-process llama.cpp, incremental KV reuse, MTP speculative decoding | [Models — In-process local models](../../MODELS.md#in-process-local-models-llamacpp), [KV cache](../../KV-CACHE.md) |
+| A llama.cpp server, Claude and other vendors' models in **Settings → Models** | `Kudos.Agent.Sdk.Providers` — `OpenAICompatible`, `Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock`, `Gemini` | [Models — Remote providers](../../MODELS.md#remote-providers) |
+| The agent writes C# and runs it inside Revit; the Revit tools (`revit_model_info`, `revit_find_elements`, `revit_api_lookup` …) | Host tools: `AddTool` / `RemoveTool` (the add-in replaces the built-in `execute_code` with one that runs in Revit's API context), `ITool`, `ToolFunction` | [Tools — Adding, replacing, and removing tools](../../TOOLS.md#adding-replacing-and-removing-tools) |
+| The **approval card** before a script runs; **Ask before running** / bypass mode | Safety gate and approval policies, `UseApprovalHandler` | [Safety — The approval handler contract](../../SAFETY.md#the-approval-handler-contract) |
+| **Skills** (the built-in Revit C# skill, your own skills, on / off); **Fix the skill** saves a rule to your skill | Skills: `SKILL.md`, the skill index and `load_skill` | [Skills guide](../../SKILLS-GUIDE.md) |
+| **MCP** servers in Settings → MCP | MCP client (`mcpServers`) — `mcp_<server>_<tool>` tools | [Tools — MCP integration](../../TOOLS.md#mcp-integration) |
+| **A2A**: another agent (for example on another computer) asks this one | `Kudos.Agent.Sdk.A2A` — `A2AServerHost`, served turns sharing the model with the pane | [A2A — Hosting the server inside a desktop application](../../A2A.md#hosting-the-server-inside-a-desktop-application) |
+| Images and PDFs attached to a question | Attachments, `view_image` | [Attachments](../../ATTACHMENTS.md) |
+| `/compact`, long chats that keep going | Context compression, `CompactAsync` | [Sessions — Context compression](../../SESSIONS.md#context-compression) |
+| The License Key, its edition and last day in **About this extension** | Licensing: keys, levels, concurrent sessions | [Licensing](../../LICENSING.md) |
+| Every conversation recorded (what ran, what was approved) | Rollout recording | [Sessions — Rollout recording](../../SESSIONS.md#rollout-recording) |
+
+## What the add-in itself adds
+
+- The Revit tools and the `execute_code` that runs C# on Revit's API thread, with one transaction per script and roll-back on error
+- The chat pane (WPF), its settings screens and the Markdown rendering of answers
+- The Revit-specific skill (`revit-csharp`) and the Fix the skill flow
+- The editions of the add-in (which SDK features each one turns on)
+
+Everything else is the SDK — the same packages you reference with `dotnet add package Kudos.Agent.Sdk`.
