@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "issued": "2026-11-29T00:00:00Z",
+  "seconds": 5,
+  "items": [
+    {
+      "id": "kudos-sdk",
+      "image": "kudos-sdk.png",
+      "link": "https://github.com/akudo7/kudos-dotnet-agent-sdk",
+      "alt": "Kudos Agent SDK \u2014 put an AI coding agent inside your .NET app",
+      "from": "2026-11-29",
+      "until": "2027-12-31",
+      "weight": 1,
+      "sha256": "b045b1bd1a2eb1faae0a49b7cc8a7514ef69bd37b6df62319fb436c8e9cc3692"
+    }
+  ],
+  "signature": "dpINsO8XxZtc8IE_TGpgAolsWWSUye0GoECX4ESoQ950l-jXNZpQxEoI_N8bDKqmXr-P2v5YLiq0a2Htk82DIA"
+}
