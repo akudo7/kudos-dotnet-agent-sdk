@@ -15,7 +15,7 @@ working program see [QUICK-START.md](QUICK-START.md); for the public types see [
 
 ## Packages and Dependencies
 
-The SDK ships as four NuGet packages (version 0.7.0, each targeting `net10.0`). The split keeps
+The SDK ships as five NuGet packages (version 1.0.0 — `Kudos.Agent.Sdk.A2A` 1.0.0-rc.1 — each targeting `net10.0`). The split keeps
 native runtimes, vendor SDKs and the workflow engine out of the core package: a host references only the packages it uses.
 
 | Package | Contents | Direct dependencies |
@@ -24,7 +24,7 @@ native runtimes, vendor SDKs and the workflow engine out of the core package: a 
 | `Kudos.Agent.Sdk.LlamaSharp` | In-process GGUF models: `LlamaSharpChatClient`, `StatefulLlamaExecutor` (incremental KV-cache reuse, one sequence per conversation with `seqMax` > 1, MTP speculative decoding with `mtp`), `LlamaSharpChatClientProvider` for `ModelType.LlamaCpp`. | `Kudos.Agent.Sdk`, `LLamaSharp` 0.30.0 |
 | `Kudos.Agent.Sdk.Providers` | Remote model APIs through the vendors' official .NET SDKs: `RemoteChatClientProvider` for `Anthropic`, `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock`, `Gemini`. | `Kudos.Agent.Sdk`, `Anthropic` 13.12.0, `AWSSDK.Extensions.Bedrock.MEAI` 4.0.101.8, `Google.GenAI` 2.2.0, `Microsoft.Extensions.AI.OpenAI` 10.11.1 |
 | `Kudos.Agent.Sdk.Workflows` | Multi-agent workflows over sessions: `AgentWorkflows.Concurrent` (fan-out / fan-in) and `Sequential`, a workflow as an `AIAgent` for `AddSubAgent`. | `Kudos.Agent.Sdk`, `Microsoft.Agents.AI.Workflows` 1.28.0 |
-| `Kudos.Agent.Sdk.A2A` (project, not packaged yet — `net10.0`) | A2A client (`A2AToolSource` → `a2a_<name>` tools) and server (`A2AServerHost` + `CodingAgentA2AHandler`) — [A2A.md](A2A.md). | `Kudos.Agent.Sdk`, `Microsoft.Agents.AI.A2A` / `Microsoft.Agents.AI.Hosting.A2A.AspNetCore` 1.28.0-preview.261106.1 (preview), ASP.NET Core shared framework |
+| `Kudos.Agent.Sdk.A2A` (a release candidate — its A2A dependencies are previews) | A2A client (`A2AToolSource` → `a2a_<name>` tools) and server (`A2AServerHost` + `CodingAgentA2AHandler`) — [A2A.md](A2A.md). | `Kudos.Agent.Sdk`, `Microsoft.Agents.AI.A2A` / `Microsoft.Agents.AI.Hosting.A2A.AspNetCore` 1.28.0-preview.261106.1 (preview), ASP.NET Core shared framework |
 
 Notes:
 

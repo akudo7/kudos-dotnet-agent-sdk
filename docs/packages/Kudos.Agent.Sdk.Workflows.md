@@ -1,4 +1,4 @@
-# Kudos.Agent.Sdk.Workflows v0.7.0
+# Kudos.Agent.Sdk.Workflows v1.0.0
 
 **Multi-agent workflows for the Kudos Agent SDK — several coding-agent sessions as one run**
 
@@ -10,7 +10,7 @@
 
 **Kudos.Agent.Sdk.Workflows** runs several [Kudos.Agent.Sdk](Kudos.Agent.Sdk.md) coding-agent sessions as one workflow on Microsoft Agent Framework Workflows (`Microsoft.Agents.AI.Workflows` 1.28.0).
 
-Version 0.x: the API may still change between minor versions.
+Version 1.x: the public API follows semantic versioning — a breaking change comes only with a new major version.
 
 ---
 
@@ -35,7 +35,7 @@ Notes:
 ## Installation
 
 ```bash
-dotnet add package Kudos.Agent.Sdk.Workflows --version 0.7.0
+dotnet add package Kudos.Agent.Sdk.Workflows --version 1.0.0
 ```
 
 **Requirements:** .NET SDK 10 (target `net10.0`).

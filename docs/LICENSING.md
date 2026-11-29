@@ -52,7 +52,7 @@ Host.Cli license status      # the key sessions would use, and where it was foun
 Host.Cli license remove
 ```
 
-or with the OS tools (`security add-generic-password -a kudos-dotnet-agent -s license -w …` on macOS, `secret-tool store … service kudos-dotnet-agent key license` on Linux, `cmdkey /generic:kudos-dotnet-agent/license /user:kudos-dotnet-agent /pass:…` on Windows). `Host.Cli` also takes a key for one run from the environment variable `KUDOS_LICENSE`.
+or with the OS tools on macOS (`security add-generic-password -a kudos-dotnet-agent -s license -w …`) and Linux (`secret-tool store … service kudos-dotnet-agent key license`). On Windows use `Host.Cli license set` or your application's own way of installing a key (`KudosLicensing.Parse(text)`, then `SecretStores.Default.Set(KudosLicensing.SecretStoreKey, text)`): `cmdkey` cannot store a key — it is one line of JSON with quotes and spaces, which `cmdkey /pass:` does not keep. The Windows Credential Manager is written from the user's own desktop session; an SSH session cannot write it. `Host.Cli` also takes a key for one run from the environment variable `KUDOS_LICENSE`.
 
 Bake a key into an application:
 
@@ -81,12 +81,12 @@ Each level includes the one before it.
 
 | Level | Sessions (default `maxConcurrent`) | Allows |
 |---|---|---|
-| `development` | 1 | A model on this machine — the in-process model (`LlamaCpp`) or an OpenAI-compatible server on a loopback address — the built-in tools and skills. **Evaluation keys are this level.** |
-| `professional` | 5 | + remote models (`Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock`, `Gemini`, an `OpenAICompatible` server that is not local) and MCP servers |
-| `enterprise` | 20 | + A2A (the `a2a_<name>` tools and the A2A server) and image / PDF input (attachments and the `view_image` tool) |
+| `development` | 1 | The in-process model (`LlamaCpp`) and OpenAI-compatible servers (`OpenAICompatible`) — on this machine, the local network or a hosted service — the built-in tools and skills |
+| `professional` | 5 | + the model vendors' APIs (`Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock`, `Gemini`) and MCP servers |
+| `enterprise` | 20 | + A2A (the `a2a_<name>` tools and the A2A server) and image / PDF input (attachments and the `view_image` tool). **Evaluation keys are this level** (30 days, 1 session) |
 | `unlimited` | no limit | everything |
 
-A model is remote when `ChatClientFactory.IsRemote(models[0])` says so, or when a client passed to `UseChatClient` reports a non-loopback endpoint through `ChatClientMetadata`. A sub-agent with its own model is checked the same way. Under a level without image input, `view_image` is not offered and a turn with attachments throws `LicenseException`.
+A model needs `professional` when `models[0]` is a vendor type (anything but `LlamaCpp` and `OpenAICompatible`), or when a client passed to `UseChatClient` reports a non-loopback endpoint through `ChatClientMetadata` (such a client does not say what it is). `ChatClientFactory.IsRemote` — whether prompts leave the machine, for the notice to the user — is a separate question: an OpenAI-compatible server on another machine is remote there but needs no more than `development`. A sub-agent with its own model is checked the same way. Under a level without image input, `view_image` is not offered and a turn with attachments throws `LicenseException`.
 
 ---
 

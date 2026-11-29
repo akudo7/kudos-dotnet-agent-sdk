@@ -45,7 +45,7 @@ On the next call `LlamaSharpChatClient` checks (with `IncrementalPlanResolver`) 
 is an extension of the previous one. If it is, it renders only the new messages and decodes
 
 ```
-"\n" + RenderDelta(new user / tool messages) + GenerationPrompt + "\n"
+"\n" + RenderDelta(new user / tool messages) + GenerationPrompt
 ```
 
 on top of the existing cache (`StatefulLlamaExecutor.ContinueAsync`). The rendered prompt looks like this
@@ -104,7 +104,8 @@ is a **full** evaluation.
 
 Messages are compared by a fingerprint of role, text, function calls (name, call id, sorted-JSON arguments),
 function results and the SHA-256 of every image or file they carry (the same position with a different image is a
-changed prompt). Before decoding, the executor also throws `ContextOverflowException` if the prompt
+changed prompt). An assistant message is compared by its visible text — reasoning and tool-call markup removed — so a
+history built from a streamed reply (the model's raw output) matches the client's parsed reply. Before decoding, the executor also throws `ContextOverflowException` if the prompt
 would exceed the loaded `contextSize`, rather than letting native decoding run into the context boundary.
 
 ### Images
@@ -274,7 +275,7 @@ dotnet test tests/Kudos.Agent.Sdk.Tests --filter "FullyQualifiedName~QwenPromptR
 dotnet test tests/Kudos.Agent.Sdk.LlamaSharp.Tests --filter "FullyQualifiedName~IncrementalPlanResolver"
 ```
 
-- `QwenPromptRendererDeltaTests`: the full render ends with `RenderDelta(delta) + GenerationPrompt + "\n"`.
+- `QwenPromptRendererDeltaTests`: the full render ends with `RenderDelta(delta) + GenerationPrompt`.
 - `GoldenTemplateTests`: byte equality with the Jinja chat template.
 - `IncrementalPlanResolverTests`: one test per row of the table in section 3.
 - `QwenPromptRendererSegmentTests`: with images, the full render ends with the delta segments, and a prompt without

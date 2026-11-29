@@ -1,4 +1,4 @@
-# Kudos.Agent.Sdk v0.7.0
+# Kudos.Agent.Sdk v1.0.0
 
 **The core of the Kudos Agent SDK — an AI coding agent inside your .NET application**
 
@@ -12,7 +12,7 @@
 
 The core package contains the agent loop (Microsoft Agent Framework), the built-in tools, the safety gate and approvals, skills (`SKILL.md`), MCP client support, context compaction, loop guards, and the session record (rollout + audit chain). It contains **no model client**: add [Kudos.Agent.Sdk.LlamaSharp](Kudos.Agent.Sdk.LlamaSharp.md) (in-process local models) and/or [Kudos.Agent.Sdk.Providers](Kudos.Agent.Sdk.Providers.md) (remote APIs), or pass any `Microsoft.Extensions.AI` `IChatClient`. For several agents in one run (fan-out / fan-in, pipelines), add [Kudos.Agent.Sdk.Workflows](Kudos.Agent.Sdk.Workflows.md).
 
-Version 0.x: the API may still change between minor versions.
+Version 1.x: the public API follows semantic versioning — a breaking change comes only with a new major version.
 
 ---
 
@@ -62,9 +62,9 @@ Every session checks a License Key, offline, before anything is created (`Licens
 ## Installation
 
 ```bash
-dotnet add package Kudos.Agent.Sdk --version 0.7.0
-dotnet add package Kudos.Agent.Sdk.LlamaSharp --version 0.7.0   # local models (+ one LLamaSharp native backend)
-dotnet add package Kudos.Agent.Sdk.Providers --version 0.7.0    # remote models
+dotnet add package Kudos.Agent.Sdk --version 1.0.0
+dotnet add package Kudos.Agent.Sdk.LlamaSharp --version 1.0.0   # local models (+ one LLamaSharp native backend)
+dotnet add package Kudos.Agent.Sdk.Providers --version 1.0.0    # remote models
 ```
 
 **Requirements:** .NET SDK 10 (target `net10.0`). Every session needs a License Key (Evaluation or commercial): install it with `Host.Cli license set`, or add `.UseLicense(licenseText)` to the builder.

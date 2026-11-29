@@ -79,6 +79,7 @@ milliseconds).
 |---|---|---|
 | `session-start` | `sessionId`, `task`, `config` | When the session is built (again on every resume). |
 | `user-input` | `content`, `attachments` | Live, at the start of a turn. `attachments` (only when files were attached) lists references, never the content: `path` (work-directory relative), `mediaType`, `sha256`, `bytes`, `name`, `width` / `height` (images), `referenceOnly` (a PDF the model could not read — only its path was sent). See [ATTACHMENTS.md](ATTACHMENTS.md). |
+| `steer-input` | `content` | Live, when a steer (`Steering.Enqueue`) is added to a model call. Steers are one-shot and not part of the chat history, so resume does not replay them. |
 | `model-item` | `role`, `content` | At turn end: each assistant message with visible text (protocol tags stripped). |
 | `tool-call` | `name`, `args` | At turn end: each tool call of the turn. |
 | `tool-result` | `name`, `content`, `isError`, `attachments` | At turn end: each tool result. `isError` is true for a `{"ok": false, ...}` result. A result with images (`view_image`, host tools) records its text in `content` and the images as `attachments` references. |
@@ -96,8 +97,8 @@ milliseconds).
 | `workflow-end` | `workflow`, `runId`, `status` (`ok` / `partial` / `failed` / `cancelled`), `durationMs`, `missing`, `error` | Live, when the run ended. |
 | `a2a-call` | `agent`, `url`, `contextId`, `taskId`, `state` (`completed` / `input-required` / `failed` / `rejected` / `canceled` / `auth-required` / `message` / `denied` / `error`), `query` (2 000 characters), `chars`, `durationMs`, `error` | The session called a remote A2A agent through `a2a_<name>` ([A2A.md](A2A.md)). |
 | `a2a-task` | `taskId`, `contextId`, `state` (`submitted` / `working` / `input-required` / `completed` / `failed` / `canceled`), `requester` (`bearer` / `none`), `remote`, `depth`, `detail` | A state change of a task this session serves over A2A ([A2A.md](A2A.md)). |
-| `approval` | `tool`, `decision`, `reason` | Part of the schema and read on resume; the SDK does not write it in 0.7.0. |
-| `premature-termination` | `reason`, `autoRetry` | Part of the schema; the SDK does not write it in 0.7.0. |
+| `approval` | `tool`, `decision`, `reason` | Part of the schema and read on resume; the SDK does not write it in 1.0.0. |
+| `premature-termination` | `reason`, `autoRetry` | Part of the schema; the SDK does not write it in 1.0.0. |
 
 The MSAF tool loop is internal, so model and tool messages are not seen live. The session replays them
 from the difference between the history before and after the turn. Their `timestamp` is therefore the time
@@ -211,7 +212,7 @@ Effective window = `max(modelContextWindow - overheadTokens, 1)`. With the defau
 | `handoff` | yes | registered | size + directive | included |
 | `backstop` | yes | not registered | size only | removed |
 
-In 0.7.0 `handoff` behaves exactly like `autonomous`; only `backstop` changes behaviour.
+In 1.0.0 `handoff` behaves exactly like `autonomous`; only `backstop` changes behaviour.
 
 ### Triggers
 
@@ -404,7 +405,7 @@ budget resets at each new turn.
 
 - `payload_hash` = SHA-256 of the canonical JSON (RFC 8785: sorted keys, no whitespace) of the rollout line.
 - `prev_hash` links to the previous entry (genesis = 64 zeros); `hash` covers the entry itself.
-- `channel`: `intent` (`session-start`, `user-input`), `reasoning` (`model-item`), `action` (`tool-call`,
+- `channel`: `intent` (`session-start`, `user-input`, `steer-input`), `reasoning` (`model-item`), `action` (`tool-call`,
   `tool-result`, `approval`, `safety-decision`, `human-intervention`), `meta` (everything else).
 
 On construction the chain is checked against the rollout and fails closed:

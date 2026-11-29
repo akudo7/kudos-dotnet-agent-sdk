@@ -10,7 +10,7 @@
 
 ## Installation
 
-The SDK ships as four NuGet packages (version `0.7.0`, target `net10.0`):
+The SDK ships as five NuGet packages (version `1.0.0` — `Kudos.Agent.Sdk.A2A` `1.0.0-rc.1` — target `net10.0`):
 
 | Package | Contents | When you need it |
 |---|---|---|
@@ -18,6 +18,7 @@ The SDK ships as four NuGet packages (version `0.7.0`, target `net10.0`):
 | `Kudos.Agent.Sdk.LlamaSharp` | In-process local models (LLamaSharp / llama.cpp GGUF) — model type `LlamaCpp` | Local models |
 | `Kudos.Agent.Sdk.Providers` | Remote APIs — model types `Anthropic`, `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock`, `Gemini` | Remote models |
 | `Kudos.Agent.Sdk.Workflows` | Multi-agent workflows on Microsoft Agent Framework Workflows — sessions in parallel (fan-out / fan-in) or in sequence | Several agents in one run |
+| `Kudos.Agent.Sdk.A2A` | Agent2Agent — remote agents as `a2a_<name>` tools, a session served over A2A. A release candidate (`1.0.0-rc.1`): its A2A dependencies are previews | Talking to other agents |
 
 The core package contains **no model client**. Add one or both provider packages, or pass any `Microsoft.Extensions.AI` `IChatClient` of your own.
 
@@ -27,7 +28,7 @@ The packages are **not on nuget.org**. They are provided to evaluation and comme
 
 ```bash
 mkdir -p ~/.nuget/local-feeds/kudos-agent-sdk
-cp Kudos.Agent.Sdk*.0.7.0.nupkg ~/.nuget/local-feeds/kudos-agent-sdk/
+cp Kudos.Agent.Sdk*.1.0.0.nupkg ~/.nuget/local-feeds/kudos-agent-sdk/
 ```
 
 **2. Register the feed** — either globally:
@@ -50,10 +51,10 @@ or per solution, with a `nuget.config` next to your `.sln`:
 **3. Reference the packages** from your application:
 
 ```bash
-dotnet add package Kudos.Agent.Sdk --version 0.7.0
-dotnet add package Kudos.Agent.Sdk.Providers --version 0.7.0     # remote models
-dotnet add package Kudos.Agent.Sdk.LlamaSharp --version 0.7.0    # local models
-dotnet add package Kudos.Agent.Sdk.Workflows --version 0.7.0     # multi-agent workflows (optional)
+dotnet add package Kudos.Agent.Sdk --version 1.0.0
+dotnet add package Kudos.Agent.Sdk.Providers --version 1.0.0     # remote models
+dotnet add package Kudos.Agent.Sdk.LlamaSharp --version 1.0.0    # local models
+dotnet add package Kudos.Agent.Sdk.Workflows --version 1.0.0     # multi-agent workflows (optional)
 dotnet add package LLamaSharp.Backend.Cpu --version 0.30.0        # ...plus ONE native backend (see below)
 ```
 
