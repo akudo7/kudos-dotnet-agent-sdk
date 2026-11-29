@@ -55,6 +55,8 @@ The add-in starts without a model ("No model yet — add one in Settings → Mod
 2. Type: **Local model (GGUF, runs in Revit)**. **Model file (.gguf)**: the full path of the file.
 3. **Save**, then **Use** next to it in the list.
 
+A larger **Context size** needs more GPU memory: the 27B model with a 248K context uses about 38 GB, on two 24 GB GPUs.
+
 **B. A llama.cpp server**
 
 1. Start `llama-server` with your model (for example `llama-server -m <model>.gguf --host 127.0.0.1 --port 8080 -c 65536 -ngl 999 --jinja`).
@@ -89,6 +91,7 @@ Your settings, skills and history stay in `%LocalAppData%\Kudos\RevitAgent`, and
 | No **Coding Agent** panel in Revit | You may have chosen *Do Not Load*: run `Install.cmd` again and choose **Always Load** at the next start |
 | "Not installed — …" when installing the key | The key has ended: download the current `kudos-evaluation.license` from the latest release |
 | The local model does not load (out of GPU memory) | Use a smaller model, a smaller context, or fewer GPU layers in the model's settings — or a llama.cpp server |
+| GPU memory stays full after switching local models | A model that was in use stays loaded until Revit closes — restart Revit after switching to another local model |
 | Anything else | The add-in's log is `%LocalAppData%\Kudos\RevitAgent\addin.log` |
 
 ## Third-Party Software

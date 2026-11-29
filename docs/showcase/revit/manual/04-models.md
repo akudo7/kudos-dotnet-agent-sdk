@@ -17,7 +17,7 @@ Open **⚙ → Models**. The list is empty at first.
 
 ## A. A local model (runs inside Revit)
 
-The model runs inside the Revit process: nothing about your model leaves the computer. A 27B model needs an NVIDIA GPU with about 24 GB of memory; a small model also runs on the CPU (set **GPU layers** to 0).
+The model runs inside the Revit process: nothing about your model leaves the computer. A 27B model needs an NVIDIA GPU with about 24 GB of memory; a small model also runs on the CPU (set **GPU layers** to 0). A larger **Context size** needs more GPU memory: the 27B model with a 248K context uses about 38 GB, on two 24 GB GPUs.
 
 ![Add model: a local GGUF model](images/models-add-local.png)
 
