@@ -16,7 +16,7 @@ Kudos Agent adds a **Coding Agent** panel to Revit's **Add-Ins** tab and a **Kud
 
 ## The pane
 
-In the evaluation version, the pane first shows a 5-second advertisement each time Revit starts (see [Editions](08-editions.md)).
+In the evaluation version, the pane first shows an advertisement in each Revit session; close it after 5 seconds to use the pane (see [Editions](08-editions.md)).
 
 ![The pane after a first answer](images/pane-overview.png)
 

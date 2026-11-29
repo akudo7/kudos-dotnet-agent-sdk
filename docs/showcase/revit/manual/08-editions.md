@@ -4,7 +4,7 @@
 
 What you can do depends on the edition of your License Key. The edition is shown in the pane's header and in **⚙ → About this extension** (see [License Key](03-license.md)). The evaluation key is **Pro** for 30 days.
 
-With the evaluation key, the evaluation version shows a 5-second advertisement over the pane the first time you open it in each Revit session; commercial keys (Basic, Pro and Unlimited) show none. The list of advertisements comes from the project's GitHub repository, at most once a day (a plain download — nothing about you or your key is sent).
+With the evaluation key, or before a key is installed, the evaluation version shows an advertisement over the pane the first time you open it in each Revit session; after 5 seconds a **Close** button appears, and the pane can be used once you close the advertisement. Commercial keys (Basic, Pro and Unlimited) show none. The list of advertisements comes from the project's GitHub repository, at most once a day (a plain download — nothing about you or your key is sent).
 
 | | Basic | Pro (and the evaluation) | Unlimited |
 |---|:---:|:---:|:---:|

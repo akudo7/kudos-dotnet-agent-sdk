@@ -7,7 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Changed
 
-- License agreement: the Software includes the applications Licensor distributes (such as Kudos Agent for Revit); a new section on the advertisements their evaluation version shows (what is downloaded, that nothing about you is sent, third-party ads); the trademark sentence excepts them.
+- License agreement: the Software includes the applications Licensor distributes (such as Kudos Agent for Revit); a new section on the advertisement their evaluation version shows (when, what is downloaded, that nothing about you is sent, third-party ads).
 
 ### Fixed
 
