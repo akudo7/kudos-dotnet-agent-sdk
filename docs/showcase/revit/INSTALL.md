@@ -35,7 +35,7 @@ From the [Releases page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releas
 2. If Revit asks whether to load the add-in (it is not signed), choose **Always Load**.
 3. On the **Add-Ins** tab, the **Coding Agent** panel has a **kudos** button: it opens the **Kudos Agent** pane.
 
-The evaluation version shows a 5-second advertisement over the pane the first time you open it in each Revit session (with the evaluation License Key). Its list of advertisements comes from the project's GitHub repository, at most once a day — a plain download; nothing about you or your key is sent.
+The evaluation version shows an advertisement over the pane the first time you open it in each Revit session (with the evaluation License Key, or before a key is installed). After 5 seconds a **Close** button appears; close the advertisement to use the pane. Its list of advertisements comes from the project's GitHub repository, at most once a day — a plain download; nothing about you or your key is sent.
 
 ## 5. Install the License Key
 
