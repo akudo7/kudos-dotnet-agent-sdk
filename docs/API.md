@@ -1,6 +1,6 @@
 # API Reference
 
-This page covers the consumer path: build a session, run turns, handle events and approvals, create model clients, and plug in tools. Every type listed here is public in `Kudos.Agent.Sdk` 0.7.0 unless another package is named. The packages expose more public types (prompt rendering, rollout replay, guards, compaction internals, individual built-in tools); they are lower-level building blocks and are not needed to embed the agent.
+This page covers the consumer path: build a session, run turns, handle events and approvals, create model clients, and plug in tools. Every type listed here is public in `Kudos.Agent.Sdk` 1.0.0 unless another package is named. The packages expose more public types (prompt rendering, rollout replay, guards, compaction internals, individual built-in tools); they are lower-level building blocks and are not needed to embed the agent.
 
 | Namespace | Package | Main types |
 |---|---|---|
@@ -137,7 +137,7 @@ var response = await session.RunTurnAsync("Which parts are labelled in this draw
 | `AttachmentStore Attachments { get; }` | The session's attachment store (`work/attachments/`, limits from `attachments`). Import files here for the attachment overloads. |
 | `IReadOnlySet<string> InputModalities { get; }` | What the session's model takes: `text` plus `image` / `pdf` (`models[].config.inputModalities` or the provider default). |
 | `Task<CompactionEvent?> CompactAsync(string? instructions = null, CancellationToken cancellationToken = default)` | Compacts the conversation now, between turns (a `/compact` command): everything before the latest turn becomes a summary, recorded as a `compaction` event with `trigger: "manual"` and returned (`TokensBefore` / `TokensAfter`); null when there is nothing to compact (one turn only, or the summary would not be smaller). `instructions`: what the summary should keep. Runs even when `contextCompression.enabled` is false. Never resets the conversation: `InvalidOperationException` during a turn or when the summary cannot be written; cancelling leaves the history unchanged. See [SESSIONS.md](SESSIONS.md#manual-compaction). |
-| `SteeringChatClient Steering { get; }` | Mid-turn input: `Steering.Enqueue(string text)` queues a user message that is added to the next model call (one-shot). `Steering.PendingCount` is the number not yet sent. |
+| `SteeringChatClient Steering { get; }` | Mid-turn input: `Steering.Enqueue(string text)` queues a user message that is added to the next model call (one-shot) and recorded as a `steer-input` event when it is. `Steering.PendingCount` is the number not yet sent. A steer queued after the turn's last model call (or before a cancelled turn ended) goes with the next turn's first call; `Steering.TakePending()` removes and returns those instead — for example to give them back to the user after a cancel. |
 | `void RecordInterrupted(string reason)` | Records a turn interruption (for example on process signal) and sets the status to `interrupted`. |
 | `object? ExclusiveModel { get; }` | What this session shares with the sessions it must take turns with on an in-process `LlamaCpp` model; `null` otherwise. With `seqMax` 1 it is the model client; with `seqMax` > 1 it is the model and the session's slot. Sessions whose values are equal (`Equals`) take turns — see **Model sharing** under [Sub-agents](#sub-agents). |
 | `RolloutRecorder Recorder { get; }` | The session's rollout recorder. Its `Recorded` event (`Action<RolloutEvent>`) fires for every recorded event. See [SESSIONS.md](SESSIONS.md). |
@@ -155,17 +155,19 @@ Produced by `CodingAgentSession.RunTurnEventsAsync`. All subtypes are sealed rec
 
 | Event | Properties | Meaning |
 |---|---|---|
-| `AgentTextDelta` | `string Text` | A piece of the assistant's visible answer. |
-| `AgentReasoningDelta` | `string Text` | A piece of the model's reasoning (models that expose it). |
+| `AgentTextDelta` | `string Text` | A piece of the assistant's answer as the model streams it (tool-call markup included — `FinalText` is the clean answer). Reasoning a client marks in its text is not in it (see `StreamedText` below). |
+| `AgentReasoningDelta` | `string Text` | A piece of the model's reasoning: `TextReasoningContent` of models that expose it, and the reasoning the in-process model writes into its text (its reasoning block, without the tags). |
 | `AgentToolCallStarted` | `string CallId`, `string Name`, `IDictionary<string, object?>? Arguments` | The model requested a tool call — before approval and execution. |
 | `AgentToolCallCompleted` | `string CallId`, `object? Result` | The tool call finished; `Result` is what the model sees (usually the `ToolResult` JSON, possibly followed by a context-usage note; for a result with images, an `IList<AIContent>` of a `TextContent` followed by `DataContent` items). |
 | `AgentCompacted` | `CompactionEvent Compaction` | The context was compacted (automatic backstop or the model's `compress_context`). |
 | `AgentGuardTriggered` | `GuardEvent Guard` | A turn-level guard fired (repeat breaker, argument size, single-writer, …). |
 | `AgentSubAgentStarted` | `string Agent`, `string ChildSessionId` | A sub-agent call started. `Agent` is the sub-agent path (`reviewer`, nested `reviewer/checker`). The child's own text is not part of this stream. |
 | `AgentSubAgentCompleted` | `string Agent`, `string ChildSessionId`, `string Status` | A sub-agent call ended; `Status` is a `SubAgentStatus` value. |
-| `AgentTurnCompleted` | `string? FinalText` | The turn finished; `FinalText` is the last assistant message. |
+| `AgentTurnCompleted` | `string? FinalText` | The turn finished; `FinalText` is the visible text of the last assistant message — protocol tags (a reasoning block, tool-call markup) removed, as the rollout's `model-item` records it. `AgentTextDelta` streams the model's output as it comes, apart from marked reasoning. |
 | `AgentTurnFailed` | `string Message` | The turn failed (recorded as an error, status `error`). |
 | `AgentTurnCancelled` | — | The host cancelled the turn (recorded as `turn-interrupted`, status `interrupted`). |
+
+**Reasoning in the text stream (`StreamedText`).** A model that writes its reasoning into its text — the in-process model does: its output starts inside a reasoning block that the prompt opened — does not produce `TextReasoningContent`. Its client marks those pieces instead: `TextContent.AdditionalProperties[StreamedText.KindKey]` is `StreamedText.Reasoning` (the reasoning) or `StreamedText.Markup` (the tag that closes it). The text is not changed, so the history built from the stream still holds the model's raw output (the in-process model's cache depends on it). `RunTurnEventsAsync` turns `Reasoning` into `AgentReasoningDelta`, leaves `Markup` out and keeps unmarked text as `AgentTextDelta`; `RunTurnStreamingAsync` passes the marked contents through as they are. A custom `IChatClient` can mark its own text with `StreamedText.Create(text, kind)`; `StreamedText.KindOf(content)` reads the mark. A host that hides reasoning shows only `AgentTextDelta`; one that shows it renders `AgentReasoningDelta` separately.
 
 ### Sub-agents
 

@@ -5,7 +5,7 @@ The agent can talk to other agents over the [A2A protocol](https://a2a-protocol.
 - **Client** — remote A2A agents become tools of a session: `a2a_<name>`.
 - **Server** — a coding-agent session is exposed over A2A, so other agents can send it work.
 
-Both live in the project `src/Kudos.Agent.Sdk.A2A` (namespace `Kudos.Agent.A2A`, target `net10.0`). It is **not published as a NuGet package yet**: its dependencies are preview releases (`Microsoft.Agents.AI.A2A` / `Microsoft.Agents.AI.Hosting.A2A.AspNetCore` `1.28.0-preview.261106.1`, `A2A` `1.0.0-preview4`), and the server needs the ASP.NET Core shared framework (`Microsoft.AspNetCore.App`). The core `Kudos.Agent.Sdk` package has no A2A dependency — it only carries the config section, the record types and the MCP connection sharing that A2A uses.
+Both live in the package `Kudos.Agent.Sdk.A2A` (namespace `Kudos.Agent.A2A`, target `net10.0` — [package README](packages/Kudos.Agent.Sdk.A2A.md)). It is a **release candidate** — a prerelease of the SDK's version (`1.0.0-rc.1`) — because its dependencies are preview releases (`Microsoft.Agents.AI.A2A` / `Microsoft.Agents.AI.Hosting.A2A.AspNetCore` `1.28.0-preview.261106.1`, `A2A` `1.0.0-preview4`), and the server needs the ASP.NET Core shared framework (`Microsoft.AspNetCore.App`). The core `Kudos.Agent.Sdk` package has no A2A dependency — it only carries the config section, the record types and the MCP connection sharing that A2A uses.
 
 Everything is off by default: nothing is sent or served unless the `a2a` config section says so ([CONFIGURATION.md](CONFIGURATION.md#10-a2a)).
 
@@ -114,9 +114,11 @@ await using var server = await A2AServerHost.StartAsync(new A2AServerHostOptions
 | Tasks | One message = one turn = one task: `submitted → working → (input-required) → completed / failed / canceled`. The final answer is an artifact named `result` (text). |
 | Streaming | `message:stream` sends a `working` update per tool call (`tool: <name>` — the arguments are not sent), then the artifact and the final state. |
 | Tools | Exactly the tools of a batch / REPL session built the same way: the built-in tools (`execute_code`, `bash_command`, file tools, search, todos, `load_skill`, `compress_context`), `mcp_*` from the shared connection (one server process for all conversations; approvals and records go to each conversation's session), and `a2a_*` if you add them (see call depth). |
-| Approvals | `approval` = `local`: `LocalApproval` (the CLI asks on its terminal; without a handler everything is denied). `requester`: the task stops in `input-required` with the question — for `execute_code` the full code — and the caller's next message on the same task answers it (`yes` / `y` / `approve` / `allow` / `ok` approve, anything else denies). `reject`: every operation that needs approval is denied (read-only and auto-allowed operations still run). An approval not answered within `approvalTimeoutMinutes` is denied; the model sees the denial and the turn goes on. |
+| Approvals | `approval` = `local`: `LocalApproval` (the CLI asks on its terminal; without a handler everything is denied), or `LocalApprovalWithCancellation` (used instead when set) whose token is cancelled when the task is cancelled — withdraw the prompt then. A cancelled task stops waiting for the local answer either way: the operation is denied and the turn ends. `requester`: the task stops in `input-required` with the question — for `execute_code` the full code — and the caller's next message on the same task answers it (`yes` / `y` / `approve` / `allow` / `ok` approve, anything else denies). `reject`: every operation that needs approval is denied (read-only and auto-allowed operations still run). An approval not answered within `approvalTimeoutMinutes` is denied; the model sees the denial and the turn goes on. |
 | Cancel | `tasks/cancel` stops the turn (recorded as `turn-interrupted`) and the task ends `canceled`. A requester that disconnects while a turn is working cancels it too. |
 | Concurrency | At most `maxConcurrentTasks` turns at a time (more wait as `submitted`), one turn per conversation. |
+| Host turn order | Optional `AcquireTurnAsync(turn, ct)`: called before each served turn runs; the turn starts when it returns a lease, and the lease is disposed when the turn ends. Use it to run served turns one at a time with the host's own work — for example one in-process model shared with a user interface. The task stays `working` while it waits; cancelling the task stops the wait. |
+| Following turns | Optional `TurnObserver` (an `A2ATurnObserver`): `TurnStarted(turn)`, `TurnEvent(turn, event)` for every `AgentEvent` of the turn, `TurnEnded(turn, state, detail)` — for example to show served conversations in the host's UI. `A2ATurn` carries the context, task, session id and request text. Called on the turn's thread; an exception is logged and ignored. |
 | Call depth | Requests carry the metadata key `kudos.a2a.depth` (hops so far; `a2a_*` tools send their session's depth + 1). A request deeper than `maxCallDepth` is rejected — this stops agents calling each other in a loop. Pass `request.Depth` to `A2AToolSource.AddTo(builder, request.Depth)` when served sessions get `a2a_*` tools. |
 | Authentication | With `token`, every request needs `Authorization: Bearer <token>` (fixed-time comparison, `401` otherwise); the card at `/.well-known/agent-card.json` stays public and declares the bearer scheme. Without a token the server only listens on loopback (validation). Plain HTTP — keep it on loopback or a trusted network. |
 | Card | Name and description from `a2a.server.card`, `text` in and out, streaming, the interfaces, and the skills index as `skills`. MCP tools are not listed. |
@@ -129,6 +131,19 @@ await using var server = await A2AServerHost.StartAsync(new A2AServerHostOptions
 - Use `reject` for unattended servers: only read-only work and auto-allowed operations run.
 - Keep `listen` on `127.0.0.1`; on a LAN set a `token` from an environment variable.
 
+### Hosting the server inside a desktop application
+
+Checked with an add-in of a .NET 10 desktop application that hosts the agent in its own process (a UI pane with an
+in-process model):
+
+- Kestrel and the A2A hosting load from the machine's ASP.NET Core shared framework (`Microsoft.AspNetCore.App` of the
+  running .NET); no assembly resolver or copy of ASP.NET Core in the add-in folder was needed there. A host whose machine
+  lacks that framework gets the load error from `StartAsync` — report it instead of failing silently.
+- Start and stop the server on the thread pool, never by waiting on the UI thread: `DisposeAsync` waited for on a
+  WinForms / WPF UI thread (`.Wait()`) never finished — its continuations need that thread.
+- To share one in-process model and one turn at a time with the UI, take the host's own turn lock in `AcquireTurnAsync`
+  and show the served turns through `TurnObserver`; ask approvals in the UI with `LocalApprovalWithCancellation`.
+
 ---
 
 ## Limits
@@ -136,7 +151,6 @@ await using var server = await A2AServerHost.StartAsync(new A2AServerHostOptions
 - Only text parts are read and returned (no files or data parts).
 - A task waiting for an answer lives in memory: a restarted server cannot continue it (the conversation can continue with a new message).
 - Push notifications, the extended agent card and gRPC are not offered.
-- Running the server inside a product process (Revit / Inventor / 3ds Max) is not verified yet.
 
 ---
 

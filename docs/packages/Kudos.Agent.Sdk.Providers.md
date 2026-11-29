@@ -1,4 +1,4 @@
-# Kudos.Agent.Sdk.Providers v0.7.0
+# Kudos.Agent.Sdk.Providers v1.0.0
 
 **Remote model APIs for the Kudos Agent SDK — each through its vendor's official .NET SDK**
 
@@ -10,7 +10,7 @@
 
 **Kudos.Agent.Sdk.Providers** connects [Kudos.Agent.Sdk](Kudos.Agent.Sdk.md) to remote model APIs, each through its vendor's official .NET SDK behind `Microsoft.Extensions.AI` `IChatClient`.
 
-Version 0.x: the API may still change between minor versions.
+Version 1.x: the public API follows semantic versioning — a breaking change comes only with a new major version.
 
 ---
 
@@ -36,7 +36,7 @@ Notes:
 ## Installation
 
 ```bash
-dotnet add package Kudos.Agent.Sdk.Providers --version 0.7.0
+dotnet add package Kudos.Agent.Sdk.Providers --version 1.0.0
 ```
 
 **Requirements:** .NET SDK 10 (target `net10.0`). Remote models need a License Key of level `professional` or higher ([LICENSING.md](../LICENSING.md)).

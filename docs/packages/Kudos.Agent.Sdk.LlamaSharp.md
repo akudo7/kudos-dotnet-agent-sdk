@@ -1,4 +1,4 @@
-# Kudos.Agent.Sdk.LlamaSharp v0.7.0
+# Kudos.Agent.Sdk.LlamaSharp v1.0.0
 
 **In-process local models for the Kudos Agent SDK — prompts and files never leave the machine**
 
@@ -12,7 +12,7 @@
 
 It adds the `LlamaCpp` model type: a GGUF model with a Qwen-style tool-call protocol layer and incremental KV-cache reuse across turns (only the new part of the conversation is decoded each turn).
 
-Version 0.x: the API may still change between minor versions.
+Version 1.x: the public API follows semantic versioning — a breaking change comes only with a new major version.
 
 ---
 
@@ -37,7 +37,7 @@ Notes:
 Reference this package **and one LLamaSharp native backend** of your choice — this package does not pick one for you:
 
 ```bash
-dotnet add package Kudos.Agent.Sdk.LlamaSharp --version 0.7.0
+dotnet add package Kudos.Agent.Sdk.LlamaSharp --version 1.0.0
 dotnet add package LLamaSharp.Backend.Cpu --version 0.30.0       # CPU only
 # or: LLamaSharp.Backend.Cuda12 / LLamaSharp.Backend.Cuda13       # NVIDIA GPU
 ```

@@ -22,6 +22,7 @@ In the demo the request is "How many structural columns are on each level of thi
 - **The LLM runs inside the Revit process** (local model — the model data is not sent anywhere)
 - **Every script runs only after the user approves it**; code that changes the model runs in one transaction and is rolled back on error
 - **Runaway scripts are stopped** (infinite loops, deep recursion) so Revit does not crash
+- **The agent checks the Revit API on the computer before writing code**: types, members and their documentation, from the Revit installed there, with no approval needed
 - **Answers render as Markdown** in the pane — tables with copy as Markdown / Excel
 - The agent can look at the active view as an image (for models that accept images)
 
@@ -32,6 +33,7 @@ In the demo the request is "How many structural columns are on each level of thi
 - **Images and PDF**: attach with the 📎 button or drop files on the pane; thumbnails show above the input (✕ removes one) and in the question. Images go to models that accept them; a PDF is given to the agent by its path
 - **Slash commands**: `/new` (new conversation), `/compact [focus]` (summarize the conversation so far to free context), `/settings`, `/skills`, `/help`
 - **Under the input**: the model in use and the tokens of the conversation
+- **Fix the skill**: a failed script's ✗ is a button. The agent proposes a rule from the script that then ran, or from the API it looks up and proves with a read-only check; once you approve it, it is saved to your own skill and the ✗ turns ✅. An answer reached after failed scripts is marked, so you can ask again
 - **Approvals**: an approval card shows the full code before it runs. A bypass mode (shown in a warning colour) grants every approval without asking, for a trusted session
 
 ## Settings
@@ -41,6 +43,9 @@ In the demo the request is "How many structural columns are on each level of thi
 - **Skills**: the bundled Revit C# skill plus your own skills, each on or off (editing a bundled skill saves your own copy)
 - **MCP**: your MCP servers (add, edit, test, on / off)
 - **Agent**: conversation compression (when and how much to keep), loop guards, attachment limits and the script time limit — defaults follow the selected model
+- **A2A**: let another agent (for example Claude Code on another computer, through an ssh tunnel) ask this agent over A2A. Off by default and on `127.0.0.1` only; its conversations show in the pane one at a time with yours, and its scripts wait for approval there like yours (Enterprise license)
+- **Editions**: Basic (read the model and answer, the in-process model and OpenAI-compatible servers), Pro (changing the model, images, Fix the skill, skills, bypass, Claude and the other vendors' models, MCP) and Unlimited (A2A too) — set by the License Key; what an edition lacks stays visible with the edition it needs
+- **About this extension**: the product, its versions and copyright, the license agreement, and the License Key in use — its last day and days left; the header warns from 30 days before it. Install key… checks a key and keeps it in the Windows Credential Manager of your Windows user
 
 ## What the SDK Provides
 
@@ -49,7 +54,7 @@ The add-in passes Revit-specific tools (reading the model, running C#, placing a
 ## Demo Setup
 
 - Autodesk Revit 2027, sample model "Snowdon Towers Sample Structural" (not saved)
-- Kudos Agent SDK 0.7.0
+- Kudos Agent SDK 1.0.0
 - Qwen3.8 27B (4-bit GGUF) through LLaMASharp / llama.cpp (CUDA) on 2 × NVIDIA GeForce RTX 3090
 - .NET 10, C# scripting with Roslyn, Microsoft Agent Framework
 

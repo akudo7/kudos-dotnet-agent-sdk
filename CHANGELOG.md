@@ -5,6 +5,34 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Fixed
+
+- `Kudos.Agent.Sdk.A2A`: the `a2a_<name>` tools could not be built from the obfuscated package ("Parameter is missing a name") — the tool now comes from a named method that keeps its parameter names; the schema the model sees is unchanged.
+
+## [1.0.0] - 2026-11-28
+
+### Added
+
+- `Kudos.Agent.Sdk.A2A` is a package (a release candidate, `1.0.0-rc.1`: its A2A dependencies are previews), obfuscated and integrity-stamped like the other packages ([package README](docs/packages/Kudos.Agent.Sdk.A2A.md)).
+- `Steering.TakePending()` returns and removes the steers not yet sent, and every steer is recorded as a `steer-input` rollout event (audit channel `intent`) when the model receives it — steers were missing from the record ([events](docs/SESSIONS.md), [API](docs/API.md)).
+- A2A server: `LocalApprovalWithCancellation` (the task's cancellation withdraws the host's prompt); a docs section on hosting the server inside a desktop application ([A2A](docs/A2A.md#hosting-the-server-inside-a-desktop-application)).
+- `StreamedText`: a model client marks reasoning (and its closing tag) in its streamed text without changing it; `RunTurnEventsAsync` streams marked reasoning as `AgentReasoningDelta` ([API](docs/API.md#agentevent)).
+- A2A server (`Kudos.Agent.Sdk.A2A`): optional `A2AServerHostOptions.AcquireTurnAsync` (served turns wait for the host's lease) and `TurnObserver` (turn started / events / ended) for hosts that share one model with a UI ([A2A](docs/A2A.md#how-a-request-is-served)).
+
+### Changed
+
+- Version 1.0.0: the public API follows semantic versioning from here on (a breaking change only with a new major version).
+- License levels: an OpenAI-compatible server needs only `development`, wherever it runs; `professional` is for the model vendors' APIs (`Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock`, `Gemini`). Evaluation keys are `enterprise` for 30 days ([licensing](docs/LICENSING.md)).
+- `RunTurnEventsAsync` with the in-process model: its reasoning block streams as `AgentReasoningDelta` instead of inside `AgentTextDelta` (as remote models' reasoning); the history and the cache are unchanged ([API](docs/API.md#agentevent)).
+
+### Fixed
+
+- Docs (`LICENSING.md`): on Windows a License Key cannot be stored with `cmdkey` (quotes and spaces are lost) — use `Host.Cli license set` or the application's own installer; the Credential Manager is written from the desktop session, not over SSH.
+- In-process model, streaming: every call after a tool result re-processed the whole conversation (the history holds the raw reply, the cache check compared it with the parsed one); now only the new messages are decoded ([KV cache](docs/KV-CACHE.md)).
+- The in-process model did not reason: the prompt ended with an extra newline after the reasoning block's opening tag (how the non-thinking prompt starts), so the model closed the block at once. The prompt now ends as the model's own template renders it ([KV cache](docs/KV-CACHE.md)).
+- `AgentTurnCompleted.FinalText` is the visible text, as the rollout's `model-item`: with the in-process model it could start with a reasoning block's closing tag (also in A2A answers) ([API](docs/API.md)).
+- A2A server: a task cancelled while an operation waited for the local approval kept waiting (up to `approvalTimeoutMinutes`, the cancel request up to 30 s); the operation is now denied and the turn ends at once ([A2A](docs/A2A.md)).
+
 ## [0.7.0] - 2026-11-28
 
 ### Added

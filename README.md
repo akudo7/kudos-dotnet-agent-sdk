@@ -1,12 +1,12 @@
-# Kudos Agent SDK v0.7.0
+# Kudos Agent SDK v1.0.0
 
 **Embed an AI coding agent *inside* your .NET application — it writes and runs code against your product's API, with a local model in your own process, and only after your user approves it.**
 
 [![An AI agent built on Kudos Agent SDK, running inside Autodesk Revit 2027: the approval card shows the C# code the agent wrote](pics/revit-agent-approval.png)](https://www.youtube.com/watch?v=132ZBmiiJ1g)
 
-**Demo video (YouTube):** https://www.youtube.com/watch?v=132ZBmiiJ1g — a local LLM writes Revit API C# code inside Revit, the user approves it, and the answer comes back as a table ([details](apps/revit/README.md))
+**Demo video (YouTube):** https://www.youtube.com/watch?v=132ZBmiiJ1g — a local LLM writes Revit API C# code inside Revit, the user approves it, and the answer comes back as a table ([details](docs/showcase/revit/README.md))
 
-[Overview](#overview) · [In-Process Model Engine](#in-process-model-engine) · [Multi-Agent and A2A](#multi-agent-and-a2a) · [Packages](#packages) · [Getting the Packages](#getting-the-packages) · [Quick Start](#quick-start) · [Demo](#demo) · [Documentation](#documentation) · [License](#license) · [Author](#author)
+[Overview](#overview) · [In-Process Model Engine](#in-process-model-engine) · [Multi-Agent and A2A](#multi-agent-and-a2a) · [Packages](#packages) · [Getting the Packages](#getting-the-packages) · [Quick Start](#quick-start) · [Showcase](#showcase) · [Documentation](#documentation) · [License](#license) · [Author](#author)
 
 ---
 
@@ -119,9 +119,9 @@ See [docs/QUICK-START.md](docs/QUICK-START.md) for the complete example, [sample
 
 ---
 
-## Demo
+## Showcase
 
-An application built on the SDK: an AI agent add-in **inside Autodesk Revit 2027**. A local LLM writes Revit API C# code, the user approves it, and the answer comes back as a table. See [apps/revit/README.md](apps/revit/README.md).
+An application built on the SDK: an AI agent add-in **inside Autodesk Revit 2027**. A local LLM writes Revit API C# code, the user approves it, and the answer comes back as a table. See [docs/showcase/revit/README.md](docs/showcase/revit/README.md) — what the add-in does, how it is built with the SDK, and how to try it.
 
 ---
 
