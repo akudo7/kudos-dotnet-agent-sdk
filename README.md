@@ -2,7 +2,7 @@
 
 **Embed an AI coding agent *inside* your .NET application — it writes and runs code against your product's API, with a local model in your own process, and only after your user approves it.**
 
-[![An AI agent built on Kudos Agent SDK, running inside Autodesk Revit 2027: the approval card shows the C# code the agent wrote](pics/revit-agent-approval.png)](https://www.youtube.com/watch?v=JokgPIHajRs)
+[![Claude Code on another computer asks the AI agent inside Autodesk Revit 2027 (built on Kudos Agent SDK) over A2A: its answer, marked "Sent to the A2A client", and the table Claude Code saved as CSV](pics/revit-agent-a2a.png)](https://www.youtube.com/watch?v=JokgPIHajRs)
 
 **Demo video (YouTube):** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent inside Revit over A2A; a local LLM writes Revit API C# code, runs it inside Revit, and the table comes back ([details](docs/showcase/revit/README.md))
 
