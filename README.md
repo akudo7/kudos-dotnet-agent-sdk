@@ -6,6 +6,8 @@
 
 **Demo video (YouTube):** https://www.youtube.com/watch?v=132ZBmiiJ1g — a local LLM writes Revit API C# code inside Revit, the user approves it, and the answer comes back as a table ([details](docs/showcase/revit/README.md))
 
+**Showcase — Kudos Agent for Revit:** [overview](docs/showcase/revit/README.md) · [user manual](docs/showcase/revit/manual/README.md) · [installing for evaluation](docs/showcase/revit/INSTALL.md) · [built with the SDK](docs/showcase/revit/BUILT-WITH-SDK.md)
+
 [Overview](#overview) · [In-Process Model Engine](#in-process-model-engine) · [Multi-Agent and A2A](#multi-agent-and-a2a) · [Packages](#packages) · [Getting the Packages](#getting-the-packages) · [Quick Start](#quick-start) · [Showcase](#showcase) · [Documentation](#documentation) · [License](#license) · [Author](#author)
 
 ---
@@ -121,7 +123,16 @@ See [docs/QUICK-START.md](docs/QUICK-START.md) for the complete example, [sample
 
 ## Showcase
 
-An application built on the SDK: an AI agent add-in **inside Autodesk Revit 2027**. A local LLM writes Revit API C# code, the user approves it, and the answer comes back as a table. See [docs/showcase/revit/README.md](docs/showcase/revit/README.md) — what the add-in does, how it is built with the SDK, and how to try it.
+### Kudos Agent for Revit
+
+An application built on the SDK: an AI agent add-in **inside Autodesk Revit 2027**. A local LLM writes Revit API C# code, the user approves it, and the answer comes back as a table.
+
+[![Kudos Agent for Revit: the chat pane docked in Revit 2027 next to the model](docs/showcase/revit/manual/images/revit-window.png)](docs/showcase/revit/README.md)
+
+- **[Overview](docs/showcase/revit/README.md)** — what the add-in does: the chat pane, approvals, Fix the skill, settings, editions
+- **[User manual](docs/showcase/revit/manual/README.md)** — nine chapters with screenshots, from installation to troubleshooting
+- **[Installing for evaluation](docs/showcase/revit/INSTALL.md)** — requirements, install, the evaluation License Key, choosing a model
+- **[Built with Kudos Agent SDK](docs/showcase/revit/BUILT-WITH-SDK.md)** — each feature you see in Revit mapped to the SDK part behind it
 
 ---
 
