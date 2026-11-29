@@ -1,0 +1,81 @@
+# 5. Asking
+
+[Manual](README.md) · Previous: [Models](04-models.md) · Next: [Fix the Skill](06-fix-the-skill.md)
+
+Ask about the open model in plain words. The agent reads the model with its tools, and when it needs to compute something, writes C# and asks you before running it.
+
+## A question and its answer
+
+![The pane after a first answer](images/pane-overview.png)
+
+1. The edition of your key, and its owner.
+2. **New chat** and the settings.
+3. A tool the agent used — click the row to see what it sent and what came back.
+4. The input. **Enter** sends, **Shift+Enter** starts a new line.
+5. **Ask before running**, the model in use and the context used.
+
+## Approving a script
+
+When the agent wants to run code inside Revit, it stops and shows the code:
+
+![An approval card](images/approval-card.png)
+
+1. The approval card with the full code the agent wrote.
+2. **Waiting for your approval…** — the agent waits until you decide.
+3. **Approve** runs it; **Reject** tells the agent not to. Code that changes the model runs in one transaction and is rolled back if it fails.
+4. While the agent works, the send button becomes **Stop** (or press **Esc**). Questions you type meanwhile wait in a queue and are sent in turn.
+
+## Answers as tables
+
+![An answer with a table](images/answer-table.png)
+
+1. The script the agent ran (click to see the code and its output).
+2. **Approved** — your decision is recorded in the conversation.
+3. The answer as a table. Right-click a table to copy it as Markdown or for Excel.
+4. **Copy** copies the whole answer.
+
+## Seeing how the agent thinks
+
+Turn on **⚙ → Agent → Show the model's thinking** to see a **Thinking** row above each answer or tool call:
+
+![Thinking rows opened](images/thinking-expanded.png)
+
+1. A **Thinking** row, opened — the model's reasoning before it acts.
+
+## Attaching images and PDFs
+
+Attach files with the 📎 button in the input, or drop them on the pane. Thumbnails show above the input (✕ removes one) and in your question.
+
+![An image attached to a question](images/attachment-image.png)
+
+1. The attached image in your question.
+2. The answer, read from the image — the model in use has an **Image projector** ([Models](04-models.md)).
+
+![A PDF attached to a question](images/attachment-pdf.png)
+
+1. The attached file in your question.
+2. The agent reads it with a tool.
+3. The answer.
+
+Images go to models that can see images (a local model with an **Image projector**, or a server started with one and **Image input** on). With a text-only model the pane tells you so — see [Troubleshooting](09-troubleshooting.md). PDFs work with any model: the agent reads them with a tool.
+
+## Past questions and commands
+
+- **↑** in an empty input lists your past questions (kept across Revit sessions); **Tab** puts the selected one back in the input.
+- **/** starts a command — **/new**, **/compact [focus]** (summarize the conversation so far to free context), **/settings**, **/skills**, **/help**:
+
+![/help lists the commands](images/slash-help.png)
+
+1. `/help` typed in the input.
+2. The commands and what they do.
+
+## Bypass mode
+
+For a session you trust, bypass mode grants every approval without asking. It is shown in a warning colour; **Shift+Tab** or the mode button under the input turns it on and off.
+
+![Bypass mode on](images/bypass-mode.png)
+
+1. The warning while bypass mode is on.
+2. The mode button under the input.
+
+> **Built with the SDK** — the answer, the tool rows and the Thinking rows are the SDK's event stream (`RunTurnEventsAsync`); the approval card is the add-in's answer to the SDK's approval handler; attachments and `/compact` are SDK features. See [API — AgentEvent](../../../API.md#agentevent), [Safety](../../../SAFETY.md#the-approval-handler-contract), [Attachments](../../../ATTACHMENTS.md), [Sessions — Context compression](../../../SESSIONS.md#context-compression).

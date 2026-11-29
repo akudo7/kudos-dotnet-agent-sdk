@@ -4,6 +4,8 @@ An application built on Kudos Agent SDK: an AI agent add-in that runs **inside A
 
 **Demo video:** https://www.youtube.com/watch?v=132ZBmiiJ1g
 
+**Documentation:** [User manual](manual/README.md) (with screenshots) · [Installing for evaluation](INSTALL.md) · [Built with Kudos Agent SDK](BUILT-WITH-SDK.md) — which SDK part is behind each feature
+
 ---
 
 ## What It Does
@@ -45,7 +47,7 @@ In the demo the request is "How many structural columns are on each level of thi
 - **Agent**: conversation compression (when and how much to keep), loop guards, attachment limits and the script time limit — defaults follow the selected model
 - **A2A**: let another agent (for example Claude Code on another computer, through an ssh tunnel) ask this agent over A2A. Off by default and on `127.0.0.1` only; its conversations show in the pane one at a time with yours, and its scripts wait for approval there like yours (Enterprise license)
 - **Editions**: Basic (read the model and answer, the in-process model and OpenAI-compatible servers), Pro (changing the model, images, Fix the skill, skills, bypass, Claude and the other vendors' models, MCP) and Unlimited (A2A too) — set by the License Key; what an edition lacks stays visible with the edition it needs
-- **About this extension**: the product, its versions and copyright, the license agreement, and the License Key in use — its last day and days left; the header warns from 30 days before it. Install key… checks a key and keeps it in the Windows Credential Manager of your Windows user
+- **About this extension**: the product, its versions and copyright, the license agreement, and the License Key in use — its last day and days left; the header warns from 30 days before it (from 7 days before for a key of a month or less, such as the evaluation key). Install key… checks a key and keeps it in the Windows Credential Manager of your Windows user
 
 ## What the SDK Provides
 
