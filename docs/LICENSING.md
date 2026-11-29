@@ -18,7 +18,7 @@ The check is offline. A License Key is a one-line JSON document signed by the Li
 ## What a Key Contains
 
 ```json
-{"exp":"2027-12-31","iat":1795674871,"iss":"kudos-ai","jti":"…","level":"professional","maxConcurrent":5,"product":"…","sig":"…","sub":"Example Corp"}
+{"exp":"2027-11-25","iat":1795674871,"iss":"kudos-ai","jti":"…","level":"professional","maxConcurrent":5,"product":"…","sig":"…","sub":"Example Corp"}
 ```
 
 | Field | Meaning |
@@ -30,6 +30,8 @@ The check is offline. A License Key is a one-line JSON document signed by the Li
 | `product` | Optional: the product it was issued for (informational) |
 | `jti`, `iat`, `iss` | Key id, issue time, issuer |
 | `sig` | The signature over every other field. Changing any field — even whitespace inside a value — makes the key invalid |
+
+A key is valid for at most one year from the day it is issued; ask for a renewed key before its `exp` date.
 
 Keep the key on one line. Reformatting (indentation, key order) is accepted; changing a value is not.
 
