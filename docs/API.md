@@ -546,7 +546,7 @@ License Keys (guide: [LICENSING.md](LICENSING.md)).
 | `const string KudosLicensing.SecretStoreKey` / `EmbeddedResourceName` | `"license"` / `"kudos-agent.license"`. |
 | `sealed class KudosLicense` | `Id`, `Subject`, `Issuer`, `IssuedAt`, `Expires` (`DateOnly`, last valid day, UTC), `Level`, `MaxConcurrent` (0 = no limit), `Product`, `Source`; `bool Allows(LicenseFeature)`; `static bool Allows(LicenseLevel, LicenseFeature)`; `static LicenseLevel RequiredLevel(LicenseFeature)`. |
 | `sealed class LicenseException : Exception` | `LicenseFailure Failure` — `Missing`, `Malformed`, `InvalidSignature`, `Expired`, `FeatureNotLicensed`, `ConcurrencyLimit`, `IntegrityFailure`. |
-| `enum LicenseLevel` / `enum LicenseFeature` | `Development`, `Professional`, `Enterprise`, `Unlimited` / `RemoteModels`, `Mcp` (professional), `A2A`, `Multimodal` (enterprise). |
+| `enum LicenseLevel` / `enum LicenseFeature` | `Development`, `Professional`, `Enterprise`, `Unlimited` / `Mcp`, `Multimodal` (every level), `RemoteModels` (professional), `A2A` (enterprise). |
 
 ---
 

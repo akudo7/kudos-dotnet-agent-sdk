@@ -28,7 +28,7 @@ The core use case: an instruction goes in, the agent writes and runs a script, a
 
 ### Where It Fits
 
-- **CAD, BIM and engineering tools** — ask about the open model and get a table back; the agent writes code against the product's API ([Revit demo](#demo))
+- **CAD, BIM and engineering tools** — ask about the open model and get a table back; the agent writes code against the product's API ([Revit demo](#kudos-agent-for-revit))
 - **Desktop data and analysis applications** — users query and transform their own data in plain language, without exporting it
 - **Internal business applications** — multi-step tasks over in-house systems through your own tools, every step approved and recorded
 - **Closed or regulated environments** — a local model in your process keeps source data and prompts on the machine

@@ -55,7 +55,7 @@ Keys come from environment variables first, then from the OS secret store under 
 
 ### License Keys
 
-Every session checks a License Key, offline, before anything is created (`LicenseException` otherwise). The SDK uses the first key that verifies from: the OS secret store (service `kudos-dotnet-agent`, key `license` — `Host.Cli license set`), `AgentSessionBuilder.UseLicense`, `KudosLicensing.UseLicense`, or an embedded resource `kudos-agent.license` in your application. The key's level decides what a session may use — `development` (Evaluation keys: local models), `professional` (+ remote models, MCP), `enterprise` (+ A2A, image / PDF input), `unlimited` — and `maxConcurrent` limits open sessions per OS user. The SDK assemblies are checked against the hashes recorded when the packages were built; single-file publishing is not supported.
+Every session checks a License Key, offline, before anything is created (`LicenseException` otherwise). The SDK uses the first key that verifies from: the OS secret store (service `kudos-dotnet-agent`, key `license` — `Host.Cli license set`), `AgentSessionBuilder.UseLicense`, `KudosLicensing.UseLicense`, or an embedded resource `kudos-agent.license` in your application. The key's level decides what a session may use — `development` (local models and OpenAI-compatible servers, MCP, image / PDF input), `professional` (+ the model vendors' APIs), `enterprise` (+ A2A — Evaluation keys), `unlimited` — and `maxConcurrent` limits open sessions per OS user. The SDK assemblies are checked against the hashes recorded when the packages were built; single-file publishing is not supported.
 
 ---
 

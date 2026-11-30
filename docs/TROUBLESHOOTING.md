@@ -30,8 +30,8 @@ from the Licensor — [LICENSING.md](LICENSING.md).
 
 ### `LicenseException`: "… needs a License Key of level <level> or higher; the license for <licensee> is <level>"
 
-The session uses a feature outside the key's level: a remote model or MCP servers (`professional`), A2A or image /
-PDF input (`enterprise`). Use a key of that level, or a local model / no MCP servers.
+The session uses a feature outside the key's level: a model vendor's API (`professional`) or A2A (`enterprise`). Use a
+key of that level, or a local model / an OpenAI-compatible server.
 
 ### `LicenseException`: "the license for <licensee> allows <n> concurrent session(s) and they are all in use …"
 
