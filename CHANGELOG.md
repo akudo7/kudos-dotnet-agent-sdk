@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Added
+
+- `Kudos.Agent.Sdk.A2A`: `A2AServerHostOptions.PrepareTurnText` — the host can change the text a served session gets (e.g. append a reply-language note); the task record and observers keep the requester's text.
+
 ### Changed
 
 - License levels: MCP servers and image / PDF input (attachments, `view_image`) need no more than `development` — `professional` adds the model vendors' APIs, `enterprise` adds A2A; keys only gain features
@@ -13,6 +17,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Fixed
 
+- `Kudos.Agent.Sdk.A2A`: the A2A server failed to start in a process whose `AppContext.BaseDirectory` is empty (an assembly loaded into its own load context by a host application) — the web host now gets an absolute content root and its address through the configuration.
 - `Kudos.Agent.Sdk.A2A`: the `a2a_<name>` tools could not be built from the obfuscated package ("Parameter is missing a name") — the tool now comes from a named method that keeps its parameter names; the schema the model sees is unchanged.
 
 ## [1.0.0] - 2026-11-28
