@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "issued": "2026-11-29T00:00:00Z",
+  "issued": "2026-11-30T00:00:00Z",
   "seconds": 5,
   "items": [
     {
@@ -11,8 +11,8 @@
       "from": "2026-11-29",
       "until": "2027-12-31",
       "weight": 1,
-      "sha256": "b045b1bd1a2eb1faae0a49b7cc8a7514ef69bd37b6df62319fb436c8e9cc3692"
+      "sha256": "f6a1a81d92fe739e5d33d0f6b155a88c5c78bb9f705a4e716a093cc93ffbc8a7"
     }
   ],
-  "signature": "dpINsO8XxZtc8IE_TGpgAolsWWSUye0GoECX4ESoQ950l-jXNZpQxEoI_N8bDKqmXr-P2v5YLiq0a2Htk82DIA"
+  "signature": "Eu0rhlVSCl8cglEKW9gpMT4x45ektLqmBS4851frm2waVk_n76jdIiZ-kgJCEZ3k23bie_INjz6oym2IBP1LBw"
 }
