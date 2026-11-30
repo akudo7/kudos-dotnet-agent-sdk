@@ -11,7 +11,7 @@ Every conversation needs a License Key. Until one is installed, the pane's heade
 
 ## Install the evaluation key
 
-1. Download `kudos-evaluation.license` from the release you installed (see [INSTALL.md](../INSTALL.md)).
+1. Download the evaluation key: [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/revit-agent-v1.0.0/kudos-evaluation.license) (from the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/revit-agent-v1.0.0) — a new key is posted there before the current one ends).
 2. Open **⚙ → About this extension** and click **Install key…**, then choose the file.
 
 ![About this extension without a key](images/about-no-key.png)
