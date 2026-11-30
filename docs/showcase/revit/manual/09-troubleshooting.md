@@ -8,6 +8,7 @@
 | The header says **No valid license** | Install the key: ⚙ → **About this extension** → **Install key…** ([License Key](03-license.md)) |
 | The key is refused, or its last day has passed | Download the current `kudos-evaluation.license` from the latest release and install it again |
 | "No model yet — add one in Settings → Models" | Add a model ([Models](04-models.md)) |
+| "Claude, OpenAI, Azure OpenAI, Gemini and Bedrock needs a Pro license or above — this license is Basic …" | The model in use is a vendor's model and your key is Basic (for example, you installed a Basic key after choosing Claude with another key). In ⚙ → **Models**, press **Use** on a local model or a llama.cpp server ([Editions](08-editions.md)) |
 | "… cannot see images — choose a model with image input" when attaching an image | The model in use is text-only. Set an **Image projector** for a local model, or start the llama.cpp server with one and turn on **Image input** ([Models](04-models.md)). PDFs work with any model |
 | The local model does not load (out of GPU memory) | Use a smaller model, a smaller **Context size**, or fewer **GPU layers** — or a llama.cpp server |
 | GPU memory stays full after switching local models | A model that was in use stays loaded until Revit closes — restart Revit after switching to another local model |

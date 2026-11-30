@@ -10,16 +10,16 @@ With the evaluation key, or before a key is installed, the evaluation version sh
 |---|:---:|:---:|:---:|
 | Read the model and answer, tables, past questions, `/compact` | ✓ | ✓ | ✓ |
 | The local model inside Revit and llama.cpp servers | ✓ | ✓ | ✓ |
-| Change the model (scripts that modify it, creating columns) | | ✓ | ✓ |
-| Look at the active view as an image | | ✓ | ✓ |
-| Fix the skill | | ✓ | ✓ |
-| Skills: your own, on / off | | ✓ | ✓ |
-| Bypass mode | | ✓ | ✓ |
+| Change the model (scripts that modify it, creating columns) | ✓ | ✓ | ✓ |
+| Look at the active view as an image | ✓ | ✓ | ✓ |
+| Fix the skill | ✓ | ✓ | ✓ |
+| Skills: your own, on / off | ✓ | ✓ | ✓ |
+| Bypass mode | ✓ | ✓ | ✓ |
+| MCP servers | ✓ | ✓ | ✓ |
+| Attaching images and PDFs | ✓ | ✓ | ✓ |
 | Claude, OpenAI, Azure OpenAI, Gemini and Bedrock models | | ✓ | ✓ |
-| MCP servers | | ✓ | ✓ |
-| Attaching images and PDFs | | ✓ | ✓ |
 | A2A (other agents ask this one) | | | ✓ |
 
-A feature your edition does not include is greyed out or marked **Needs Pro** / **Needs Unlimited**; the agent explains it when you ask for it.
+A feature your edition does not include is greyed out or marked **Needs Pro** / **Needs Unlimited**; the agent explains it when you ask for it. If the model in use is one your edition does not include — for example, you chose Claude with a Pro key and then installed a Basic key — the next question stops before anything loads and says so; press **Use** on another model in ⚙ → **Models**.
 
-> **Built with the SDK** — editions are the SDK's license levels (Basic = `development`, Pro = `professional` / `enterprise`, Unlimited = `unlimited`). The SDK itself enforces its levels (vendor models, MCP and images need `professional` or above); the add-in adds its Revit features to the same table. See [Licensing — Levels](../../../LICENSING.md#levels).
+> **Built with the SDK** — editions are the SDK's license levels (Basic = `development`, Pro = `professional` / `enterprise`, Unlimited = `unlimited`). The SDK itself enforces its levels (the vendors' models need `professional` or above); the add-in adds its Revit features to the same table. See [Licensing — Levels](../../../LICENSING.md#levels).
