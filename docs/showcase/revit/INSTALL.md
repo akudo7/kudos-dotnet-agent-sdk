@@ -1,4 +1,4 @@
-# Installing Kudos Agent for Revit (Evaluation)
+# Installing Kudos Agent for Autodesk Revit (Evaluation)
 
 Kudos Agent is an AI agent that runs inside **Autodesk Revit 2027**: it reads the open model, writes Revit API C# code, runs it after you approve it, and answers with a table. This page takes you from the download to the first answer.
 

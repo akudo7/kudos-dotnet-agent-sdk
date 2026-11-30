@@ -4,7 +4,9 @@ Version 1.0.0 · Autodesk Inventor 2027 · [Built with Kudos Agent SDK](../BUILT
 
 Kudos Agent is an AI agent inside Inventor: you ask about the open part, assembly or drawing in a chat pane, the agent writes Inventor API C# code, runs it after you approve it, and answers — often with a table.
 
-![Inventor with the Kudos Agent pane: an assembly and the agent's answer as a table](images/inventor-window.png)
+[![Inventor with the Kudos Agent pane: an assembly and the agent's answer as a table](images/inventor-window.png)](https://www.youtube.com/watch?v=JokgPIHajRs)
+
+**Demo video (YouTube):** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent over A2A; a local LLM writes C# code, runs it inside the host application, and the table comes back. The video shows Kudos Agent for Revit: the Inventor add-in has the same pane and the same A2A ([A2A in Settings](07-settings.md)).
 
 ## Download
 

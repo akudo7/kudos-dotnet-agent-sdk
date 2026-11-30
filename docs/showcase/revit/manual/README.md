@@ -1,4 +1,4 @@
-# Kudos Agent for Revit — User Manual
+# Kudos Agent for Autodesk Revit — User Manual
 
 Version 1.0.0 · Autodesk Revit 2027 · [Built with Kudos Agent SDK](../BUILT-WITH-SDK.md)
 
