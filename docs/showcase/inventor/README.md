@@ -2,7 +2,9 @@
 
 An application built on Kudos Agent SDK: an AI agent add-in that runs **inside Autodesk Inventor 2027**. This page describes the add-in; it is available for evaluation.
 
-**Download:** [KudosAgent-1.0.0-Inventor2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/inventor-agent-v1.0.0/KudosAgent-1.0.0-Inventor2027.zip) and the evaluation License Key [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/inventor-agent-v1.0.0/kudos-evaluation.license) — on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/inventor-agent-v1.0.0), with the SHA-256 of the zip and the key's last day (the key also works for Kudos Agent for Revit)
+**Download:** [KudosAgent-1.0.0-Inventor2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/inventor-agent-v1.0.0/KudosAgent-1.0.0-Inventor2027.zip) and the evaluation License Key [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/inventor-agent-v1.0.0/kudos-evaluation.license) — on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/inventor-agent-v1.0.0), with the SHA-256 of the zip and the key's last day (the key also works for Kudos Agent for Autodesk Revit)
+
+**Demo video:** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent over A2A (shown with Kudos Agent for Autodesk Revit — the Inventor add-in has the same pane and A2A)
 
 **Documentation:** [User manual](manual/README.md) (with screenshots) · [Installing for evaluation](INSTALL.md) · [Built with Kudos Agent SDK](BUILT-WITH-SDK.md) — which SDK part is behind each feature
 

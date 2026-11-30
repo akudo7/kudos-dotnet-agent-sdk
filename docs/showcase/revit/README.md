@@ -1,6 +1,8 @@
-# Kudos Agent for Autodesk Revit (Demo)
+# Kudos Agent for Autodesk Revit (Evaluation)
 
-An application built on Kudos Agent SDK: an AI agent add-in that runs **inside Autodesk Revit 2027**. This page describes the prototype; the add-in itself is not distributed.
+An application built on Kudos Agent SDK: an AI agent add-in that runs **inside Autodesk Revit 2027**. This page describes the add-in; it is available for evaluation.
+
+**Download:** [KudosAgent-1.0.0-Revit2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/revit-agent-v1.0.0/KudosAgent-1.0.0-Revit2027.zip) and the evaluation License Key [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/revit-agent-v1.0.0/kudos-evaluation.license) — on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/revit-agent-v1.0.0), with the SHA-256 of the zip and the key's last day (the key also works for Kudos Agent for Autodesk Inventor)
 
 **Demo video:** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent inside Revit over A2A
 
@@ -45,7 +47,7 @@ For example, asked "How many structural columns are on each level of this model?
 - **Skills**: the bundled Revit C# skill plus your own skills, each on or off (editing a bundled skill saves your own copy)
 - **MCP**: your MCP servers (add, edit, test, on / off)
 - **Agent**: conversation compression (when and how much to keep), loop guards, attachment limits and the script time limit — defaults follow the selected model
-- **A2A**: let another agent (for example Claude Code on another computer, through an ssh tunnel) ask this agent over A2A. Off by default and on `127.0.0.1` only; its conversations show in the pane one at a time with yours, and its scripts wait for approval there like yours (Enterprise license)
+- **A2A**: let another agent (for example Claude Code on another computer, through an ssh tunnel) ask this agent over A2A. Off by default and on `127.0.0.1` only; its conversations show in the pane one at a time with yours, and its scripts wait for approval there like yours (Unlimited edition)
 - **Editions**: Basic (everything with the in-process model and OpenAI-compatible servers — changing the model, images, Fix the skill, skills, bypass, MCP), Pro (+ Claude and the other vendors' models) and Unlimited (+ A2A) — set by the License Key; what an edition lacks stays visible with the edition it needs
 - **About this extension**: the product, its versions and copyright, the license agreement, and the License Key in use — its last day and days left; the header warns from 30 days before it (from 7 days before for a key of a month or less, such as the evaluation key). Install key… checks a key and keeps it in the Windows Credential Manager of your Windows user
 
@@ -62,4 +64,4 @@ The add-in passes Revit-specific tools (reading the model, running C#, placing a
 
 ---
 
-Autodesk and Revit are registered trademarks or trademarks of Autodesk, Inc. in the USA and other countries. This prototype is not affiliated with or endorsed by Autodesk.
+Autodesk and Revit are registered trademarks or trademarks of Autodesk, Inc. in the USA and other countries. This add-in is not affiliated with or endorsed by Autodesk.
