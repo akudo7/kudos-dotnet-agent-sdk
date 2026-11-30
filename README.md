@@ -6,7 +6,9 @@
 
 **Demo video (YouTube):** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent inside Revit over A2A; a local LLM writes Revit API C# code, runs it inside Revit, and the table comes back ([details](docs/showcase/revit/README.md))
 
-**Showcase — Kudos Agent for Revit:** [overview](docs/showcase/revit/README.md) · [user manual](docs/showcase/revit/manual/README.md) · [installing for evaluation](docs/showcase/revit/INSTALL.md) · [built with the SDK](docs/showcase/revit/BUILT-WITH-SDK.md)
+**Showcase — Kudos Agent for Autodesk Revit:** [overview](docs/showcase/revit/README.md) · [user manual](docs/showcase/revit/manual/README.md) · [installing for evaluation](docs/showcase/revit/INSTALL.md) · [built with the SDK](docs/showcase/revit/BUILT-WITH-SDK.md)
+
+**Showcase — Kudos Agent for Autodesk Inventor:** [overview](docs/showcase/inventor/README.md) · [user manual](docs/showcase/inventor/manual/README.md) · [installing for evaluation](docs/showcase/inventor/INSTALL.md) · [built with the SDK](docs/showcase/inventor/BUILT-WITH-SDK.md)
 
 [Overview](#overview) · [In-Process Model Engine](#in-process-model-engine) · [Multi-Agent and A2A](#multi-agent-and-a2a) · [Packages](#packages) · [Getting the Packages](#getting-the-packages) · [Quick Start](#quick-start) · [Showcase](#showcase) · [Documentation](#documentation) · [License](#license) · [Author](#author)
 
@@ -28,7 +30,7 @@ The core use case: an instruction goes in, the agent writes and runs a script, a
 
 ### Where It Fits
 
-- **CAD, BIM and engineering tools** — ask about the open model and get a table back; the agent writes code against the product's API ([Revit demo](#kudos-agent-for-revit))
+- **CAD, BIM and engineering tools** — ask about the open model and get a table back; the agent writes code against the product's API ([Revit](#kudos-agent-for-autodesk-revit) and [Inventor](#kudos-agent-for-autodesk-inventor) add-ins)
 - **Desktop data and analysis applications** — users query and transform their own data in plain language, without exporting it
 - **Internal business applications** — multi-step tasks over in-house systems through your own tools, every step approved and recorded
 - **Closed or regulated environments** — a local model in your process keeps source data and prompts on the machine
@@ -123,7 +125,7 @@ See [docs/QUICK-START.md](docs/QUICK-START.md) for the complete example, [sample
 
 ## Showcase
 
-### Kudos Agent for Revit
+### Kudos Agent for Autodesk Revit
 
 An application built on the SDK: an AI agent add-in **inside Autodesk Revit 2027**. A local LLM writes Revit API C# code, the user approves it, and the answer comes back as a table.
 
@@ -133,6 +135,17 @@ An application built on the SDK: an AI agent add-in **inside Autodesk Revit 2027
 - **[User manual](docs/showcase/revit/manual/README.md)** — nine chapters with screenshots, from installation to troubleshooting
 - **[Installing for evaluation](docs/showcase/revit/INSTALL.md)** — requirements, install, the evaluation License Key, choosing a model
 - **[Built with Kudos Agent SDK](docs/showcase/revit/BUILT-WITH-SDK.md)** — each feature you see in Revit mapped to the SDK part behind it
+
+### Kudos Agent for Autodesk Inventor
+
+The same agent **inside Autodesk Inventor 2027**, sharing its pane and settings with the Revit add-in: it reads the open part, assembly or drawing, writes Inventor API C# code, the user approves it, and each change is one step of Inventor's Undo.
+
+[![Kudos Agent for Inventor: the chat pane docked in Inventor 2027 next to an assembly, with an answer as a table](docs/showcase/inventor/manual/images/inventor-window.png)](docs/showcase/inventor/README.md)
+
+- **[Overview](docs/showcase/inventor/README.md)** — what the add-in does, the download, the chat pane, settings, editions
+- **[User manual](docs/showcase/inventor/manual/README.md)** — nine chapters with 27 screenshots, from installation to troubleshooting
+- **[Installing for evaluation](docs/showcase/inventor/INSTALL.md)** — requirements, install, unblocking the add-in once, the evaluation License Key, choosing a model
+- **[Built with Kudos Agent SDK](docs/showcase/inventor/BUILT-WITH-SDK.md)** — each feature you see in Inventor mapped to the SDK part behind it
 
 ---
 
