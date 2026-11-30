@@ -30,3 +30,17 @@ Both are on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/
 9. [Troubleshooting](09-troubleshooting.md)
 
 Each chapter ends with **Built with the SDK**: the part of Kudos Agent SDK the feature comes from.
+
+## Reporting a problem
+
+Report problems with the Extension — an error, a wrong answer, an installation that fails — on [GitHub Issues](https://github.com/akudo7/kudos-dotnet-agent-sdk/issues) (a GitHub account is needed). Please include:
+
+- the version (⚙ → About this extension) and your Revit version
+- what you did, what you expected and what happened — the question you asked, and a screenshot of the pane if it helps
+- the end of the add-in's log, `%LocalAppData%\Kudos\RevitAgent\addin.log`
+
+Issues are public: never paste a License Key, an API key, or anything from your model you may not share.
+
+## Contact
+
+Questions about Kudos Agent for Revit, a commercial license (Basic, Pro or Unlimited) or a key after the evaluation: [Akira Kudo on LinkedIn](https://www.linkedin.com/in/akira-kudo-4b04163/).

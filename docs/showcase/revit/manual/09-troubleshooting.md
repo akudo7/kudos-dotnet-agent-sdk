@@ -15,6 +15,6 @@
 | An answer stops with "Stopped" | You pressed Stop or Esc. Questions you queued are put back in the input |
 | A script failed (✗) | Click the ✗ to let the agent fix its skill ([Fix the Skill](06-fix-the-skill.md)), then ask again in a **New chat** |
 | A model change has no effect | A model change applies from the next **New chat** |
-| Anything else | The add-in's log is `%LocalAppData%\Kudos\RevitAgent\addin.log`; your settings are in the same folder |
+| Anything else | Report it on [GitHub Issues](https://github.com/akudo7/kudos-dotnet-agent-sdk/issues) — see [Reporting a problem](README.md#reporting-a-problem). The add-in's log is `%LocalAppData%\Kudos\RevitAgent\addin.log`; your settings are in the same folder |
 
 > **Built with the SDK** — every conversation is recorded by the SDK (what the model asked, what ran, what you approved) in the session folder under `%LocalAppData%\Kudos\RevitAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).
