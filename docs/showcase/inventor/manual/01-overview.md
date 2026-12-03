@@ -33,7 +33,8 @@ The header shows the edition of your License Key and its owner (a warning appear
 - Reads the open document with read-only Inventor tools (the document's kind and units, occurrences, parts per part number, parameters and iProperties).
 - Looks up the Inventor API on your computer before writing code.
 - Writes C# and runs it inside Inventor *only after you approve it*. Code that changes the document runs in one transaction — one step of Inventor's **Undo** — and is rolled back on an error; runaway scripts are stopped.
-- Changes a parameter with a dedicated tool (after your approval), and undoes a change when you ask.
+- Changes a parameter with a dedicated tool (after your approval), and undoes its own changes when you ask.
+- Answers only from an attempt in which no script failed: a failed script's changes are undone, the skill is fixed and the question asked again ([Fix the Skill](06-fix-the-skill.md)).
 - Answers in the pane, with tables you can copy to Excel.
 
 > **Built with the SDK** — the pane is the add-in's own WPF window inside an Inventor dockable window; the conversation behind it is a `CodingAgentSession` from Kudos Agent SDK, and every row is an event of its stream. See [Built with Kudos Agent SDK](../BUILT-WITH-SDK.md).

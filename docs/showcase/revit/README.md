@@ -1,8 +1,8 @@
-# Kudos Agent for Autodesk Revit (Evaluation)
+# Kudos Agent for Autodesk® Revit® (Evaluation)
 
 An application built on Kudos Agent SDK: an AI agent add-in that runs **inside Autodesk Revit 2027**. This page describes the add-in; it is available for evaluation.
 
-**Download:** [KudosAgent-1.0.0-Revit2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/revit-agent-v1.0.0/KudosAgent-1.0.0-Revit2027.zip) and the evaluation License Key [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/revit-agent-v1.0.0/kudos-evaluation.license) — on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/revit-agent-v1.0.0), with the SHA-256 of the zip and the key's last day (the key also works for Kudos Agent for Autodesk Inventor)
+**Download:** [KudosAgent-1.0.0-Revit2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/revit-agent-v1.0.0/KudosAgent-1.0.0-Revit2027.zip) and the evaluation License Key [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/revit-agent-v1.0.0/kudos-evaluation.license) — on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/revit-agent-v1.0.0), with the SHA-256 of the zip and the key's last day (the key also works for Kudos Agent for Autodesk® Inventor®)
 
 **Demo video:** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent inside Revit over A2A
 

@@ -68,6 +68,7 @@ Applications built on the SDK — what each does, how it is built with the SDK, 
 
 - **[Kudos Agent for Revit](showcase/revit/README.md)** — an AI coding agent inside Autodesk Revit, built on this SDK
 - **[Kudos Agent for Inventor](showcase/inventor/README.md)** — the same agent inside Autodesk Inventor 2027 (evaluation download), sharing its pane and settings with the Revit add-in
+- **[Kudos Agent for AutoCAD](showcase/autocad/README.md)** — the same agent inside Autodesk AutoCAD 2027 (evaluation download): it reads the open drawing and writes AutoCAD .NET API code
 
 ---
 
