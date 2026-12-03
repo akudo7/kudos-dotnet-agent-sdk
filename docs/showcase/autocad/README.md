@@ -2,11 +2,21 @@
 
 An application built on Kudos Agent SDK: an AI agent add-in that runs **inside Autodesk AutoCAD 2027**. This page describes the add-in; it is available for evaluation.
 
-**Download:** [KudosAgent-1.0.0-AutoCAD2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/autocad-agent-v1.0.0/KudosAgent-1.0.0-AutoCAD2027.zip) and the evaluation License Key [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/autocad-agent-v1.0.0/kudos-evaluation.license) — on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/autocad-agent-v1.0.0), with the SHA-256 of the zip and the key's last day (the key also works for Kudos Agent for Autodesk® Revit® and Inventor)
+## Download
 
-**Demo video:** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent over A2A (shown with Kudos Agent for Autodesk® Revit® — the AutoCAD add-in has the same pane and A2A)
+| What | Download | Then |
+|---|---|---|
+| The add-in | [KudosAgent-1.0.0-AutoCAD2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/autocad-agent-v1.0.0/KudosAgent-1.0.0-AutoCAD2027.zip) | [Installing for evaluation](INSTALL.md) — extract it, run `Install.cmd`, start AutoCAD 2027 |
+| The evaluation License Key (30 days) | [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/autocad-agent-v1.0.0/kudos-evaluation.license) | [License Key](manual/03-license.md) — install it in **⚙ Settings → About this extension → Install key…** |
 
-**Documentation:** [User manual](manual/README.md) (with screenshots) · [Installing for evaluation](INSTALL.md) · [Built with Kudos Agent SDK](BUILT-WITH-SDK.md) — which SDK part is behind each feature
+Both are on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/autocad-agent-v1.0.0), with the SHA-256 of the zip and the key's last day. A new evaluation key is posted there before the current one ends — the links above stay the same. The key also works for Kudos Agent for Autodesk® Revit® and Inventor®.
+
+You need Windows 10 or 11, AutoCAD 2027 and a model: a local one on an NVIDIA GPU, a llama.cpp server or a model vendor's API key ([what you need](INSTALL.md#1-what-you-need)).
+
+## Documentation
+
+- [User manual](manual/README.md) (with screenshots) · [Installing for evaluation](INSTALL.md) · [Built with Kudos Agent SDK](BUILT-WITH-SDK.md) — which SDK part is behind each feature
+- **Demo video:** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent over A2A (shown with Kudos Agent for Autodesk® Revit® — the AutoCAD add-in has the same pane and A2A)
 
 ---
 
