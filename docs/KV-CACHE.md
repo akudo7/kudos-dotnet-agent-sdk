@@ -182,8 +182,8 @@ These are expected and rare. Each costs one full prefill:
 7. **Leave enough output room.** A reply cut off at `maxTokens` makes the next call a full evaluation. The
    default `maxTokens` is 32768.
 8. **Keep the reasoning effort fixed.** It is part of the fingerprint and of the system block. Clients created
-   through `ChatClientFactory` use the default `"xhigh"`; to choose another value, construct the client with
-   `LlamaSharpChatClient.CreateAsync(..., new LlamaSharpChatClientOptions { ReasoningEffort = "low" })`.
+   through `ChatClientFactory` use `config.effort` when it is `"low"` or `"xhigh"` and `"medium"` otherwise; a client you
+   construct yourself uses `LlamaSharpChatClientOptions.ReasoningEffort` (default `"medium"`; also `"low"` and `"xhigh"`).
 
 ---
 
@@ -239,8 +239,8 @@ Render the prompts of two consecutive calls and compare them. `QwenPromptRendere
 package:
 
 ```csharp
-string before = QwenPromptRenderer.RenderWithGenerationPrompt(previousMessages, instructions, tools, "xhigh");
-string after  = QwenPromptRenderer.RenderWithGenerationPrompt(currentMessages,  instructions, tools, "xhigh");
+string before = QwenPromptRenderer.RenderWithGenerationPrompt(previousMessages, instructions, tools, "medium");
+string after  = QwenPromptRenderer.RenderWithGenerationPrompt(currentMessages,  instructions, tools, "medium");
 int i = 0;
 while (i < before.Length && i < after.Length && before[i] == after[i]) i++;
 Console.WriteLine($"first difference at {i}: ...{after.Substring(Math.Max(0, i - 80), Math.Min(160, after.Length - Math.Max(0, i - 80)))}...");

@@ -2,23 +2,39 @@
 
 [Manual](README.md) · Previous: [Asking](05-asking.md) · Next: [Settings](07-settings.md)
 
-Sometimes a script the agent wrote fails. The failed script's ✗ is a button: **Fix the skill** lets the agent work out the right way and save it as a rule in your own skill, so the next conversations get it right.
+The agent answers only from an attempt in which no script failed. When a script it wrote fails — it does not compile, or it stops with an error in Revit — the agent does not go on from there:
 
-![A failed script and its ✗](images/fix-failed.png)
+1. The attempt stops at the failed script. The status line says **Attempt 1 of 3 failed — undoing its changes…**
+2. Its changes are undone in Revit: the model is back to the state before your question. Your own work is never undone.
+3. **Fix the skill** looks for the right way, in a separate conversation: it looks up the Revit API on your computer and may run read-only test scripts (you approve each — its row says **(Fix the skill's test)**; the status line shows **Fixing the skill** with the time and the characters written). Then it shows the rule it wants to add to your skill:
 
-1. The ✗ on the script that failed — click it to fix the skill.
-2. The warning under the answer: the answer may be wrong.
+   ![Fix the skill proposes a rule](images/fix-proposal.png)
 
-When you click the ✗, the agent finds the right way itself, in a separate conversation: it looks up the Revit API and proves the rule with one read-only test script (you approve it). Then it shows the rule it wants to add to your skill:
+   1. **Add this rule to the skill?** — the rule for your own skill (`revit-csharp-learned`), with the check it ran.
+   2. **Approve** gives the rule to the next attempt; **Reject** asks **Ask again without a new rule?** (**Reject** there stops the question).
 
-![Fix the skill proposes a rule](images/fix-proposal.png)
+4. The same question is asked again with the rule — up to **3** attempts per question.
+5. When an attempt answers without a failed script, the answer says so, names what was undone, and **the rule is saved** to your skill — a rule is saved only after it worked:
 
-1. With a key that allows one conversation at a time (the evaluation key), the current conversation is ended to make room for the fix.
-2. The rule the agent wants to add to your skill, with the check it ran.
-3. **Approve** saves it; **Reject** leaves the skill as it was.
+   ![The answer after a stopped attempt](images/fix-answered.png)
 
-Then press **New chat** and ask the same question again: the new conversation uses the fixed skill.
+   1. **✓ Answered without failed scripts (attempt 2)** — what the stopped attempt had changed and was undone before asking again (here nothing: its failed script was rolled back), and the rule added to `revit-csharp-learned`.
+   2. The answer.
 
-The rules it saves are in **⚙ → Skills**, in your own skill next to the built-in one ([Settings](07-settings.md)).
+The next conversations use the saved rule, so the same mistake is not made again. The rules are in **⚙ → Skills**, in your own skill next to the built-in one ([Settings](07-settings.md)); **/clear-learned-skill** clears them (a copy is kept).
 
-> **Built with the SDK** — skills are the SDK's `SKILL.md` skills, loaded by the agent when a task needs them (`load_skill`); the fix runs as a second SDK session with its own instructions. See [Skills guide](../../../SKILLS-GUIDE.md).
+## When there is no answer
+
+If every attempt stops, the pane says **✗ No answer: all 3 attempts stopped at a failed script…**, lists each attempt's error and what was undone — the model is as it was before the question. A question also stops early:
+
+- **■ Stopped after attempt 2: the script failed the same way …** — the same failure again and no new rule was found.
+- **■ Stopped: the question took more than 5 minutes.** — the time the cards wait for you and Fix the skill takes is not counted.
+- **■ Not asked again: the rule was rejected and you chose to stop.**
+
+The failed script's **✗** is a button: click it to run Fix the skill yourself. When it saved a rule, **Ask again** undoes the attempt's changes (you approve it) and asks the question again.
+
+## Settings
+
+In **⚙ → Agent** ([Settings](07-settings.md#agent)): **Attempts per question** (1–5, default 3), **Fix the skill automatically** (off = the next attempt starts at once without looking for a rule; the ✗ still fixes), **Fix the skill steps** (the API lookups and test scripts the fix may run) and the **Fix the skill request**.
+
+> **Built with the SDK** — skills are the SDK's `SKILL.md` skills, loaded by the agent when a task needs them (`load_skill`); the fix runs as a second SDK session with its own instructions, and the undo uses the add-in's record of each change it made. See [Skills guide](../../../SKILLS-GUIDE.md).

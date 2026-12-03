@@ -13,7 +13,13 @@
 | The local model does not load (out of GPU memory) | Use a smaller model, a smaller **Context size**, or fewer **GPU layers** — or a llama.cpp server |
 | GPU memory stays full after switching local models | A model that was in use stays loaded until Revit closes — restart Revit after switching to another local model |
 | An answer stops with "Stopped" | You pressed Stop or Esc. Questions you queued are put back in the input |
-| A script failed (✗) | Click the ✗ to let the agent fix its skill ([Fix the Skill](06-fix-the-skill.md)), then ask again in a **New chat** |
+| "Attempt 1 of 3 failed — undoing its changes…" | A script failed: the attempt is undone and the question asked again, with a rule from Fix the skill if one is found ([Fix the Skill](06-fix-the-skill.md)). Approve or reject the rule card when it comes |
+| "✗ No answer: all 3 attempts stopped at a failed script …" | Every attempt failed; the model is as before the question. Click the ✗ to fix the skill, then **Ask again** — or ask in other words ([Fix the Skill](06-fix-the-skill.md#when-there-is-no-answer)) |
+| "■ Stopped after attempt 2: the script failed the same way …" or "■ Stopped: the question took more than 5 minutes" | The question was stopped and the model is as before it. Ask a smaller question, or in other words |
+| "■ The attempt's changes cannot be undone: …" | The newest step on Revit's Undo list is not the agent's (you changed the model meanwhile), or another model is active. The question was not asked again — check the model and use Revit's **Undo** if needed |
+| "The model gave no output for … seconds" | Ask again; if it happens again, restart Revit |
+| "The local model stopped responding and did not stop when asked …" | The graphics card or its driver may have stopped. Save your work and restart Revit |
+| A change should be taken back | Press **Undo** in Revit, or ask the agent "Undo that change." ([Asking](05-asking.md#undoing-a-change)) |
 | A model change has no effect | A model change applies from the next **New chat** |
 | Anything else | Report it on [GitHub Issues](https://github.com/akudo7/kudos-dotnet-agent-sdk/issues) — see [Reporting a problem](README.md#reporting-a-problem). The add-in's log is `%LocalAppData%\Kudos\RevitAgent\addin.log`; your settings are in the same folder |
 

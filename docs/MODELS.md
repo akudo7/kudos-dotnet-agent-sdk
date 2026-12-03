@@ -145,10 +145,10 @@ MODEL_ID=claude ./MyHost          # run the "claude" entry instead of models[0]
 | `seqMax` | `1` | Conversations the one context holds at once (1–256). `1`: sessions sharing the model take turns, and each switch processes the next conversation's whole prompt again. Greater than 1: each slot of `subAgentPolicy.slots` is its own sequence with its own KV cache — a parent resumes after a sub-agent with only the new tokens, and sub-agents or workflow participants on different slots run in parallel (their generation steps are decoded together). The slots in use must be below `seqMax` (`5` for the default slots 1–4). See [MULTI-AGENT.md](MULTI-AGENT.md#models-and-parallelism). |
 | `kvUnified` | `true` | With `seqMax` > 1: `true` = the sequences share the `contextSize` KV cells (one conversation may use all of them; idle conversations are evicted when it runs out, and a step waits when all others are running); `false` = each gets `contextSize / seqMax`. A shared KV slows conversations that run at the same time on a large model — see [CONFIGURATION.md](CONFIGURATION.md#3-models). |
 | `mtp` | unset (on when the model has an MTP head) | MTP speculative decoding — see [MTP speculative decoding](#mtp-speculative-decoding). |
-| `effort` | `null` | **Ignored** for `LlamaCpp`. `Validate()` still checks the value. |
+| `effort` | `null` | `low`, `medium` or `xhigh`; `null` and `high` reason at `medium` (the chat template has no `high`). The default is `medium`, not the stock template's `xhigh`, which thinks far longer and can spend the whole `maxTokens` on thinking, ending the call with no answer. |
 | `serverUrl`, `region`, `timeoutSeconds`, `maxRetries` | — | Not used. |
 
-Settings that `kudos-agent.json` does not expose use fixed values when the client comes from `ChatClientFactory`: seed `42`, batch size `512`, reasoning effort `"xhigh"`, and the llama.cpp default GPU split. To change them, create the client directly:
+Settings that `kudos-agent.json` does not expose use fixed values when the client comes from `ChatClientFactory`: seed `42`, batch size `512`, and the llama.cpp default GPU split. To change them, create the client directly:
 
 ```csharp
 var client = await LlamaSharpChatClient.CreateAsync(
@@ -156,7 +156,7 @@ var client = await LlamaSharpChatClient.CreateAsync(
     new LlamaSharpChatClientOptions
     {
         Temperature = 0.2f, MaxTokens = 16384, Seed = 42, BatchSize = 512,
-        ReasoningEffort = "medium",                      // "xhigh" | "medium" | "low"; unknown values → "xhigh"
+        ReasoningEffort = "medium",                      // the default; "medium" | "low" | "xhigh" — any other value is rendered as "medium"
         SplitMode = LLama.Native.GPUSplitMode.None,      // single-GPU execution; null = llama.cpp default
         TensorSplit = [3f, 2f],                          // per-GPU layer ratio; null = by free VRAM
         SeqMax = 5, KvUnified = true,                    // several conversations (requests pick one by slot — LlamaServerSlot.OptionKey)

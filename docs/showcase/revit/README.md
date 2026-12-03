@@ -24,7 +24,7 @@ For example, asked "How many structural columns are on each level of this model?
 ## Highlights
 
 - **The LLM runs inside the Revit process** (local model — the model data is not sent anywhere)
-- **Every script runs only after the user approves it**; code that changes the model runs in one transaction and is rolled back on error
+- **Every script runs only after the user approves it**; code that changes the model runs in one transaction — one step of Revit's **Undo**, which the agent also undoes when you ask — and is rolled back on error
 - **Runaway scripts are stopped** (infinite loops, deep recursion) so Revit does not crash
 - **The agent checks the Revit API on the computer before writing code**: types, members and their documentation, from the Revit installed there, with no approval needed
 - **Answers render as Markdown** in the pane — tables with copy as Markdown / Excel
@@ -35,9 +35,9 @@ For example, asked "How many structural columns are on each level of this model?
 - **Send / Stop on one button**: Esc also stops the answer. Questions typed while the agent works wait in a queue and are sent in turn; Stop puts them back in the input
 - **Past questions**: ↑ in an empty input lists them (kept across Revit sessions), Tab puts one back in the input
 - **Images and PDF**: attach with the 📎 button or drop files on the pane; thumbnails show above the input (✕ removes one) and in the question. Images go to models that accept them; a PDF is given to the agent by its path
-- **Slash commands**: `/new` (new conversation), `/compact [focus]` (summarize the conversation so far to free context), `/settings`, `/skills`, `/help`
+- **Slash commands**: `/new` (new conversation), `/compact [focus]` (summarize the conversation so far to free context), `/settings`, `/skills`, `/clear-learned-skill` (clear the rules Fix the skill learned — a copy is kept), `/help`
 - **Under the input**: the model in use and the tokens of the conversation
-- **Fix the skill**: a failed script's ✗ is a button. The agent proposes a rule from the script that then ran, or from the API it looks up and proves with a read-only check; once you approve it, it is saved to your own skill and the ✗ turns ✅. An answer reached after failed scripts is marked, so you can ask again
+- **Answers only from attempts without a failed script**: a failed script stops the attempt and undoes its changes; **Fix the skill** looks up the API, proposes a rule (you approve it) and the question is asked again — up to 3 attempts. The rule is saved to your own skill only after it worked
 - **Approvals**: an approval card shows the full code before it runs. A bypass mode (shown in a warning colour) grants every approval without asking, for a trusted session
 
 ## Settings

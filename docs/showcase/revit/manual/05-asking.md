@@ -2,7 +2,7 @@
 
 [Manual](README.md) · Previous: [Models](04-models.md) · Next: [Fix the Skill](06-fix-the-skill.md)
 
-Ask about the open model in plain words. The agent reads the model with its tools, and when it needs to compute something, writes C# and asks you before running it.
+Ask about the open model in plain words. The agent reads the model with its tools, and when it needs to compute or change something, writes C# and asks you before running it.
 
 ## A question and its answer
 
@@ -13,6 +13,8 @@ Ask about the open model in plain words. The agent reads the model with its tool
 3. A tool the agent used — click the row to see what it sent and what came back.
 4. The input. **Enter** sends, **Shift+Enter** starts a new line.
 5. **Ask before running**, the model in use and the context used.
+
+A finished answer sits in a green frame. When you scroll back through a long answer, its question stays pinned at the top of the pane — click it to go to the question. **New chat** starts a new conversation with an empty pane.
 
 ## Approving a script
 
@@ -33,6 +35,19 @@ When the agent wants to run code inside Revit, it stops and shows the code:
 2. **Approved** — your decision is recorded in the conversation.
 3. The answer as a table. Right-click a table to copy it as Markdown or for Excel.
 4. **Copy** copies the whole answer.
+
+## Undoing a change
+
+Every change the agent makes is one step of Revit's **Undo**, named "Kudos Agent: …" — one approved script that modifies the model. Press **Undo** in Revit (Ctrl+Z) to take it back and **Redo** to bring it back — or ask the agent:
+
+![A change, then "Undo that change."](images/undo-change.png)
+
+1. The change: the agent changed the model after you approved it.
+2. You ask: "Undo that change."
+3. The agent asks first — **Approve a change to the model?** — and lists the steps it will undo by name; the row records your decision.
+4. It tells you what was undone.
+
+The agent undoes only its own changes of this conversation, newest first: one, several ("Undo the last two changes") or all of them ("Undo every change you made in this chat"). If your own work in Revit is on top of its change, it refuses instead of undoing yours. "Redo it." brings an undone change back — until another change is made.
 
 ## Seeing how the agent thinks
 
@@ -62,7 +77,7 @@ Images go to models that can see images (a local model with an **Image projector
 ## Past questions and commands
 
 - **↑** in an empty input lists your past questions (kept across Revit sessions); **Tab** puts the selected one back in the input.
-- **/** starts a command — **/new**, **/compact [focus]** (summarize the conversation so far to free context), **/settings**, **/skills**, **/help**:
+- **/** starts a command — **/new**, **/compact [focus]** (summarize the conversation so far to free context), **/settings**, **/skills**, **/clear-learned-skill** (clear the rules Fix the skill learned — a copy is kept), **/help**:
 
 ![/help lists the commands](images/slash-help.png)
 
