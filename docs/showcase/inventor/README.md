@@ -1,10 +1,10 @@
-# Kudos Agent for Autodesk Inventor (Evaluation)
+# Kudos Agent for Autodesk® Inventor® (Evaluation)
 
 An application built on Kudos Agent SDK: an AI agent add-in that runs **inside Autodesk Inventor 2027**. This page describes the add-in; it is available for evaluation.
 
-**Download:** [KudosAgent-1.0.0-Inventor2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/inventor-agent-v1.0.0/KudosAgent-1.0.0-Inventor2027.zip) and the evaluation License Key [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/inventor-agent-v1.0.0/kudos-evaluation.license) — on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/inventor-agent-v1.0.0), with the SHA-256 of the zip and the key's last day (the key also works for Kudos Agent for Autodesk Revit)
+**Download:** [KudosAgent-1.0.0-Inventor2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/inventor-agent-v1.0.0/KudosAgent-1.0.0-Inventor2027.zip) and the evaluation License Key [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/inventor-agent-v1.0.0/kudos-evaluation.license) — on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/inventor-agent-v1.0.0), with the SHA-256 of the zip and the key's last day (the key also works for Kudos Agent for Autodesk® Revit®)
 
-**Demo video:** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent over A2A (shown with Kudos Agent for Autodesk Revit — the Inventor add-in has the same pane and A2A)
+**Demo video:** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent over A2A (shown with Kudos Agent for Autodesk® Revit® — the Inventor add-in has the same pane and A2A)
 
 **Documentation:** [User manual](manual/README.md) (with screenshots) · [Installing for evaluation](INSTALL.md) · [Built with Kudos Agent SDK](BUILT-WITH-SDK.md) — which SDK part is behind each feature
 
@@ -37,9 +37,9 @@ A change — for example "Set the Length parameter of Plate:1 to 120 mm." — is
 - **Send / Stop on one button**: Esc also stops the answer. Questions typed while the agent works wait in a queue and are sent in turn; Stop puts them back in the input
 - **Past questions**: ↑ in an empty input lists them (kept across Inventor sessions), Tab puts one back in the input
 - **Images and PDF**: attach with the 📎 button or drop files on the pane; thumbnails show above the input (✕ removes one) and in the question. Images go to models that accept them; a PDF is given to the agent by its path
-- **Slash commands**: `/new` (new conversation), `/compact [focus]` (summarize the conversation so far to free context), `/settings`, `/skills`, `/help`
+- **Slash commands**: `/new` (new conversation), `/compact [focus]` (summarize the conversation so far to free context), `/settings`, `/skills`, `/clear-learned-skill` (clear the rules Fix the skill learned — a copy is kept), `/help`
 - **Under the input**: the model in use and the tokens of the conversation
-- **Fix the skill**: a failed script's ✗ is a button. The agent proposes a rule from the script that then ran, or from the API it looks up and proves with a read-only check; once you approve it, it is saved to your own skill and the ✗ turns ✅. An answer reached after failed scripts is marked, so you can ask again
+- **Answers only from attempts without a failed script**: a failed script stops the attempt and undoes its changes; **Fix the skill** looks up the API, proposes a rule (you approve it) and the question is asked again — up to 3 attempts. The rule is saved to your own skill only after it worked
 - **Approvals**: an approval card shows the full code before it runs. A bypass mode (shown in a warning colour) grants every approval without asking, for a trusted session
 
 ## Settings

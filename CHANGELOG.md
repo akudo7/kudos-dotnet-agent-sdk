@@ -11,6 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Changed
 
+- The EULA ([LICENSE](LICENSE)) says that third-party API documentation the agent sends to a language model (e.g. an Autodesk product's API documentation) is sent at the user's own responsibility under its owner's terms (user instruction 2026-12-04)
 - **Breaking:** in-process models (`LlamaCpp`) reason at `medium` by default instead of `xhigh`, which thought far longer and could use up `maxTokens` with no answer; `config.effort` picks `low`, `medium` or `xhigh` (`high` runs at `medium`) — [MODELS.md](docs/MODELS.md)
 - License levels: MCP servers and image / PDF input (attachments, `view_image`) need no more than `development` — `professional` adds the model vendors' APIs, `enterprise` adds A2A; keys only gain features
 - Licensing guide: a License Key is valid for at most one year from the day it is issued — ask for a renewed key before its `exp` date

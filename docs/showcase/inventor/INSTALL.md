@@ -1,4 +1,4 @@
-# Installing Kudos Agent for Autodesk Inventor (Evaluation)
+# Installing Kudos Agent for Autodesk® Inventor® (Evaluation)
 
 Kudos Agent is an AI agent that runs inside **Autodesk Inventor 2027**: it reads the open part, assembly or drawing, writes Inventor API C# code, runs it after you approve it, and answers with a table. This page takes you from the download to the first answer.
 
@@ -12,8 +12,36 @@ Version 1.0.0 — for evaluation under the [license agreement](https://github.co
 | Inventor | Autodesk Inventor **2027** |
 | A model | One of: **an NVIDIA GPU** for a local model (24 GB of GPU memory for the 27B model; a small model also runs on the CPU), **a llama.cpp server** (`llama-server`) on this or another computer, or an API key of a model vendor (Claude and others) |
 | NVIDIA driver | For a local model on the GPU: a driver that supports CUDA 13 |
+| NVIDIA CUDA Toolkit | For a local model on the GPU: **CUDA Toolkit 13** — see below. Not needed for a llama.cpp server, a vendor's model, or a local model on the CPU |
 
 No administrator rights are needed: the add-in is installed for your Windows user only.
+
+### Local Models on the GPU: Install the NVIDIA CUDA Toolkit 13
+
+The add-in does not include NVIDIA's CUDA libraries. A local model runs on the GPU with the cuBLAS library of the NVIDIA CUDA Toolkit installed on this computer; without it, local models run on the CPU (much slower — the **Models** tab then says "runs on the CPU").
+
+1. Install or update the **NVIDIA driver** from [NVIDIA's driver page](https://www.nvidia.com/drivers) (a driver that supports CUDA 13). Since CUDA 13.1 the toolkit's installer does not include the driver.
+2. Download the **CUDA Toolkit 13** from [NVIDIA's download page](https://developer.nvidia.com/cuda-downloads): **Windows → x86_64 → your Windows version → exe (local)**.
+3. Run it (it needs administrator rights) and accept NVIDIA's license. **Express** installs everything; with **Custom** the add-in needs only the **cuBLAS** library.
+4. The installer puts `cublas64_13.dll` and `cublasLt64_13.dll` in the toolkit's `bin\x64` folder and sets the `CUDA_PATH` environment variable to the toolkit's folder (for example `C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.1`). Restart Inventor if it was running — the add-in looks for the files when Inventor starts.
+
+To check: in **⚙ Settings → Models**, a local model's line no longer says "runs on the CPU"; the add-in's log (`addin.log`) has a line starting with `llama backend: cuda13` that names the folder the cuBLAS files came from.
+
+#### Where the Add-in Looks for cuBLAS
+
+The add-in needs **both** `cublas64_13.dll` and `cublasLt64_13.dll` (CUDA 13 — `cublas64_12.dll` and other versions are not used) in the same folder. When Inventor starts, it looks in these folders, in this order, and uses the first one that has both files:
+
+| # | Folder | Notes |
+|---|---|---|
+| 1 | The add-in's own `runtimes\win-x64\native\cuda13` folder (`%AppData%\Autodesk\ApplicationPlugins\KudosAgentInventor.bundle\Contents\Kudos.Inventor.Addin\runtimes\win-x64\native\cuda13`) | The zip does not put cuBLAS there. Files you copy there are deleted when you install the add-in again (an update) or uninstall it — use `CUDA_PATH` instead |
+| 2 | `%CUDA_PATH%\bin\x64`, then `%CUDA_PATH%\bin` | `CUDA_PATH` names the folder that **contains** `bin` — not `bin` itself |
+| 3 | The same for every `CUDA_PATH_V13_<n>` variable (`CUDA_PATH_V13_1`, `CUDA_PATH_V13_2` …), the highest `<n>` first | The toolkit's installer sets one for each CUDA 13 version — they are used when `CUDA_PATH` names another CUDA version (for example 12) |
+
+The variables can be system or user environment variables (**Settings → System → About → Advanced system settings → Environment Variables**). The `PATH` variable is not searched — a cuBLAS that is only on the `PATH` is not used.
+
+#### Without the Full Toolkit
+
+NVIDIA also publishes the cuBLAS library alone. Download the newest `libcublas-windows-x86_64-13.<version>-archive.zip` from [NVIDIA's cuBLAS download folder](https://developer.download.nvidia.com/compute/cuda/redist/libcublas/windows-x86_64/) (its license is NVIDIA's [CUDA license](https://developer.download.nvidia.com/compute/cuda/redist/libcublas/LICENSE.txt)), extract it to a folder of your own (for example `C:\NVIDIA\libcublas-13`) — it holds `bin\x64\cublas64_13.dll` and `bin\x64\cublasLt64_13.dll` — and add a **user** environment variable `CUDA_PATH` = that folder (the one that contains `bin`; if `CUDA_PATH` already names another CUDA version, name the variable `CUDA_PATH_V13_0` instead). Then restart Inventor. The NVIDIA driver (step 1) is still needed.
 
 ## 2. Download
 
@@ -100,6 +128,7 @@ Your settings, skills and history stay in `%LocalAppData%\Kudos\InventorAgent`, 
 | `Install.cmd` says "Another copy of Kudos Agent is installed" | An older copy of the add-in itself is in `%AppData%\Autodesk\Inventor 2027\Addins` (a `Kudos.Inventor.Addin.addin` that names the DLL, with a `Kudos.Inventor.Addin` folder) — remove both there |
 | No **Coding Agent** panel on the Tools tab | The add-in is still blocked, or not set to load automatically: in the Add-In Manager (section 4) clear **Block** and check **Loaded/Unloaded** and **Load Automatically** |
 | "Not installed — …" when installing the key | The key has ended: download the current `kudos-evaluation.license` from the latest release |
+| The Models tab says "runs on the CPU — NVIDIA CUDA Toolkit 13 not found" | Install the CUDA Toolkit 13 ([Local Models on the GPU](#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) and restart Inventor. If it is installed, check that `cublas64_13.dll` and `cublasLt64_13.dll` are together in one of the folders of [Where the Add-in Looks for cuBLAS](#where-the-add-in-looks-for-cublas) — for example that `CUDA_PATH` names the folder that contains `bin`. "no NVIDIA driver": install the driver first |
 | The local model does not load (out of GPU memory) | Use a smaller model, a smaller context, or fewer GPU layers in the model's settings — or a llama.cpp server |
 | GPU memory stays full after switching local models | A model that was in use stays loaded until Inventor closes — restart Inventor after switching to another local model |
 | A2A: "Could not start: Could not load file or assembly 'Microsoft.AspNetCore …'" | .NET was updated while Inventor was running — restart Inventor |
@@ -107,4 +136,4 @@ Your settings, skills and history stay in `%LocalAppData%\Kudos\InventorAgent`, 
 
 ## Third-Party Software
 
-The add-in includes NVIDIA cuBLAS (`cublas64_13.dll`, `cublasLt64_13.dll` — redistributed under the NVIDIA CUDA Toolkit license, included next to the files) and the components listed in `THIRD-PARTY-NOTICES.txt` in the add-in's folder.
+The add-in includes the components listed in `THIRD-PARTY-NOTICES.txt` in the add-in's folder. It does not include NVIDIA's CUDA libraries (you install the CUDA Toolkit yourself — [Local Models on the GPU](#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)).

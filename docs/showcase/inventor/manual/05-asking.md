@@ -14,6 +14,8 @@ Ask about the open part, assembly or drawing in plain words. The agent reads the
 4. The model in use, and **Ask before running**.
 5. How much of the model's context the conversation uses.
 
+A finished answer sits in a green frame. When you scroll back through a long answer, its question stays pinned at the top of the pane — click it to go to the question. **New chat** starts a new conversation with an empty pane.
+
 ## Approving a script
 
 When the agent wants to run code inside Inventor, it stops and shows the code:
@@ -36,16 +38,16 @@ When the agent wants to run code inside Inventor, it stops and shows the code:
 
 ## Undoing a change
 
-Every change the agent makes is **one step of Inventor's Undo**: one approved script that modifies the document, or one parameter change. Press **Undo** in Inventor (Ctrl+Z) to take it back and **Redo** to bring it back — or ask the agent:
+Every change the agent makes is one step of Inventor's **Undo**, named "Kudos Agent: …" — one approved script that modifies the document, or one parameter change. Press **Undo** in Inventor (Ctrl+Z) to take it back and **Redo** to bring it back — or ask the agent:
 
 ![A change, then "Undo that change."](images/undo-change.png)
 
 1. The change: the agent set a parameter after you approved it.
 2. You ask: "Undo that change."
-3. The agent runs Inventor's own Undo command in a short script (you approve it) — one step per change.
-4. It checks the value afterwards and tells you what was undone.
+3. The agent asks first — **Approve a change to the document?** — and lists the steps it will undo by name.
+4. It tells you what was undone.
 
-To go back several changes, ask for them one by one or press Undo that many times.
+The agent undoes only its own changes of this conversation, newest first: one, several ("Undo the last two changes") or all of them ("Undo every change you made in this chat"). If your own work in Inventor is on top of its change, it refuses instead of undoing yours. "Redo it." brings an undone change back — until another change is made.
 
 ## Seeing how the agent thinks
 
@@ -78,7 +80,7 @@ Images go to models that can see images (a local model with an **Image projector
 ## Past questions and commands
 
 - **↑** in an empty input lists your past questions (kept across Inventor sessions); **Tab** puts the selected one back in the input.
-- **/** starts a command — **/new**, **/compact [focus]** (summarize the conversation so far to free context), **/settings**, **/skills**, **/help**:
+- **/** starts a command — **/new**, **/compact [focus]** (summarize the conversation so far to free context), **/settings**, **/skills**, **/clear-learned-skill** (clear the rules Fix the skill learned — a copy is kept), **/help**:
 
 ![/help lists the commands](images/slash-help.png)
 

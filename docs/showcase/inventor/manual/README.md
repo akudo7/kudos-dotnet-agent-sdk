@@ -1,4 +1,4 @@
-# Kudos Agent for Autodesk Inventor — User Manual
+# Kudos Agent for Autodesk® Inventor® — User Manual
 
 Version 1.0.0 · Autodesk Inventor 2027 · [Built with Kudos Agent SDK](../BUILT-WITH-SDK.md)
 
@@ -24,7 +24,7 @@ Both are on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/
 3. [License Key](03-license.md) — the evaluation key and the About screen
 4. [Models](04-models.md) — a local model, a llama.cpp server or a vendor's model
 5. [Asking](05-asking.md) — questions, approvals, tables, undo, attachments, past questions, commands
-6. [Fix the Skill](06-fix-the-skill.md) — turning a failed script into a rule the agent keeps
+6. [Fix the Skill](06-fix-the-skill.md) — a failed script: the attempt undone, a rule learned, the question asked again
 7. [Settings](07-settings.md) — instructions, skills, MCP, A2A, agent options
 8. [Editions](08-editions.md) — what Basic, Pro and Unlimited include
 9. [Troubleshooting](09-troubleshooting.md)
@@ -43,4 +43,4 @@ Issues are public: never paste a License Key, an API key, or anything from your 
 
 ## Contact
 
-Questions about Kudos Agent for Autodesk Inventor, a commercial license (Basic, Pro or Unlimited) or a key after the evaluation: [Akira Kudo on LinkedIn](https://www.linkedin.com/in/akira-kudo-4b04163/).
+Questions about Kudos Agent for Autodesk® Inventor®, a commercial license (Basic, Pro or Unlimited) or a key after the evaluation: [Akira Kudo on LinkedIn](https://www.linkedin.com/in/akira-kudo-4b04163/).
