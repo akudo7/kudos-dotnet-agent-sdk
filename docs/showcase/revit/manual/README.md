@@ -23,8 +23,8 @@ Both are on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/
 2. [Installation](02-install.md) — download, install, first start
 3. [License Key](03-license.md) — the evaluation key and the About screen
 4. [Models](04-models.md) — a local model, a llama.cpp server or a vendor's model
-5. [Asking](05-asking.md) — questions, approvals, tables, attachments, past questions, commands
-6. [Fix the Skill](06-fix-the-skill.md) — turning a failed script into a rule the agent keeps
+5. [Asking](05-asking.md) — questions, approvals, tables, undo, attachments, past questions, commands
+6. [Fix the Skill](06-fix-the-skill.md) — a failed script: the attempt undone, a rule learned, the question asked again
 7. [Settings](07-settings.md) — instructions, skills, MCP, A2A, agent options
 8. [Editions](08-editions.md) — what Basic, Pro and Unlimited include
 9. [Troubleshooting](09-troubleshooting.md)

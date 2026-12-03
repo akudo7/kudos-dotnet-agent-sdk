@@ -34,11 +34,12 @@ All the fields of a local model:
 |---|---|
 | **Model file (.gguf)** | The full path of the model's GGUF file |
 | **Image projector (.gguf, optional)** | The model's `mmproj` file. With it the model looks at images you attach and at the view (`capture_view`); empty = text only |
-| **Context size (tokens)** | How much conversation the model holds (a new model starts at 32,768). Long chats are compressed to fit it. More needs more GPU memory |
+| **Context size (tokens)** | How much conversation the model holds (a new model starts at 248,000). Long chats are compressed to fit it. More needs more GPU memory |
 | **GPU layers** | How much of the model runs on the GPU: 999 = all (fastest), 0 = CPU only |
 | **Temperature** | 0 – 2 (default 0.2). Lower = steadier, more repeatable answers |
 | **Max tokens per answer** | The longest answer (default 8,192). An answer that reaches it is written again once (the **Agent** tab can turn that off) |
 | **Speculative decoding (MTP)** | **Auto** (default) = on when the model has an MTP head. The answers are the same, only faster. **Off** if you see a problem |
+| **Reasoning effort** | How long the model thinks before answering: **low**, **medium** (default), **xhigh**. **xhigh** thinks much longer and may use up the answer's tokens |
 | **Name (optional)** | The name in the list. Empty = the file name. Give one to keep two set-ups of the same file apart |
 
 **Advanced** (open it under the fields — usually left as they are):
@@ -79,10 +80,11 @@ All the fields of a llama.cpp server:
 | **Server URL (required)** | The server's address, ending in `/v1/` — for example `http://localhost:8080/v1/`, or another computer's address |
 | **Read from server** | Asks the server for its model and context size and fills the two fields below |
 | **Model (as the server names it)** | The model name the server reports (filled by **Read from server**) |
-| **Context size of the server (tokens)** | The context of one request — the server's `--ctx-size` divided by its `--parallel`. Filled by **Read from server**; long chats are compressed to fit it |
+| **Context size of the server (tokens)** | The context of one request — the server's `--ctx-size` divided by its `--parallel` (a new model starts at 248,000). Filled by **Read from server**; long chats are compressed to fit it |
 | **Image input** | Turn it on when the server was started with `--mmproj` (for Qwen-VL models also `--image-min-tokens 1024`). Then you can attach images |
 | **Temperature** | 0 – 2 (default 0.2). Lower = steadier answers |
 | **Max tokens per answer** | The longest answer (default 8,192) |
+| **Reasoning effort** | How long the model thinks before answering: **low**, **medium** (default), **xhigh** — sent with every request. **xhigh** thinks much longer and may use up the answer's tokens |
 
 **Advanced**:
 

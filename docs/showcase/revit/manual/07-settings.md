@@ -9,7 +9,7 @@ Open the settings with the gear in the pane's header. Changes apply from the nex
 ![Settings › Instructions](images/settings-instructions.png)
 
 1. **Instructions** — how you want the agent to work.
-2. **Your instructions** — added after the built-in instructions, for example "Report lengths in millimetres."
+2. **Your instructions** — added after the built-in instructions, for example "Report lengths in millimetres." **Restore the default (none)** empties it.
 3. **Replace the built-in instructions** (Advanced) — use your own text instead of the built-in instructions.
 4. **Save**.
 
@@ -20,6 +20,8 @@ Open the settings with the gear in the pane's header. Changes apply from the nex
 1. **New skill** — write your own procedure or rules.
 2. Turn a skill on or off.
 3. **Edit** — editing a built-in skill saves your own copy; the built-in one comes back when you delete yours.
+
+**Restore built-in skills** puts every built-in skill back as shipped and turns them on — it asks first; your own skills are kept. The rules Fix the skill saved are in your own skill `revit-csharp-learned` (it shows how many); **/clear-learned-skill** in the pane clears them (a copy is kept).
 
 ## MCP
 
@@ -46,7 +48,8 @@ Conversations from another agent show in the pane, one at a time with yours, and
 1. **Compress long conversations** — older messages are summarized before the context is full, so a long conversation can go on.
 2. **Show the model's thinking** — the Thinking rows in the pane ([Asking](05-asking.md)).
 3. **Limits** — tool calls per chat and how long a script may run.
-4. **Save**.
+4. When a script fails ([Fix the Skill](06-fix-the-skill.md)) — scroll down for the rest. **Attempts per question** (1–5, default 3): a failed script stops the attempt and undoes it, then the question is asked again. **Fix the skill automatically** (on by default): a rule is looked for before the next attempt; off = the next attempt starts at once (the ✗ still fixes). **Fix the skill steps** (1–16, default 8): the API lookups and test scripts the fix may run. **Stop a repeated thought** (2–10, default 4): a model call that keeps coming back to the same line is stopped and the question asked again. **Fix the skill request** (folded) is the text the fix starts from — **Restore the built-in text** puts it back.
+5. **Save**.
 
 ## About this extension
 
