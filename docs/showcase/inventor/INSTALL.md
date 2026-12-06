@@ -130,7 +130,7 @@ Your settings, skills and history stay in `%LocalAppData%\Kudos\InventorAgent`, 
 | "Not installed — …" when installing the key | The key has ended: download the current `kudos-evaluation.license` from the latest release |
 | The Models tab says "runs on the CPU — NVIDIA CUDA Toolkit 13 not found" | Install the CUDA Toolkit 13 ([Local Models on the GPU](#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) and restart Inventor. If it is installed, check that `cublas64_13.dll` and `cublasLt64_13.dll` are together in one of the folders of [Where the Add-in Looks for cuBLAS](#where-the-add-in-looks-for-cublas) — for example that `CUDA_PATH` names the folder that contains `bin`. "no NVIDIA driver": install the driver first |
 | The local model does not load (out of GPU memory) | Use a smaller model, a smaller context, or fewer GPU layers in the model's settings — or a llama.cpp server |
-| GPU memory stays full after switching local models | A model that was in use stays loaded until Inventor closes — restart Inventor after switching to another local model |
+| GPU memory stays full after switching local models | The previous local model is freed when the next one loads — on the first question after **Use**. If the memory is still full, restart Inventor |
 | A2A: "Could not start: Could not load file or assembly 'Microsoft.AspNetCore …'" | .NET was updated while Inventor was running — restart Inventor |
 | Anything else | The add-in's log is `%LocalAppData%\Kudos\InventorAgent\addin.log` |
 

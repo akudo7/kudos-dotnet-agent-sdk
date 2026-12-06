@@ -17,7 +17,7 @@
 | "… cannot see images — choose a model with image input" when attaching an image | The model in use is text-only. Set an **Image projector** for a local model, or start the llama.cpp server with one and turn on **Image input** ([Models](04-models.md)). PDFs work with any model |
 | A local model's line in **Models** says "runs on the CPU — NVIDIA CUDA Toolkit 13 not found" | Install the CUDA Toolkit 13 ([how](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) and restart AutoCAD. If it is installed: `cublas64_13.dll` and `cublasLt64_13.dll` must be together in a folder the add-in looks in — `%CUDA_PATH%\bin\x64` and the others in [Where the Add-in Looks for cuBLAS](../INSTALL.md#where-the-add-in-looks-for-cublas). "no NVIDIA driver": install the driver first |
 | The local model does not load (out of GPU memory) | Use a smaller model, a smaller **Context size**, or fewer **GPU layers** — or a llama.cpp server |
-| GPU memory stays full after switching local models | A model that was in use stays loaded until AutoCAD closes — restart AutoCAD after switching to another local model |
+| GPU memory stays full after switching local models | The previous local model is freed when the next one loads — on the first question after **Use**. If the memory is still full, restart AutoCAD |
 | A2A: "Could not start: Could not load file or assembly 'Microsoft.AspNetCore …'" | .NET was updated while AutoCAD was running — restart AutoCAD |
 | A2A does not start next to Kudos Agent for Revit or Inventor | They use port 8765 by default — give each another **Port** ([Settings](07-settings.md)) |
 | An answer stops with "Stopped" | You pressed Stop or Esc. Questions you queued are put back in the input |

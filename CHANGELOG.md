@@ -31,6 +31,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Fixed
 
+- Add-in guides, manuals and release notes (Revit, Inventor, AutoCAD): switching to another local model frees the previous one as the next one loads — no restart needed; restart only if the GPU memory stays full
 - Add-ins: a new local model starts at a 1,048,576-token context with the q4_0 KV cache (was 248,000 and f16 — 1M with f16 does not fit two 24 GB GPUs); a new llama-server model also starts at 1,048,576 until Read from server
 - Add-ins: Fix the skill writes its rules in English, like the built-in skill, whatever language the question was in (the request ends with a language note; a copied note is not saved in the rule)
 - Add-ins: the pane no longer shows a language note (e.g. "[Reply in English.]") that the model copied into its answer; the conversation keeps the model's text unchanged
