@@ -20,7 +20,9 @@ Version 1.x: the public API follows semantic versioning — a breaking change co
 
 The model entry in `kudos-agent.json` sets:
 
-- **Model and hardware** — the GGUF path (`model`), `gpuLayers`, `mainGpu`, `contextSize`, `temperature`, `maxTokens`
+- **Model and hardware** — the GGUF path (`model`), `gpuLayers`, `mainGpu`, `contextSize`, `temperature`, `maxTokens`, CPU threads (`threads` / `batchThreads` — default: the physical cores, at most 8)
+- **Memory and speed** — KV cache types (`cacheTypeK` / `cacheTypeV`), `flashAttention`, tensor placement (`overrideTensors`) and the physical batch (`ubatchSize`) — llama-server's `-ctk` / `-ctv` / `-fa` / `-ot` / `-ub`
+- **Chat templates** — prompts follow the loaded model's chat template: the standard Qwen3 format, or a template's own format when it writes the reasoning-effort line itself and keeps the reasoning inline (for example Qwen4 — byte-identical with llama.cpp); `effort` takes the template's values. A model split into several GGUF files is given by its first part
 - **Several conversations in one context** — `seqMax` / `kvUnified`: a parent and its sub-agents keep their own KV caches and run in parallel (see [CONFIGURATION.md](../CONFIGURATION.md))
 - **Images** — `mmproj` (the model's image projector GGUF): the model then takes images in attachments and `view_image` results, with incremental KV reuse; `imageMinTokens` / `imageMaxTokens` bound the tokens per image
 - **Faster generation** — `mtp` (MTP speculative decoding with the model's own MTP head — same output, faster generation): on by default when the model has an MTP head, such as Qwen3.8-27B, off otherwise; `false` turns it off; works with `seqMax` > 1 too

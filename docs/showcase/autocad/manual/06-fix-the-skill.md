@@ -10,7 +10,7 @@ The agent answers only from an attempt in which no script failed. When a script 
 
    ![Fix the skill proposes a rule](images/fix-proposal.png)
 
-   1. **Add this rule to the skill?** — the rule for your own skill (`autocad-csharp-learned`), with the check it ran.
+   1. **Add this rule to the skill?** — the rule for your own skill (`autocad-csharp-learned`), with the check it ran. Rules are written in English, like the built-in skill, whatever language you ask in.
    2. **Approve** gives the rule to the next attempt; **Reject** asks **Ask again without a new rule?** (**Reject** there stops the question).
 
 4. The same question is asked again with the rule — up to **3** attempts per question.

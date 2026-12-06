@@ -136,7 +136,7 @@ MODEL_ID=claude ./MyHost          # run the "claude" entry instead of models[0]
 
 | `config` key | Default | Description |
 |---|---|---|
-| `model` | — (required) | Path to the GGUF file. `Validate()` rejects an empty value. `CreateAsync` throws `FileNotFoundException` if the file does not exist. |
+| `model` | — (required) | Path to the GGUF file. `Validate()` rejects an empty value. `CreateAsync` throws `FileNotFoundException` if the file does not exist. A model split into several files (`<name>-00001-of-00002.gguf`, …) is given by its first part; llama.cpp reads the others from the same folder (a missing part, or another part named, throws `FileNotFoundException` saying which). |
 | `contextSize` | `4096` | llama.cpp context length in tokens. A prompt longer than this fails with a context-overflow exception. Keep `contextCompression.modelContextWindow` (or `config.contextWindow`) at or below this value so that compaction fires first. |
 | `gpuLayers` | `999` | Layers offloaded to the GPU (`999` = all). Lower it when the model does not fit in VRAM. The remaining layers run on the CPU. |
 | `mainGpu` | `0` | Index of the main GPU. |
@@ -144,8 +144,14 @@ MODEL_ID=claude ./MyHost          # run the "claude" entry instead of models[0]
 | `maxTokens` | `32768` | Maximum tokens generated per model call. |
 | `seqMax` | `1` | Conversations the one context holds at once (1–256). `1`: sessions sharing the model take turns, and each switch processes the next conversation's whole prompt again. Greater than 1: each slot of `subAgentPolicy.slots` is its own sequence with its own KV cache — a parent resumes after a sub-agent with only the new tokens, and sub-agents or workflow participants on different slots run in parallel (their generation steps are decoded together). The slots in use must be below `seqMax` (`5` for the default slots 1–4). See [MULTI-AGENT.md](MULTI-AGENT.md#models-and-parallelism). |
 | `kvUnified` | `true` | With `seqMax` > 1: `true` = the sequences share the `contextSize` KV cells (one conversation may use all of them; idle conversations are evicted when it runs out, and a step waits when all others are running); `false` = each gets `contextSize / seqMax`. A shared KV slows conversations that run at the same time on a large model — see [CONFIGURATION.md](CONFIGURATION.md#3-models). |
+| `threads` | unset (physical cores, at most 8) | CPU threads for generation (1–256). With the model on the GPU the effect is small; lower it to leave more cores to the host application. |
+| `batchThreads` | unset (= `threads`) | CPU threads for reading the prompt (1–256). |
+| `cacheTypeK` / `cacheTypeV` | unset (`f16`) | KV cache data types (llama-server `-ctk` / `-ctv`): `f32`, `f16`, `q8_0`, `q4_0`, `q4_1`, `q5_0`, `q5_1`. |
+| `flashAttention` | unset (llama.cpp decides) | Flash Attention (llama-server `-fa`). |
+| `overrideTensors` | unset | Tensor placement (llama-server `-ot`): `["per_layer_token_embd=CPU"]` keeps the matching tensors in main memory. Unknown buffer types are refused at load. |
+| `ubatchSize` | unset (`512`) | Tokens per decode step on the device (llama-server `-ub`). |
 | `mtp` | unset (on when the model has an MTP head) | MTP speculative decoding — see [MTP speculative decoding](#mtp-speculative-decoding). |
-| `effort` | `null` | `low`, `medium` or `xhigh`; `null` and `high` reason at `medium` (the chat template has no `high`). The default is `medium`, not the stock template's `xhigh`, which thinks far longer and can spend the whole `maxTokens` on thinking, ending the call with no answer. |
+| `effort` | `null` | A value the model's chat template takes — see [Chat templates and reasoning effort](#chat-templates-and-reasoning-effort). Qwen3-style templates: `low`, `medium` or `xhigh`; `null` and `high` reason at `medium` (the template has no `high`). The default is `medium`, not the stock template's `xhigh`, which thinks far longer and can spend the whole `maxTokens` on thinking, ending the call with no answer. |
 | `serverUrl`, `region`, `timeoutSeconds`, `maxRetries` | — | Not used. |
 
 Settings that `kudos-agent.json` does not expose use fixed values when the client comes from `ChatClientFactory`: seed `42`, batch size `512`, and the llama.cpp default GPU split. To change them, create the client directly:
@@ -156,12 +162,37 @@ var client = await LlamaSharpChatClient.CreateAsync(
     new LlamaSharpChatClientOptions
     {
         Temperature = 0.2f, MaxTokens = 16384, Seed = 42, BatchSize = 512,
-        ReasoningEffort = "medium",                      // the default; "medium" | "low" | "xhigh" — any other value is rendered as "medium"
+        ReasoningEffort = null,                          // null = the template's default; a value it does not take is refused (client.ReasoningEfforts)
+        CacheTypeK = "q8_0", CacheTypeV = "q8_0",        // KV cache types; null = f16
+        FlashAttention = true,                           // null = llama.cpp decides
+        OverrideTensors = ["per_layer_token_embd=CPU"],  // tensor placement (llama-server -ot); null = llama.cpp's
+        UBatchSize = 512,                                // tokens per decode step; null = 512
         SplitMode = LLama.Native.GPUSplitMode.None,      // single-GPU execution; null = llama.cpp default
         TensorSplit = [3f, 2f],                          // per-GPU layer ratio; null = by free VRAM
         SeqMax = 5, KvUnified = true,                    // several conversations (requests pick one by slot — LlamaServerSlot.OptionKey)
+        Threads = 6, BatchThreads = 6,                   // CPU threads; null = physical cores, at most 8 (BatchThreads null = Threads)
     });
 ```
+
+### Chat templates and reasoning effort
+
+The client writes its prompts in the format of the loaded model's chat template (`tokenizer.chat_template` in the GGUF):
+
+| Template | Prompt format | `effort` values (default) |
+|---|---|---|
+| Writes the effort line itself (`Reasoning effort is set to …`), tool results as turns of their own (`<\|im_start\|>tool`) and the reasoning inline before the answer — for example Qwen4 | the template's own format, byte-identical with llama.cpp's rendering of the same conversation | read from the template — for example `xhigh`, `high`, `low`, `off` (default `high`); `off` answers without reasoning |
+| Any other (Qwen3-style) | the SDK's standard Qwen3 format | `low`, `medium`, `xhigh` (default `medium`; `high` is taken as `medium`) |
+
+A value the template does not take is refused when the model loads, with the values it takes.
+The vocabularies that come with the first kind of template may mark the reasoning and tool-call tags (`<think>`,
+`</think>`, `<tool_call>`, `</tool_call>`) as control tokens. For that format the client writes generated control tokens
+as text, as llama.cpp's server does, so the reasoning, the tool calls and the answer are told apart; the end-of-turn token
+is never written (generation stops before it).
+`LlamaSharpChatClient.ReasoningEfforts` and `DefaultReasoningEffort` report them for the loaded model, and
+`LlamaSharpChatClient.ReadReasoningEfforts(modelPath)` reads them from a model file without loading it (only the GGUF
+header — the first file of a split model), so a settings screen can offer the values before the model is loaded. Past answers are
+rendered with an empty reasoning block in both formats: their reasoning stays in the KV cache while the conversation
+continues, and a whole-prompt rendering (after compaction, for example) leaves it out.
 
 ### MTP speculative decoding
 
@@ -203,6 +234,12 @@ depends on a near tie.
   change the generation speed or the time of the agent E2E classes, so it is not done.)
 - **Images**: with a projector, image positions are not given to the draft. Drafts right after an image may be kept less
   often; the output is unaffected.
+- **Models with several residual streams** (hyper-connections — for example Qwen4, whose MTP layer reads a hidden state
+  four times the embedding size): the hidden state comes from llama.cpp's NextN output, and the draft also sees the last
+  batch of each prompt. Such models generate fast without MTP, so the gain is small: Qwen4-35B-A3B on two RTX 3090, single
+  prompts, 68–99 % of drafts kept, −25 % to +8 % tokens per second.
+- **KV settings**: the draft context uses the model's `cacheTypeK`, `cacheTypeV` and `flashAttention` (unset: llama.cpp's
+  defaults, as for the model).
 - `StatefulLlamaExecutor.GetSpeculativeStats()` returns the drafted and kept counts; `GetLastGenerationStats(sequence)`
   returns the tokens and time of the most recent generation (without its prompt).
 

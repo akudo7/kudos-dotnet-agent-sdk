@@ -37,7 +37,7 @@ With an Unlimited key, **A2A** lets another agent — for example Claude Code on
 
 1. Turn the server on — it listens on this computer only (`127.0.0.1`; another computer reaches it through an ssh tunnel).
 2. **Port** — where it listens.
-3. How another agent connects.
+3. **Connecting** — how another agent connects: on this computer, or from another one through the ssh tunnel shown there.
 
 Conversations from another agent show in the pane, one at a time with yours, and their approvals come to you.
 

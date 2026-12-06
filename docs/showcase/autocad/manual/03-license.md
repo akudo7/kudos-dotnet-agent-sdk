@@ -24,9 +24,9 @@ The key is checked, then kept in the Windows Credential Manager of your Windows 
 
 ![About this extension with the evaluation key](images/about-evaluation.png)
 
-1. **Valid through** — the key's last day and the days left.
-2. **Edition** — **Pro** for the evaluation key.
-3. **Includes** — what the edition includes (see [Editions](08-editions.md)).
+1. The header shows the edition (**Pro** for the evaluation key) and the licensee.
+2. **Valid through** — the key's last day and the days left.
+3. **Edition** — what the key includes is listed under **Includes** (see [Editions](08-editions.md)).
 
 The header shows the edition and the licensee. When the key is close to its last day, the header shows a warning (from 30 days before for a yearly key, in the last week for the 30-day evaluation key) — ask for a new key then.
 

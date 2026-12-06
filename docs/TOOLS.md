@@ -345,7 +345,7 @@ schema, and the delegate. Building blocks from the public API:
 
 | Type | Use |
 |------|-----|
-| `ToolFunction.Create(Delegate, name, description)` | Wraps `AIFunctionFactory.Create`. It also turns non-string JSON arguments into strings for `string` parameters, so a model that sends `{"content": 10}` does not fail |
+| `ToolFunction.Create(Delegate, name, description)` | Wraps `AIFunctionFactory.Create`. It also turns non-string JSON arguments into strings for `string` parameters, so a model that sends `{"content": 10}` does not fail, and answers a call that lacks a required argument with an `ok: false` result naming it and the tool's parameters (the tool does not run) |
 | `ToolFunction.CreateWithContent(Delegate, name, description)` | Same, for a tool that returns images: an `AIContent` / `IEnumerable<AIContent>` result is passed on as is (`AIFunctionFactory` would serialize it to JSON). See [Returning images](#returning-images) |
 | `SafetyCheck.CheckAsync(ToolContext, SafetyOperation, CancellationToken)` | Runs the gate, then the approval handler if needed, and records the decision. Returns `null` when allowed, or the denial text |
 | `SafetyCheck.CheckAsync(ToolContext, SafetyOperation, Task<SafetyDecision>, CancellationToken)` | Same, for a decision you computed yourself (e.g. "always ask") |
@@ -538,10 +538,12 @@ A result without media is not changed. See [ATTACHMENTS.md](ATTACHMENTS.md).
    the reason, for example `{"ok":false,"error":"command rejected by user (approval denied): ..."}`
    or `... approval required but no approval handler available (fail-closed): ...`. The turn
    continues, and the base prompt tells the model not to retry denied commands.
-4. **Exceptions.** The built-in tools catch their expected failures. An exception that escapes a
-   tool, for example a missing required argument when the delegate is bound, is handled by the
-   `Microsoft.Extensions.AI` function-invocation loop, which reports an error result to the model.
-   Repeated consecutive errors end the turn (`AgentTurnFailed`).
+4. **Missing arguments and exceptions.** A call that lacks a required argument (or gives it as JSON
+   `null`) to a tool made with `ToolFunction` does not run: the model gets
+   `{"ok":false,"error":"<tool> was called without its required argument '<name>' — call it again with every required argument. Parameters: …"}`.
+   The built-in tools catch their expected failures. An exception that escapes a tool is handled by
+   the `Microsoft.Extensions.AI` function-invocation loop, which reports `Error: Function failed.` to
+   the model without the exception's text. Repeated consecutive errors end the turn (`AgentTurnFailed`).
 5. **Guards** run at the model-call boundary before tools execute
    ([CONFIGURATION.md](CONFIGURATION.md), `guard` section):
    - A tool call whose serialized arguments exceed `guard.maxToolArgsKb` (default 64 KB) never

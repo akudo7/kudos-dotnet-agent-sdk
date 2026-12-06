@@ -44,6 +44,12 @@ if (demo)
 }
 else
 {
+    // the in-process model runs on the llama.cpp libraries next to the program, when there are any
+    if (LlamaCppLibraries.FindFolder(AppContext.BaseDirectory) is { } llamaCpp)
+    {
+        LlamaCppLibraries.Use(llamaCpp);
+    }
+
     // the core SDK has no model client — register the in-process and remote providers, then create models[0]
     LlamaSharpChatClientProvider.Register();
     RemoteChatClientProvider.Register();

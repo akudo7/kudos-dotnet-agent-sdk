@@ -71,7 +71,8 @@ The add-in passes AutoCAD-specific tools (reading the drawing, its layers, entit
 
 - Autodesk AutoCAD 2027, a small test drawing built through the AutoCAD .NET API (walls, doors, columns on their own layers)
 - Kudos Agent SDK 1.0.0
-- Qwen3.8 27B (4-bit GGUF) through LLaMASharp / llama.cpp (CUDA) on 2 × NVIDIA GeForce RTX 3090
+- Qwen4 35B-A3B (4-bit GGUF) through LLaMASharp / llama.cpp (CUDA) on 2 × NVIDIA GeForce RTX 3090
+  (the demo video was recorded with an earlier example model; the pictures on these pages use Qwen4)
 - .NET 10, C# scripting with Roslyn, Microsoft Agent Framework
 
 ---

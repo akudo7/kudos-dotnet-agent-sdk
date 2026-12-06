@@ -7,10 +7,22 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Added
 
+- Add-ins: local models run Qwen4 35B-A3B in-process — the Models tab takes a split GGUF by its first file, reads the reasoning-effort choices from the model file and has Advanced fields for KV cache types, Flash attention, Ubatch size, Tensor placement, Threads and Batch threads
+- In-process models (`LlamaCpp`): `config.threads` / `config.batchThreads` (and `LlamaSharpChatClientOptions.Threads` / `BatchThreads`) set the CPU threads for generation and for reading the prompt — llama-server's `-t` / `-tb` ([CONFIGURATION.md](docs/CONFIGURATION.md#3-models))
+- `Kudos.Agent.Sdk.LlamaSharp`: `LlamaCppLibraries.FindFolder` / `Use` run the in-process model on a llama.cpp build of your choice (e.g. an official llama.cpp release) — loads its run-time backends (CUDA, the best CPU backend) and lists the devices ([API.md](docs/API.md#provider-registration))
+- In-process models: prompts follow the loaded model's chat template — templates with their own effort line and inline reasoning (e.g. Qwen4) get their format, byte-identical with llama.cpp; `effort` takes their values ([MODELS.md](docs/MODELS.md#chat-templates-and-reasoning-effort))
+- In-process models: `config.cacheTypeK` / `cacheTypeV` / `flashAttention` / `overrideTensors` / `ubatchSize` (also on `LlamaSharpChatClientOptions`) = llama-server's `-ctk` / `-ctv` / `-fa` / `-ot` / `-ub`; `LlamaSharpChatClient.ReasoningEfforts` ([CONFIGURATION.md](docs/CONFIGURATION.md))
+- In-process models with inline-reasoning templates write the reasoning and tool-call tags their vocabulary marks as control tokens (e.g. Qwen4) as text, as llama-server does — the reasoning, the calls and the answer are told apart ([MODELS.md](docs/MODELS.md#chat-templates-and-reasoning-effort))
+- In-process MTP works with models whose hidden state is wider than the embedding (several residual streams, e.g. Qwen4 — read from llama.cpp's NextN output); the MTP draft uses the model's `cacheTypeK` / `cacheTypeV` / `flashAttention` ([MODELS.md](docs/MODELS.md#mtp-speculative-decoding))
+- In-process models: a model split into several GGUF files is given by its first part; a missing part, or another part named, is reported by name ([MODELS.md](docs/MODELS.md))
+- `LlamaSharpChatClient.ReadReasoningEfforts(modelPath)` returns the reasoning efforts a model file's chat template takes and its default without loading the model (only the GGUF header is read) — for settings screens ([MODELS.md](docs/MODELS.md#chat-templates-and-reasoning-effort))
 - `Kudos.Agent.Sdk.A2A`: `A2AServerHostOptions.PrepareTurnText` — the host can change the text a served session gets (e.g. append a reply-language note); the task record and observers keep the requester's text.
 
 ### Changed
+- SDK dependencies updated: Anthropic 13.17.0, Google.GenAI 2.3.0, Microsoft.Extensions.AI.OpenAI 11.0.1 (with Microsoft.Extensions.AI.Abstractions 11.0.1), ModelContextProtocol 2.4.1
 
+- In-process models use the number of physical CPU cores, at most 8, as their CPU threads by default — before, half the logical processors (the same on CPUs with two threads per core, fewer threads on CPUs with more than 8 cores)
+- `LlamaSharpChatClientOptions.ReasoningEffort` is `string?` and null by default (= the template's default — still `medium` for Qwen3-style templates); an effort the loaded model's template does not take is now refused when the client is created instead of running at `medium`
 - The EULA ([LICENSE](LICENSE)) says that third-party API documentation the agent sends to a language model (e.g. an Autodesk product's API documentation) is sent at the user's own responsibility under its owner's terms (user instruction 2026-12-04)
 - **Breaking:** in-process models (`LlamaCpp`) reason at `medium` by default instead of `xhigh`, which thought far longer and could use up `maxTokens` with no answer; `config.effort` picks `low`, `medium` or `xhigh` (`high` runs at `medium`) — [MODELS.md](docs/MODELS.md)
 - License levels: MCP servers and image / PDF input (attachments, `view_image`) need no more than `development` — `professional` adds the model vendors' APIs, `enterprise` adds A2A; keys only gain features
@@ -19,6 +31,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Fixed
 
+- Add-ins: a new local model starts at a 1,048,576-token context with the q4_0 KV cache (was 248,000 and f16 — 1M with f16 does not fit two 24 GB GPUs); a new llama-server model also starts at 1,048,576 until Read from server
+- Add-ins: Fix the skill writes its rules in English, like the built-in skill, whatever language the question was in (the request ends with a language note; a copied note is not saved in the rule)
+- Add-ins: the pane no longer shows a language note (e.g. "[Reply in English.]") that the model copied into its answer; the conversation keeps the model's text unchanged
+- Add-ins (Revit, Inventor, AutoCAD): the agent may use values, names and data the user writes in the message — before, it could refuse them as unverified general knowledge (e.g. a table of values the user listed)
+- `Kudos.Agent.Sdk.LlamaSharp` uses a LLaMASharp 1.0.0 build whose dependencies stay on the .NET 10 line (10.0.13, M.E.AI 10.11.1): with 11.0 dependencies, a .NET 10 host that also loaded the A2A packages failed with a FileLoadException for Microsoft.Extensions.Logging.Abstractions
+- `LlamaSharpChatClient.Dispose()` frees what `CreateAsync` loaded — the context (with the MTP draft), the image projector and the weights — so a host that switches in-process models gets the GPU memory back; it freed nothing before. A client on the host's own executor still frees nothing
+- Tools made with `ToolFunction` (every built-in tool): a call without a required argument gets an `ok: false` result naming it and the tool's parameters, instead of M.E.AI's bare `Error: Function failed.` that gave the model nothing to correct ([TOOLS.md](docs/TOOLS.md))
 - `Kudos.Agent.Sdk.A2A`: the A2A server failed to start in a process whose `AppContext.BaseDirectory` is empty (an assembly loaded into its own load context by a host application) — the web host now gets an absolute content root and its address through the configuration.
 - `Kudos.Agent.Sdk.A2A`: the `a2a_<name>` tools could not be built from the obfuscated package ("Parameter is missing a name") — the tool now comes from a named method that keeps its parameter names; the schema the model sees is unchanged.
 

@@ -10,7 +10,7 @@ Version 1.0.0 — for evaluation under the [license agreement](https://github.co
 |---|---|
 | Windows | Windows 10 or 11, 64-bit |
 | AutoCAD | Autodesk AutoCAD **2027** (products built on AutoCAD, such as Civil 3D, are not supported) |
-| A model | One of: **an NVIDIA GPU** for a local model (24 GB of GPU memory for the 27B model; a small model also runs on the CPU), **a llama.cpp server** (`llama-server`) on this or another computer, or an API key of a model vendor (Claude and others) |
+| A model | One of: **an NVIDIA GPU** for a local model (two 24 GB GPUs for Qwen4 35B-A3B; a small model also runs on the CPU), **a llama.cpp server** (`llama-server`) on this or another computer, or an API key of a model vendor (Claude and others) |
 | NVIDIA driver | For a local model on the GPU: a driver that supports CUDA 13 |
 | NVIDIA CUDA Toolkit | For a local model on the GPU: **CUDA Toolkit 13** — see below. Not needed for a llama.cpp server, a vendor's model, or a local model on the CPU |
 
@@ -25,7 +25,7 @@ The add-in does not include NVIDIA's CUDA libraries. A local model runs on the G
 3. Run it (it needs administrator rights) and accept NVIDIA's license. **Express** installs everything; with **Custom** the add-in needs only the **cuBLAS** library.
 4. The installer puts `cublas64_13.dll` and `cublasLt64_13.dll` in the toolkit's `bin\x64` folder and sets the `CUDA_PATH` environment variable to the toolkit's folder (for example `C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.1`). Restart AutoCAD if it was running — the add-in looks for the files when AutoCAD starts.
 
-To check: in **⚙ Settings → Models**, a local model's line no longer says "runs on the CPU"; the add-in's log (`addin.log`) has a line starting with `llama backend: cuda13` that names the folder the cuBLAS files came from.
+To check: in **⚙ Settings → Models**, a local model's line no longer says "runs on the CPU"; the add-in's log (`addin.log`) has a line starting with `llama backend: cuda` that names the GPU and the folder the cuBLAS files came from.
 
 #### Where the Add-in Looks for cuBLAS
 
@@ -33,7 +33,7 @@ The add-in needs **both** `cublas64_13.dll` and `cublasLt64_13.dll` (CUDA 13 —
 
 | # | Folder | Notes |
 |---|---|---|
-| 1 | The add-in's own `runtimes\win-x64\native\cuda13` folder (`%AppData%\Autodesk\ApplicationPlugins\KudosAgentAutoCAD.bundle\Contents\runtimes\win-x64\native\cuda13`) | The zip does not put cuBLAS there. Files you copy there are deleted when you install the add-in again (an update) or uninstall it — use `CUDA_PATH` instead |
+| 1 | The add-in's own folder, where `llama.dll` is (`%AppData%\Autodesk\ApplicationPlugins\KudosAgentAutoCAD.bundle\Contents`) | The zip does not put cuBLAS there. Files you copy there are deleted when you install the add-in again (an update) or uninstall it — use `CUDA_PATH` instead |
 | 2 | `%CUDA_PATH%\bin\x64`, then `%CUDA_PATH%\bin` | `CUDA_PATH` names the folder that **contains** `bin` — not `bin` itself |
 | 3 | The same for every `CUDA_PATH_V13_<n>` variable (`CUDA_PATH_V13_1`, `CUDA_PATH_V13_2` …), the highest `<n>` first | The toolkit's installer sets one for each CUDA 13 version — they are used when `CUDA_PATH` names another CUDA version (for example 12) |
 
@@ -78,15 +78,15 @@ The add-in starts without a model ("No model yet — add one in Settings → Mod
 
 **A. A local model (runs inside AutoCAD)**
 
-1. Download a GGUF model file, for example Qwen3.8 27B (Q4_K_XL — about 17 GB, needs a 24 GB GPU) or a small one such as Qwen3.5 0.8B (Q4_K_M — runs on the CPU).
-2. Type: **Local model (GGUF, runs in AutoCAD)**. **Model file (.gguf)**: the full path of the file.
+1. Download a GGUF model file, for example Qwen4 35B-A3B (IQ4_XS — two files, about 30 GB, needs two 24 GB GPUs), with its image projector (the model's `mmproj` file) or a small one such as Qwen3.5 0.8B (Q4_K_M — runs on the CPU). A model split into several files is chosen by its first file (`…-00001-of-00002.gguf`); keep the others in the same folder.
+2. Type: **Local model (GGUF, runs in AutoCAD)**. **Model file (.gguf)**: the full path of the file. **Image projector**: the full path of the `mmproj` file (optional — the model then looks at images you attach and at the view).
 3. **Save**, then **Use** next to it in the list.
 
-A larger **Context size** needs more GPU memory.
+A new model starts at a 1,048,576-token **Context size** with **KV cache type** q4_0 (under **Advanced**): Qwen4 35B-A3B with its image projector then uses about 44 GB of two 24 GB GPUs. A larger context needs more GPU memory; with the f16 cache a 1,048,576-token context does not fit. For a smaller model, or one on the CPU, set a smaller **Context size** — at most the model's own — before you save it.
 
 **B. A llama.cpp server**
 
-1. Start `llama-server` with your model (for example `llama-server -m <model>.gguf --host 127.0.0.1 --port 8080 -c 65536 -ngl 999 --jinja`).
+1. Start `llama-server` with your model (for example `llama-server -m <model>.gguf --mmproj <mmproj>.gguf --host 127.0.0.1 --port 8080 -np 1 -c 1048576 -ctk q4_0 -ctv q4_0 -fa on -ngl 999 --jinja`).
 2. Type: **llama.cpp server (OpenAI-compatible)**. Server URL: `http://127.0.0.1:8080/v1/` (or the server's address).
 3. Click **Read from server**: it fills in the model and its context size.
 4. **Save**, then **Use**.
