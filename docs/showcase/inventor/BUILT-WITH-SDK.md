@@ -7,7 +7,7 @@ Kudos Agent for Inventor is one application of [Kudos Agent SDK](../../../README
 | One conversation per chat, kept as you ask follow-up questions; **New chat** starts another | `AgentSessionBuilder` → `CodingAgentSession`, `RunTurnEventsAsync` | [API — AgentSessionBuilder](../../API.md#agentsessionbuilder), [Sessions](../../SESSIONS.md) |
 | The answer streams in; **Thinking** rows; tool rows with their arguments and results | `AgentEvent` stream (`AgentTextDelta`, `AgentReasoningDelta`, tool events) | [API — AgentEvent](../../API.md#agentevent) |
 | A local model running **inside the Inventor process** (GGUF), fast follow-up questions | `Kudos.Agent.Sdk.LlamaSharp` — in-process llama.cpp, incremental KV reuse, MTP speculative decoding | [Models — In-process local models](../../MODELS.md#in-process-local-models-llamacpp), [KV cache](../../KV-CACHE.md) |
-| A llama.cpp server, Claude and other vendors' models in **Settings → Models** | `Kudos.Agent.Sdk.Providers` — `OpenAICompatible`, `Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock`, `Gemini` | [Models — Remote providers](../../MODELS.md#remote-providers) |
+| A llama.cpp server, Claude and other vendors' models in **Settings → Models** | `Kudos.Agent.Sdk.Providers` — `OpenAICompatible`, `Anthropic`, `OpenAI`, `Gemini` | [Models — Remote providers](../../MODELS.md#remote-providers) |
 | The Inventor tools (`inventor_document_info`, `inventor_list_components`, `inventor_get_parameters`, `inventor_api_lookup` …); the agent writes C# and runs it inside Inventor | Host tools: `AddTool` / `RemoveTool` (the add-in replaces the built-in `execute_code` with one that runs on Inventor's main thread), `ITool`, `ToolFunction` | [Tools — Adding, replacing, and removing tools](../../TOOLS.md#adding-replacing-and-removing-tools) |
 | The **approval card** before a script or a parameter change; **Ask before running** / bypass mode | Safety gate and approval policies, `UseApprovalHandler` | [Safety — The approval handler contract](../../SAFETY.md#the-approval-handler-contract) |
 | **Skills** (the built-in Inventor C# skill, your own skills, on / off); **Fix the skill** saves a rule to your skill | Skills: `SKILL.md`, the skill index and `load_skill` | [Skills guide](../../SKILLS-GUIDE.md) |
@@ -15,13 +15,13 @@ Kudos Agent for Inventor is one application of [Kudos Agent SDK](../../../README
 | **A2A**: another agent (for example on another computer) asks this one | `Kudos.Agent.Sdk.A2A` — `A2AServerHost`, served turns sharing the model with the pane | [A2A — Hosting the server inside a desktop application](../../A2A.md#hosting-the-server-inside-a-desktop-application) |
 | Images and PDFs attached to a question; the agent looks at the active view | Attachments, `view_image` | [Attachments](../../ATTACHMENTS.md) |
 | `/compact`, long chats that keep going | Context compression, `CompactAsync` | [Sessions — Context compression](../../SESSIONS.md#context-compression) |
-| The License Key, its edition and last day in **About this extension** | Licensing: keys, levels, concurrent sessions | [Licensing](../../LICENSING.md) |
+| The license, its edition and last day in **About this extension**; the evaluation license bound to the PC; the license server that lends the licenses bought | Licensing: keys, levels, concurrent sessions, machine binding, license-server leases | [Licensing](../../LICENSING.md) |
 | Every conversation recorded (what ran, what was approved) | Rollout recording | [Sessions — Rollout recording](../../SESSIONS.md#rollout-recording) |
 
 ## What the add-in itself adds
 
 - The Inventor tools, and the `execute_code` that runs C# on Inventor's main thread (the Inventor API is COM and must be called there), with one transaction per script — one step of Inventor's **Undo** — and roll-back on error
-- The pane (WPF) inside an Inventor dockable window, the **Coding Agent** panel on the Tools tab
+- The pane (WPF) inside an Inventor dockable window, the **Coding Agent** panel on the Add-Ins tab (the add-in loads with the first document)
 - The Inventor-specific skill (`inventor-csharp` — including how to undo and redo a change) and the Fix the skill flow
 - The editions of the add-in (which SDK features each one turns on)
 

@@ -249,7 +249,7 @@ var client = await ChatClientFactory.CreateAsync(model, environment: environment
 | `SecretsLoader.Resolve(environment, keys, store?)` | A copy of `environment` with each of `keys` that is missing or empty filled from `store` (default `SecretStores.Default`). Never throws for a store failure. |
 | `SecretsLoader.ResolveProcessEnvironment(config, store?)` | `Resolve(ChatClientFactory.ProcessEnvironment(), KeysFor(config), store)`. |
 | `SecretsLoader.KeysFor(config)` | The credential keys of every `models[]` entry, then the config's `${VAR}` names. |
-| `SecretsLoader.EnvRefs(config)` | The `${VAR}` names in `mcpServers[].env`, `a2a.agents[].headers` and `a2a.server.token`. |
+| `SecretsLoader.EnvRefs(config)` | The `${VAR}` names in `mcpServers[].env`, `mcpServers[].headers`, `a2a.agents[].headers` and `a2a.server.token`. |
 | `SecretsLoader.CredentialKeys(type)` / `DefaultKeys` | The key table above, per model type / all of it. |
 | `SecretStores.Default` | The store used when none is passed (settable). |
 | `SecretStores.ForCurrentOs()` / `SecretStores.None` | The native store of this OS / a store that holds nothing. |
@@ -261,11 +261,12 @@ An explicit `environment` dictionary is used as given — the factory does not c
 
 ## MCP Servers and A2A Agents
 
-A `${VAR}` reference in `mcpServers[].env`, `a2a.agents[].headers` or `a2a.server.token` is how a config declares a secret that a server or agent needs:
+A `${VAR}` reference in `mcpServers[].env`, `mcpServers[].headers`, `a2a.agents[].headers` or `a2a.server.token` is how a config declares a secret that a server or agent needs:
 
 ```jsonc
 "mcpServers": [
-  { "name": "search", "command": "search-mcp", "env": { "SEARCH_API_KEY": "${SEARCH_API_KEY}" } }
+  { "name": "search", "command": "search-mcp", "env": { "SEARCH_API_KEY": "${SEARCH_API_KEY}" } },
+  { "name": "tickets", "url": "https://mcp.example.com/mcp", "headers": { "Authorization": "Bearer ${TICKETS_TOKEN}" } }
 ]
 ```
 
@@ -278,7 +279,7 @@ Store the value once (`Host.Cli secrets set SEARCH_API_KEY`) and it is filled in
 `Kudos.Agent.Secrets.Redactor` replaces secrets with `[REDACTED]`:
 
 - **Known key formats:** Anthropic `sk-ant-…`, OpenAI `sk-proj-…` / `sk-svcacct-…` / `sk-admin-…` / `sk-…`, Google `AIza…`, AWS access key ids `AKIA…` / `ASIA…`.
-- **Resolved values:** every value `SecretsLoader.Resolve` returned for a requested key (from the environment or the store), in plain and JSON-escaped form. This covers keys without a recognizable format (Azure keys, AWS secret keys, MCP tokens). Values shorter than 8 characters are not registered.
+- **Resolved values:** every value `SecretsLoader.Resolve` returned for a requested key (from the environment or the store), in plain and JSON-escaped form. This covers keys without a recognizable format (Azure keys, AWS secret keys, MCP tokens). Values shorter than 8 characters are not registered. The value of a secret-named `mcpServers[].headers` entry (`Authorization`, `X-Api-Key`, …) is registered when the server connects, also when it is typed into the file.
 - **Secret-named JSON properties:** in tool-call arguments, a property whose name ends in `api_key` / `apiKey` / `secret` / `password` / `token` / `credential(s)` / `authorization` is masked (`access_token` is, `max_tokens` is not).
 
 Where it applies:

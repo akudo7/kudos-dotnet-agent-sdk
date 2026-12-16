@@ -127,7 +127,7 @@ A result without media is not changed.
 
 ## OpenAI-Format Tool Results
 
-Anthropic, Bedrock and Gemini carry images inside the tool result. The OpenAI Chat Completions format (`OpenAI`, `AzureOpenAI`, `OpenAICompatible`) cannot: a `role: tool` message holds text only. For these three types the request is rewritten before it is sent:
+Anthropic, OpenAI (Responses API), Bedrock and Gemini carry images inside the tool result. The OpenAI Chat Completions format (`AzureOpenAI`, `OpenAICompatible`) cannot: a `role: tool` message holds text only. For these two types the request is rewritten before it is sent:
 
 - the tool result keeps its text plus one line per image: `[image: chart.png 640x480 — attachments/chart.png] (shown in the next message)`;
 - right after the tool messages of that step, one user message carries the images, each introduced by its call id: `Media returned by the tool calls above:` / `[call_1] [image: chart.png …]` / the image.

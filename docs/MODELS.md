@@ -38,7 +38,7 @@ All SDK packages are version 1.0.0 (`Kudos.Agent.Sdk.A2A` 1.0.0-rc.1) and target
 | `LlamaCpp` (default) | `"LlamaCpp"`, `"llama-cpp"` | LlamaSharp | In-process GGUF via LLamaSharp 0.30.0 | `false` |
 | `OpenAICompatible` | `"OpenAICompatible"`, `"openai-compatible"` | Providers | OpenAI Chat Completions against any compatible server | `false` only on loopback |
 | `Anthropic` | `"Anthropic"`, `"anthropic"` | Providers | Claude API, official `Anthropic` SDK | `true` |
-| `OpenAI` | `"OpenAI"`, `"openai"` | Providers | OpenAI Chat Completions, `Microsoft.Extensions.AI.OpenAI` | `true` |
+| `OpenAI` | `"OpenAI"`, `"openai"` | Providers | OpenAI Responses API, `Microsoft.Extensions.AI.OpenAI` | `true` |
 | `AzureOpenAI` | `"AzureOpenAI"`, `"azure-openai"` | Providers | Azure OpenAI v1 API through the OpenAI client | `true` |
 | `Bedrock` | `"Bedrock"`, `"bedrock"` | Providers | Amazon Bedrock Converse, `AWSSDK.Extensions.Bedrock.MEAI` | `true` |
 | `Gemini` | `"Gemini"`, `"gemini"` | Providers | Gemini Developer API, `Google.GenAI` SDK | `true` |
@@ -262,7 +262,7 @@ depends on a near tie.
 | Type | Required `config` | Credential (environment) | Endpoint | `effort` sent as |
 |---|---|---|---|---|
 | `Anthropic` | `model` | `ANTHROPIC_API_KEY`, then `ANTHROPIC_AUTH_TOKEN`, then an `ant auth login` profile | Anthropic SDK default; `serverUrl` ignored | adaptive thinking + `output_config.effort` |
-| `OpenAI` | `model` | `OPENAI_API_KEY` (required) | OpenAI SDK default; `serverUrl` optional override | `reasoning_effort` |
+| `OpenAI` | `model` | `OPENAI_API_KEY` (required) | OpenAI SDK default; `serverUrl` optional override | `reasoning.effort` |
 | `AzureOpenAI` | `model` (= deployment name) | `AZURE_OPENAI_API_KEY` (required) | `serverUrl`, else `AZURE_OPENAI_ENDPOINT` (required) | `reasoning_effort` |
 | `OpenAICompatible` | `serverUrl` | `OPENAI_API_KEY` (optional) | `serverUrl` | `reasoning_effort` |
 | `Bedrock` | `model` (model ID or inference profile ID) | `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY` (+ `AWS_SESSION_TOKEN`), else the AWS SDK default chain | region from `region`, else `AWS_REGION`, else `AWS_DEFAULT_REGION` (required); `serverUrl` optional override | not allowed (`Validate()` rejects it) |
@@ -294,6 +294,7 @@ Every remote adapter also rewrites tool blocks that the remote API would reject 
   - Automatic top-level prompt caching (`cache_control`) covers tools, the system prompt and the growing conversation prefix.
   - `temperature`, `top_p` and `top_k` are removed.
   - A forced tool choice is downgraded to `auto`.
+  - Thinking blocks that no longer match the conversation are dropped by the API (`thinking.block_binding` with `drop_block`, beta header `thinking-binding-controls-2026-08-01`). Claude signs a thinking block with the conversation before it, and compaction replaces that conversation; without the setting the API can refuse the next request with a `400`. Without `effort` the setting is sent only after such a refusal, and the request is repeated once.
 - `serverUrl` and `region` are ignored.
 
 ### OpenAI
@@ -302,9 +303,10 @@ Every remote adapter also rewrites tool blocks that the remote API would reject 
 { "id": "openai", "type": "OpenAI", "config": { "model": "gpt-6-astra", "maxTokens": 16000, "effort": "high", "contextWindow": 1000000 } }
 ```
 
-- Uses Chat Completions. `maxTokens` is sent as `max_completion_tokens` and `effort` as `reasoning_effort`.
+- Uses the Responses API (`POST /v1/responses`): OpenAI's newer models, such as `gpt-6-astra`, refuse function tools on Chat Completions unless reasoning is off. `maxTokens` is sent as `max_output_tokens` and `effort` as `reasoning.effort`.
+- The conversation is not kept at OpenAI (`store: false`). The SDK sends the whole history with every request, and the model's reasoning of a tool round goes back in encrypted form.
 - `OPENAI_API_KEY` is required. If it is missing, `CreateAsync` throws `InvalidOperationException: OPENAI_API_KEY is not set`.
-- `serverUrl` (optional) replaces the API endpoint, for example to go through a proxy.
+- `serverUrl` (optional) replaces the API endpoint, for example to go through a proxy. The proxy must support `/v1/responses`; for a server that has only `/v1/chat/completions`, use `OpenAICompatible`.
 
 ### Azure OpenAI
 
@@ -312,7 +314,7 @@ Every remote adapter also rewrites tool blocks that the remote API would reject 
 { "id": "azure-openai", "type": "AzureOpenAI", "config": { "model": "<deployment-name>", "serverUrl": "https://<resource>.openai.azure.com", "maxTokens": 16000 } }
 ```
 
-- Uses the Azure OpenAI **v1 API** through the plain OpenAI client. `model` is the **deployment name**.
+- Uses the Azure OpenAI **v1 API** (Chat Completions) through the plain OpenAI client. `model` is the **deployment name**.
 - Endpoint: `serverUrl`, else `AZURE_OPENAI_ENDPOINT`. If the endpoint does not already end in `/openai/v1`, that path is appended (`https://<resource>.openai.azure.com` → `https://<resource>.openai.azure.com/openai/v1/`). If neither source is set, `CreateAsync` throws `InvalidOperationException`.
 - `AZURE_OPENAI_API_KEY` is required. If it is missing, `CreateAsync` throws `InvalidOperationException`.
 
@@ -353,6 +355,7 @@ Every remote adapter also rewrites tool blocks that the remote API would reject 
 - Uses the Gemini Developer API with an API key. The key is read from `GEMINI_API_KEY`, or from `GOOGLE_API_KEY` if the first is not set. If both are missing, `CreateAsync` throws `InvalidOperationException`.
 - `maxTokens` is sent as `generationConfig.maxOutputTokens` and `effort` as `thinkingConfig.thinkingLevel` (`"high"` → `HIGH`).
 - `serverUrl` (optional) replaces the API base URL.
+- Gemini rejects a conversation that starts with a function call, which a context compaction can leave. The SDK then adds one short user message to the request; your history and session record do not change.
 
 #### Choosing the Gemini model (measured 2026-11-25)
 
@@ -373,7 +376,7 @@ Every remote adapter also rewrites tool blocks that the remote API would reject 
   ```
 
 - **The free tier cannot run an agent for long.** Measured 2026-11-25 for `gemini-3.6-flash`: **5 generate requests per minute and 20 per day**, per project and model (`429 RESOURCE_EXHAUSTED`, quota ids `GenerateRequestsPerMinutePerProjectPerModel-FreeTier` / `…PerDay…`). An agent turn makes several to dozens of calls, a few seconds apart, so the per-minute limit is hit within the first turn and the daily one within one or two tasks. The Google.GenAI SDK does **not** retry a `429`. The turn fails at once with `Google.GenAI.ClientError: You exceeded your current quota`. Enable billing on the key's Google Cloud project for real use.
-- **Tool calling.** Gemini is called through its own API (`functionDeclarations` / `functionCall` / `functionResponse` through the Google.GenAI SDK), not through an OpenAI-compatible endpoint. Built-in tools ran on 2026-11-25 (`execute_code`, shell commands). Skills, MCP tools, A2A agents and sub-agents use the same function-calling path, but they have not been run against Gemini yet: the free-tier quota ran out first. Gemini accepts only part of JSON Schema in tool definitions and limits tool-name length, so an MCP server's tool schema or a long `mcp_<server>_<tool>` name may be rejected. Test the MCP servers you use before relying on them.
+- **Tool calling.** Gemini is called through its own API (`functionDeclarations` / `functionCall` / `functionResponse` through the Google.GenAI SDK), not through an OpenAI-compatible endpoint. Built-in tools, skills, MCP tools and sub-agents ran against `gemini-3.6-flash` on 2026-12-16; A2A agents use the same function-calling path but have not been run against Gemini yet. Gemini accepts only part of JSON Schema in tool definitions and limits tool-name length, so an MCP server's tool schema or a long `mcp_<server>_<tool>` name may be rejected. Test the MCP servers you use before relying on them.
 - **Data.** Prompts and tool results are sent to Google. On the free tier, Google may use the content to improve its models, so use test data only, not real customer data.
 
 ### Credential environment variables
@@ -403,8 +406,9 @@ What a model takes as input decides whether `view_image` is offered and what hap
 | `Anthropic` | text, image, pdf | `image` / `document` blocks | inside `tool_result` |
 | `Bedrock` | text, image, pdf | `image` / `document` blocks. A document name may only contain letters, digits, single spaces, `-`, `(`, `)`, `[`, `]` — the SDK sends a cleaned copy (`spec.pdf` → `spec-pdf`) | inside `toolResult` |
 | `Gemini` | text, image, pdf | `inlineData` parts | inside `functionResponse` |
-| `OpenAI`, `AzureOpenAI` | text, image, pdf | `image_url` / `file` parts | moved to a user message right after the tool messages (a `role: tool` message cannot hold an image) |
-| `OpenAICompatible` | **text** | as `OpenAI`, when the server takes them | as `OpenAI` |
+| `OpenAI` | text, image, pdf | `input_image` / `input_file` parts | inside `function_call_output` |
+| `AzureOpenAI` | text, image, pdf | `image_url` / `file` parts | moved to a user message right after the tool messages (a `role: tool` message cannot hold an image) |
+| `OpenAICompatible` | **text** | as `AzureOpenAI`, when the server takes them | as `AzureOpenAI` |
 | `LlamaCpp` | **text** (text + image with `mmproj`) | images in place in the prompt (the chat template's image position) | inside the tool response, after the image's reference sentence |
 
 For an OpenAI-compatible llama-server, start the server with the model's vision projector (`--mmproj <mmproj>.gguf`;

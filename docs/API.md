@@ -257,7 +257,7 @@ Environment variables read by `WithEnvOverrides`:
 | `CONTEXT_WINDOW` | Overrides the compression context window (otherwise the selected model's `contextWindow` applies). |
 | `MCP_ENABLED=0` (`false` / `off` / `no`) | Starts no MCP server. |
 
-`WithEnvOverrides` also drops `mcpServers` entries with `"enabled": false` and expands `${VAR}` references in `mcpServers[].env` from `env`.
+`WithEnvOverrides` also drops `mcpServers` entries with `"enabled": false` and expands `${VAR}` references in `mcpServers[].env` and `mcpServers[].headers` from `env`.
 
 A config can also be built in code:
 
@@ -539,7 +539,7 @@ API keys and tokens: the environment first, then the OS secret store (macOS Keyc
 | `static Dictionary<string, string?> SecretsLoader.Resolve(IReadOnlyDictionary<string, string?> environment, IEnumerable<string> keys, ISecretStore? store = null)` | A case-insensitive copy of `environment` with each of `keys` that is missing or empty filled from `store` (default `SecretStores.Default`). Never throws for a store failure. Registers the keys' values with `Redactor`. |
 | `static Dictionary<string, string?> SecretsLoader.ResolveProcessEnvironment(KudosAgentConfig config, ISecretStore? store = null)` | `Resolve(ChatClientFactory.ProcessEnvironment(), KeysFor(config), store)` — what a host passes to `WithEnvOverrides` and `CreateAsync`. |
 | `static IReadOnlyList<string> SecretsLoader.KeysFor(KudosAgentConfig config)` | The credential keys of every `models[]` entry, then `EnvRefs(config)`, without duplicates. |
-| `static IReadOnlyList<string> SecretsLoader.EnvRefs(KudosAgentConfig config)` | The `${VAR}` names in `mcpServers[].env`, `a2a.agents[].headers` and `a2a.server.token`. |
+| `static IReadOnlyList<string> SecretsLoader.EnvRefs(KudosAgentConfig config)` | The `${VAR}` names in `mcpServers[].env`, `mcpServers[].headers`, `a2a.agents[].headers` and `a2a.server.token`. |
 | `static IReadOnlyList<string> SecretsLoader.CredentialKeys(ModelType type)` / `DefaultKeys` | The credential variables of a model type / of all types (secrets only — not endpoints or regions). |
 | `static ISecretStore SecretStores.Default { get; set; }` | The store used when none is passed. Defaults to `ForCurrentOs()`, or `None` when `KUDOS_SECRET_STORE` is `off` / `0` / `false` / `no` / `none`. |
 | `static ISecretStore SecretStores.ForCurrentOs()` / `None` | The native store of this OS / a store that reads nothing and refuses writes. |

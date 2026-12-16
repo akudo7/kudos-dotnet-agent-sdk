@@ -44,12 +44,14 @@ What the `a2a_<name>` tool does:
 | Topic | Behaviour |
 |---|---|
 | Arguments | One string, `query` — the request. The remote agent does not see the session's conversation. |
-| Description | The card's name and description plus its skills, so the model knows when to use it. |
+| Description | The card's name and description plus its skills (cut at 8 000 characters), so the model knows when to use it. |
 | Approval | Operation kind `a2a`, `Command` = `<name> (<url>)`, `Detail` = the full request text. With `approvalPolicy: on-request` every call asks (show `Detail` — it is exactly what leaves the machine); with `never` calls go out without asking. Denied → an error result, nothing is sent. |
 | Conversation | Each session keeps one remote conversation (`contextId`) per agent, so follow-up requests see the earlier ones. |
 | Remote question | When the remote task stops in `input-required` (for example it asks for an approval), the question comes back as the tool result, marked `[<name> needs input]`. The model's next call to the same tool answers it and continues the same remote task. |
 | Answer | The text of the task's artifacts (else its status message), truncated to 20 000 characters. |
 | Failures | Connection refused, timeout, HTTP 401/403/404, and tasks that end `failed` / `rejected` / `canceled` become error results that tell the model what to do next ("do not retry; report to the user …"). The session never stops because of a remote agent. |
+| Redirects | Not followed, so the configured `headers` (an API key, a token) go to no other address; a redirect is an error result. Configure the agent's present URL. |
+| HTTPS | The certificate is checked against the system's trusted roots; an expired, self-signed or wrong-host certificate means nothing is sent, and the message says why. An agent configured with `https://` whose card names an `http://` address is skipped. |
 | Timeout | `timeoutSeconds` per call; on timeout or when the caller's turn is cancelled, the remote task is cancelled (best effort). |
 | Records | Every call is an `a2a-call` rollout event: agent, URL, `contextId`, `taskId`, final state, request (2 000 characters), answer size, duration, error ([SESSIONS.md](SESSIONS.md)). |
 
@@ -104,7 +106,7 @@ await using var server = await A2AServerHost.StartAsync(new A2AServerHostOptions
 });
 ```
 
-`A2AServerHost.StartAsync` refuses to start (`InvalidOperationException`) unless `a2a.server.enabled` is `true` and `safety.approvalPolicy` is `on-request` — an outside agent must never run commands without approval. `A2AServerHost.StartupProblem(config)` returns the reason without starting.
+`A2AServerHost.StartAsync` refuses to start (`InvalidOperationException`) unless `a2a.server.enabled` is `true` and `safety.approvalPolicy` is `on-request` — an outside agent must never run commands without approval — or when `a2a.server.token` is set but empty (its `${VAR}` is missing). `A2AServerHost.StartupProblem(config)` returns the reason without starting.
 
 ### How a request is served
 
@@ -120,8 +122,10 @@ await using var server = await A2AServerHost.StartAsync(new A2AServerHostOptions
 | Host turn order | Optional `AcquireTurnAsync(turn, ct)`: called before each served turn runs; the turn starts when it returns a lease, and the lease is disposed when the turn ends. Use it to run served turns one at a time with the host's own work — for example one in-process model shared with a user interface. The task stays `working` while it waits; cancelling the task stops the wait. |
 | Following turns | Optional `TurnObserver` (an `A2ATurnObserver`): `TurnStarted(turn)`, `TurnEvent(turn, event)` for every `AgentEvent` of the turn, `TurnEnded(turn, state, detail)` — for example to show served conversations in the host's UI. `A2ATurn` carries the context, task, session id and request text. Called on the turn's thread; an exception is logged and ignored. |
 | Preparing the request | Optional `PrepareTurnText(text)`: the text the served session gets instead of the requester's — for example a note for the model appended to each request, as the host's UI adds to its own user's questions (a reply-language note). The task record, `A2ATurn.Text` and the observers keep the requester's text. None = unchanged. |
+| Preparing the answer | Optional `PrepareAnswerText(answer)`: the text the requester gets instead of the model's — for example without a note the model copied from the prepared request. The session's history and rollout keep the model's text. An empty result fails the task like a turn without an answer. None = unchanged. |
+| Running the turn | Optional `RunTurn(run, ct)`: the host runs the turn itself — `run.Session`, `run.Text` (prepared), `run.Turn` — and returns its events, for example to stop at a failed step, undo it and ask the session again. The observers get each event, tool calls are progress for the requester, and the **last** `AgentTurnCompleted` / `AgentTurnFailed` / `AgentTurnCancelled` ends the task (leave out the ends of attempts you do not use). An exception or no such event fails the task. None = one session turn. |
 | Call depth | Requests carry the metadata key `kudos.a2a.depth` (hops so far; `a2a_*` tools send their session's depth + 1). A request deeper than `maxCallDepth` is rejected — this stops agents calling each other in a loop. Pass `request.Depth` to `A2AToolSource.AddTo(builder, request.Depth)` when served sessions get `a2a_*` tools. |
-| Authentication | With `token`, every request needs `Authorization: Bearer <token>` (fixed-time comparison, `401` otherwise); the card at `/.well-known/agent-card.json` stays public and declares the bearer scheme. Without a token the server only listens on loopback (validation). Plain HTTP — keep it on loopback or a trusted network. |
+| Authentication | With `token`, every request needs `Authorization: Bearer <token>` (fixed-time comparison, `401` otherwise); the card at `/.well-known/agent-card.json` stays public and declares the bearer scheme. Without a token the server only listens on loopback (validation) and refuses what a web page open on the same computer could send: `403` for a `Host` other than a loopback name, the listen address or the host of `card.url`, and for any request with an `Origin` header. A browser client needs a token. With or without one, a body that is not JSON (`Content-Type: application/json`) gets `415`. Other programs on the computer can still connect without a token. Plain HTTP — keep it on loopback or a trusted network. |
 | Card | Name and description from `a2a.server.card`, `text` in and out, streaming, the interfaces, and the skills index as `skills`. MCP tools are not listed. |
 | Records | Each state change is an `a2a-task` event in the conversation's rollout: task, context, state, how the requester authenticated (`bearer` / `none`), its address, the hop count, and a detail (the approval question, the failure reason). Tool calls and approvals are recorded as in any session, so `Host.Cli verify` / `quality` work on served sessions. |
 
@@ -130,7 +134,9 @@ await using var server = await A2AServerHost.StartAsync(new A2AServerHostOptions
 - Keep `approval: local` unless the calling agent is trusted to approve command execution on your machine (`requester` logs a warning at startup).
 - Leave `safety.writableRoots` at its default (the conversation's work directory); do not add repository or product paths.
 - Use `reject` for unattended servers: only read-only work and auto-allowed operations run.
-- Keep `listen` on `127.0.0.1`; on a LAN set a `token` from an environment variable.
+- Keep `listen` on `127.0.0.1`; on a LAN, or when other users share the computer, set a `token` from an environment variable.
+- The token is one identity: everyone who holds it can list, read, answer and cancel every task of this server. Run one server per party that must not see the others' tasks.
+- The server speaks HTTP. For another computer put a reverse proxy with a certificate in front of it and set `a2a.server.card.url` to the proxy's `https://` address.
 
 ### Hosting the server inside a desktop application
 
@@ -149,7 +155,7 @@ in-process model):
 
 ## Limits
 
-- Only text parts are read and returned (no files or data parts).
+- Only text is read and returned. A message with a file, file URL or data part is refused as a whole with `ContentTypeNotSupportedError` (nothing runs); a remote agent's answer is read from its text parts.
 - A task waiting for an answer lives in memory: a restarted server cannot continue it (the conversation can continue with a new message).
 - Push notifications, the extended agent card and gRPC are not offered.
 

@@ -94,7 +94,7 @@ Source: `../src/Kudos.Agent.Sdk/Config/KudosAgentConfig.cs`.
 | Comments | `//` and `/* */` comments are allowed and skipped. |
 | Trailing commas | Allowed. |
 | Enum values | Must be JSON strings. They match the enum name case-insensitively in PascalCase, camelCase or kebab-case, with or without hyphens. `"on-request"`, `"OnRequest"`, `"onRequest"` and `"onrequest"` are equivalent, and so are `"azure-openai"` and `"AzureOpenAI"`. Any other value throws `JsonException: Invalid value '<raw>' for <EnumType>`. |
-| Required members | `models[].id`, `safety.execRules[].prefix`, `safety.execRules[].effect`, `mcpServers[].name` and `mcpServers[].command` are required. If one is missing, deserialization throws `JsonException`. |
+| Required members | `models[].id`, `safety.execRules[].prefix`, `safety.execRules[].effect`, and `mcpServers[].name` are required. If one is missing, deserialization throws `JsonException`. |
 | Free-form strings | `contextCompression.mode` and `models[].config.effort` are plain strings that are matched **case-sensitively** (lower case only). |
 
 ---
@@ -179,7 +179,7 @@ The models the host can run. **`models[0]` is the primary model**: `config.Prima
 | `serverUrl` | string | `null` | `OpenAICompatible` (required), `AzureOpenAI`, `OpenAI`, `Bedrock`, `Gemini` | Endpoint. `AzureOpenAI` falls back to `AZURE_OPENAI_ENDPOINT`. For `OpenAI`, `Bedrock` and `Gemini` it is an optional override (proxy or VPC endpoint). `Anthropic` ignores it. |
 | `region` | string | `null` | `Bedrock` | AWS region. Falls back to `AWS_REGION`, then `AWS_DEFAULT_REGION`. |
 | `contextSize` | int | `4096` | `LlamaCpp` | llama.cpp context length in tokens (KV-cache size). |
-| `gpuLayers` | int | `999` | `LlamaCpp` | Number of layers offloaded to the GPU. `999` offloads all layers. |
+| `gpuLayers` | int | `999` | `LlamaCpp` | Number of layers offloaded to the GPU. `999` offloads all layers. `0` keeps all of the work on the CPU, also when a GPU backend is loaded (no op offload, no KV cache offload). |
 | `mainGpu` | int | `0` | `LlamaCpp` | Index of the main GPU. |
 | `seqMax` | int | `1` | `LlamaCpp` | Conversations the in-process context holds at once (llama.cpp `n_seq_max`, 1–256). `1` = one: sessions sharing the model take turns, and each switch processes the next conversation's whole prompt again. Greater than 1: each slot of `subAgentPolicy.slots` becomes its own sequence with its own KV cache, so the parent resumes after a sub-agent call with only the new tokens and sub-agents run in parallel. The slots in use must be below `seqMax` (default slots 1–4 → `5`). Memory: one recurrent state per sequence, allocated when the model loads (about 150 MiB per sequence for a 27B hybrid model). See [MULTI-AGENT.md](MULTI-AGENT.md#models-and-parallelism). |
 | `kvUnified` | bool | `true` | `LlamaCpp` with `seqMax` > 1 | `true`: the sequences share the `contextSize` KV cells — one conversation may use all of them, and when a new decode does not fit, idle conversations are evicted least recently used first (their next call processes the whole prompt again). `false`: each sequence gets `contextSize / seqMax` cells. **Speed:** with a shared KV every model step works across the cells of all sequences, so conversations running at the same time slow each other down — measured with a 27B hybrid model on a GPU (three workflow participants, `contextSize` 49152): shared 45.8 s, separate (`false`) 32.3 s, one at a time (`seqMax` 1) 37.0 s. Prefer `false` when agents run in parallel and `contextSize / seqMax` is enough for one conversation. |
@@ -247,15 +247,21 @@ Loop guards at the model-call boundary. The repeat breakers are not configurable
 
 ## 7. `mcpServers`
 
-MCP servers reached over the stdio transport. Each server's tools are exposed to the model as `mcp_<name>_<tool>`. A server that fails to start is skipped with a warning. See [TOOLS.md](TOOLS.md).
+MCP servers: local programs started as a process (`command` — the stdio transport) and remote servers reached over HTTP (`url`). Each entry has exactly one of the two. Each server's tools are exposed to the model as `mcp_<name>_<tool>`. A server that fails to start is skipped with a warning. See [TOOLS.md](TOOLS.md).
 
 | Key | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `name` | string | yes | — | Must match `^[A-Za-z0-9._-]+$`. Names must be unique (case-insensitive). |
-| `command` | string | yes | — | Executable to launch. Must not be blank. |
-| `args` | array of string | no | `[]` | Command-line arguments. |
-| `env` | object (string → string) | no | `{}` | Extra environment variables for the server process. Values may contain `${VAR}` references (see below). |
+| `command` | string | this or `url` | — | Executable to launch. |
+| `args` | array of string | no | `[]` | Command-line arguments (with `command`). |
+| `url` | string | this or `command` | — | Absolute `http://` or `https://` address of a remote server. See [Servers over HTTP](#servers-over-http). |
+| `transport` | string | no | `"auto"` | With `url`: `auto` (Streamable HTTP, then the older HTTP+SSE), `streamable-http` or `sse`. |
+| `headers` | object (string → string) | no | `{}` | With `url`: HTTP headers sent with every request. Values may contain `${VAR}` references (see below). |
+| `toolTimeoutSeconds` | int | no | none | How long one tool call may take, counted after its approval. Must be > 0. At the limit the call is cancelled and the model gets an error result. Without it a server that never answers holds the turn until the turn is cancelled. |
+| `env` | object (string → string) | no | `{}` | Extra environment variables for the server process (with `command`). Values may contain `${VAR}` references (see below). |
+| `inheritEnvironment` | bool | no | `true` | `true`: the server process gets every environment variable of the host process, API keys included. `false`: only the few a process needs to start (`PATH`, home and system folders) plus `env` — use it for servers you do not fully trust. |
 | `enabled` | bool | no | `true` | `false` keeps the entry in the file but does not start the server. |
+| `protocolVersion` | string | no | `"auto"` | The MCP protocol revision to use with this server: `auto`, `2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26` or `2024-11-05` (see below). |
 
 ```json
 "mcpServers": [
@@ -264,7 +270,42 @@ MCP servers reached over the stdio transport. Each server's tools are exposed to
 ]
 ```
 
-**`${VAR}` expansion.** References are expanded **only in `mcpServers[].env` values**, and only by `WithEnvOverrides`. `command` and `args` are never expanded. Each `${NAME}` is replaced with that variable's value from the dictionary you pass in. A reference to a variable that is not in the dictionary is replaced with an empty string, and no error or warning is produced. An unterminated `${` is left as it is. If you never call `WithEnvOverrides`, the literal `${...}` text is passed to the server.
+**Protocol version.** MCP `2026-07-28` (often called "MCP 2.0") replaced the `initialize` handshake of the earlier revisions. Servers of both kinds work side by side in one config.
+
+| `protocolVersion` | What happens |
+|---|---|
+| `auto` | Asks for `2026-07-28` first and falls back to the `initialize` handshake when the server does not know it. Right for almost every server. A server that does not answer unknown requests at all costs 5 seconds at startup. |
+| `2026-07-28` | This revision only. A server that does not speak it is skipped with a warning. |
+| `2025-11-25` or earlier | Starts with the `initialize` handshake at once, without the 5-second wait. A server that answers with another revision is skipped with a warning. |
+
+The revision in use is in the log: `[mcp:<name>] connected: 3 tools (protocol 2026-07-28)`.
+
+```json
+"mcpServers": [
+  { "name": "new-server", "command": "python3", "args": ["new_server.py"], "protocolVersion": "2026-07-28" },
+  { "name": "old-server", "command": "python3", "args": ["old_server.py"], "protocolVersion": "2025-11-25" },
+  { "name": "any-server", "command": "python3", "args": ["any_server.py"] }
+]
+```
+
+### Servers over HTTP
+
+```json
+"mcpServers": [
+  { "name": "tickets", "url": "https://mcp.example.com/mcp", "headers": { "Authorization": "Bearer ${TICKETS_TOKEN}" } },
+  { "name": "older", "url": "https://old.example.com/sse", "transport": "sse" }
+]
+```
+
+- **What leaves the machine:** the arguments of every call, which the model chooses and which can hold text from your files. `approvalPolicy: on-request` shows them before each call.
+- **Authentication** is by header only: write the token as `${VAR}` and keep it in the environment or the [OS secret store](SECRETS.md#mcp-servers-and-a2a-agents). OAuth sign-in is not supported.
+- **Redirects are not followed**, so that the headers never reach another address. Use the server's final URL.
+- **Use `https://`.** An `http://` address other than this machine that has `headers` gives a warning when the server connects: they are readable on the way.
+- `protocolVersion` works as for local servers. `2026-07-28` needs Streamable HTTP on most servers; the older HTTP+SSE transport normally speaks `2025-11-25` or earlier.
+- `toolTimeoutSeconds` is the only limit of a call. Set it for a remote server: without it a call that gets no answer waits until the turn is cancelled.
+- The proxy settings of the process apply (`HTTPS_PROXY`, or the system's on Windows and macOS).
+
+**`${VAR}` expansion.** References are expanded **only in `mcpServers[].env` and `mcpServers[].headers` values**, and only by `WithEnvOverrides`. `command`, `args` and `url` are never expanded. Each `${NAME}` is replaced with that variable's value from the dictionary you pass in. A reference to a variable that is not in the dictionary is replaced with an empty string, and no error or warning is produced. An unterminated `${` is left as it is. If you never call `WithEnvOverrides`, the literal `${...}` text is passed to the server.
 
 ---
 
@@ -346,7 +387,7 @@ A2A (Agent2Agent protocol v1.0): remote agents the model can call, and the serve
 | `name` | string | **required** | `^[A-Za-z0-9._-]+$`, unique (case-insensitive). The tool is `a2a_<name>`. |
 | `url` | string | **required** | Absolute `http(s)` base URL; the card is read from `<url>/.well-known/agent-card.json`. |
 | `binding` | string | `auto` | `auto` (the card's preferred interface) \| `httpJson` \| `jsonRpc`. |
-| `headers` | object | `{}` | HTTP headers sent with every request; values may use `${VAR}`. |
+| `headers` | object | `{}` | HTTP headers sent with every request; values may use `${VAR}`. Redirects are not followed, so they reach no other address than the agent's own. |
 | `timeoutSeconds` | int | `600` | Upper bound of one call (the remote task is cancelled when it runs out). |
 | `enabled` | bool | `true` | `false` keeps the entry without offering the tool. |
 
@@ -358,7 +399,7 @@ A2A (Agent2Agent protocol v1.0): remote agents the model can call, and the serve
 | `listen` | string | `http://127.0.0.1:8765` | Listen URL. A non-loopback address requires `token`. Port `0` picks a free port. |
 | `path` | string | `/a2a/agent` | HTTP+JSON endpoint; JSON-RPC is served at `<path>-rpc`. |
 | `bindings` | array | `["httpJson", "jsonRpc"]` | Which endpoints to serve (non-empty subset). |
-| `token` | string | none | Bearer token every request must carry (the agent card stays public). May use `${VAR}`. |
+| `token` | string | none | Bearer token every request must carry (the agent card stays public). May use `${VAR}`; when that variable is missing, the server does not start. Without a token, requests from web pages are refused ([A2A.md](A2A.md#how-a-request-is-served)). |
 | `approval` | string | `local` | Who approves operations that need approval: `local` (the server's own user), `requester` (the calling agent, through the A2A `input-required` state), `reject` (all denied). |
 | `approvalTimeoutMinutes` | int | `30` | An unanswered approval is denied after this time. |
 | `maxConcurrentTasks` | int | `1` | Turns that run at the same time; more requests wait as `submitted`. |
@@ -406,7 +447,14 @@ Limits for images and PDFs attached to a message or returned by a tool. They are
 | `guard.maxToolCalls < 0` | `guard.maxToolCalls must be >= 0` |
 | `models` empty or missing | `models must contain at least one entry` |
 | `mcpServers[].name` not matching `^[A-Za-z0-9._-]+$` | `mcpServers[<name>]: name must match [A-Za-z0-9._-]+` |
-| `mcpServers[].command` blank | `mcpServers[<name>]: command is required` |
+| `mcpServers[]` with neither `command` nor `url` | `mcpServers[<name>]: command is required (or url, for a server over HTTP)` |
+| `mcpServers[]` with `url` and `command`, `args` or `env` | `mcpServers[<name>]: a server has either a command (with args / env) or a url, not both` |
+| `mcpServers[].url` not an absolute `http(s)` address | `mcpServers[<name>]: url must be an absolute http(s) URL: '<value>'` |
+| `mcpServers[].transport` unknown | `mcpServers[<name>]: transport must be auto \| streamable-http \| sse: '<value>'` |
+| `mcpServers[].transport` or `headers` without `url` | `mcpServers[<name>]: transport and headers need a url` |
+| `mcpServers[].headers` with a name or value HTTP does not allow | `mcpServers[<name>]: headers['<header>'] is not a valid HTTP header` |
+| `mcpServers[].toolTimeoutSeconds ≤ 0` | `mcpServers[<name>]: toolTimeoutSeconds must be > 0` |
+| `mcpServers[].protocolVersion` not `auto` or a supported revision | `mcpServers[<name>]: protocolVersion must be auto \| 2024-11-05 \| …: <value>` |
 | Duplicate `mcpServers[].name` (case-insensitive) | `mcpServers: duplicate name '<name>'` |
 | `LlamaCpp` without `config.model` | `models[<id>].config.model is required for LlamaCpp` |
 | `Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock` or `Gemini` without `config.model` | `models[<id>].config.model ... is required for <Type>` |
@@ -475,8 +523,8 @@ The overrides are applied in this order:
 3. `MODEL` and `SERVER_URL` patch the new `models[0]`.
 4. If `models[0].config.contextWindow` is set, it becomes `contextCompression.modelContextWindow`.
 5. A valid `CONTEXT_WINDOW` overrides step 4.
-6. `mcpServers`: entries with `enabled: false` are dropped, all entries are dropped if `MCP_ENABLED` is off, and `${VAR}` is expanded in the remaining `env` values.
-7. `a2a`: agents with `enabled: false` are dropped, and `${VAR}` is expanded in `agents[].headers` values and in `server.token`.
+6. `mcpServers`: entries with `enabled: false` are dropped, all entries are dropped if `MCP_ENABLED` is off, and `${VAR}` is expanded in the remaining `env` and `headers` values.
+7. `a2a`: agents with `enabled: false` are dropped, and `${VAR}` is expanded in `agents[].headers` values and in `server.token`. A blank `server.token` becomes none; one with a missing variable becomes empty as a whole, which `A2AServerHost` refuses to start with.
 8. `Validate()` runs on the result.
 
 **Fail-closed behaviour.** An unrecognised safety value or an unknown `MODEL_ID` stops startup with an exception. The SDK never falls back to a default policy or to another model. The exceptions are `CONTEXT_WINDOW`, where an invalid value is ignored and the file's value stays, and missing `${VAR}` references, which expand to an empty string.

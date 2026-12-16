@@ -1,29 +1,34 @@
 # 4. Models
 
-[Manual](README.md) · Previous: [License Key](03-license.md) · Next: [Asking](05-asking.md)
+[Manual](README.md) · Previous: [License](03-license.md) · Next: [Asking](05-asking.md)
 
-Kudos Agent does not include a model. Until you add one, a question gets this answer:
+Kudos Agent comes with two models already set up, but not their files: **Qwen3.5-0.8B**, a small model that runs on the CPU (532 MB — in use at first), and **Qwen4-35B-A3B**, a large model that runs on the GPU (two files, about 32 GB — needs two NVIDIA GPUs with 24 GB each and the NVIDIA CUDA Toolkit 13). Until the file is in place, **Qwen3.5-0.8B-Q4_K_M · file missing** shows under the input, and a question gets this answer:
 
-![A question before any model is set](images/no-model-answer.png)
+![A question before the model's file is in place](images/no-model-answer.png)
 
-1. The pane tells you where to add a model.
+1. The answer says which file is missing and the folder it belongs in (the picture hides the user name in the path) — or choose another model in **Settings → Models**.
+2. The line under the input shows the model and **file missing** until the file is there.
 
-Open **⚙ → Models**. The list is empty at first.
+Open **⚙ → Models**. To use it, download `Qwen3.5-0.8B-Q4_K_M.gguf` from [unsloth/Qwen3.5-0.8B-GGUF](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/blob/main/Qwen3.5-0.8B-Q4_K_M.gguf) (Hugging Face, Apache-2.0) and put it in `%LOCALAPPDATA%\Kudos\models\` — type that path in File Explorer's address bar (create the `models` folder first). The next question uses it. Being so small, it shows that the agent works on any computer, but it often gets numbers wrong: for real work, use Qwen4-35B-A3B on a computer with the GPUs above, or add an AI service below.
 
-![Settings › Models with no model yet](images/models-empty.png)
+For **Qwen4-35B-A3B**, download both files of its `UD-IQ4_XS` folder — `Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf` and `Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf` — from [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS) (Hugging Face, Apache-2.0) into the same `%LOCALAPPDATA%\Kudos\models\` folder, then click **Use** on its line. Without the GPUs it runs on the CPU and is far too slow.
+
+The list shows the two models at first; Qwen3.5-0.8B is in use.
+
+![Settings › Models with the model that comes with the add-in](images/models-empty.png)
 
 1. **Add model** opens the editor. The **Models** tab lists the model that answers in new chats, and its settings.
 
 ## A. A local model (runs inside AutoCAD)
 
-The model runs inside the AutoCAD process: nothing about your model leaves the computer. The example in this chapter, Qwen4 35B-A3B (IQ4_XS — two files, about 30 GB), needs two NVIDIA GPUs with 24 GB of memory each and the NVIDIA CUDA Toolkit 13 ([installing it](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — without the toolkit the model runs on the CPU and the model's line in the list says "runs on the CPU"; a small model also runs on the CPU (set **GPU layers** to 0). A new model starts at a 1,048,576-token **Context size** — Qwen4's own — with **KV cache type** q4_0 (under **Advanced**): so Qwen4 35B-A3B with its image projector fits two 24 GB GPUs (about 44 GB of their 48 GB). A larger context needs more GPU memory; with the f16 cache (**Default**) a 1,048,576-token context does not fit. For a smaller model, or one on the CPU, set a smaller **Context size** — at most the model's own — before you save it.
+The model runs inside the AutoCAD process: nothing about your model leaves the computer. The example in this chapter, Qwen4 35B-A3B (IQ4_XS — two files, about 30 GB), needs two NVIDIA GPUs with 24 GB of memory each and the NVIDIA CUDA Toolkit 13 ([installing it](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — without the toolkit the model runs on the CPU and the model's line in the list says "runs on the CPU"; a small model also runs on the CPU (set **Run on** to **CPU**). A new model starts at a 1,048,576-token **Context size** — Qwen4's own — with **KV cache type** q4_0 (under **Advanced**): so Qwen4 35B-A3B with its image projector fits two 24 GB GPUs (about 44 GB of their 48 GB). A larger context needs more GPU memory; with the f16 cache (**Default**) a 1,048,576-token context does not fit. For a smaller model, or one on the CPU, set a smaller **Context size** — at most the model's own — before you save it.
 
 ![Add model: a local GGUF model](images/models-add-local.png)
 
 1. **Type** — **Local model (GGUF, runs in AutoCAD)**.
 2. **Model file (.gguf)** — the full path of the GGUF file you downloaded.
 3. **Image projector** (optional) — the model's `mmproj` file lets it look at images you attach and at the view.
-4. **Context size** — how much conversation the model keeps (1,048,576 for a new model). Next to it, **GPU layers** — how much of the model runs on the GPU (999 = all).
+4. **Context size** — how much conversation the model keeps (1,048,576 for a new model). Next to it, **Run on** — **GPU** (all of the model on the GPU, fastest) or **CPU** (slower, works on every PC); the number of layers on the GPU is **GPU layers** under **Advanced**.
 5. **Save**.
 
 All the fields of a local model:
@@ -32,8 +37,9 @@ All the fields of a local model:
 |---|---|
 | **Model file (.gguf)** | The full path of the model's GGUF file. A model split into several files (`…-00001-of-00002.gguf`) is chosen by its first file; keep the others in the same folder |
 | **Image projector (.gguf, optional)** | The model's `mmproj` file. With it the model looks at images you attach and at the view (`capture_view`); empty = text only |
-| **Context size (tokens)** | How much conversation the model holds (a new model starts at 1,048,576 — Qwen4's own context, with the q4_0 KV cache below). Long chats are compressed to fit it. More needs more GPU memory |
-| **GPU layers** | How much of the model runs on the GPU: 999 = all (fastest), 0 = CPU only |
+| **Context size (tokens)** | How much conversation the model holds (a new model starts at 1,048,576 — Qwen4's own context, with the q4_0 KV cache below). Long chats are compressed to fit it. More needs more GPU memory. At least 65,536 — a smaller value is raised, because below 64k the model cannot call tools |
+| **Run on** | **GPU** or **CPU**. Without an NVIDIA GPU and the NVIDIA CUDA Toolkit 13, only CPU can be chosen, and a model set to GPU runs on the CPU — the line under the input says where the model runs (for example **· CPU**, **· GPU** or **· CPU — no CUDA Toolkit**) |
+| **GPU layers** (Advanced) | How much of the model runs on the GPU: 999 = all (fastest), 0 = CPU only — **Run on** sets it. Shown only when **Run on** is **GPU** |
 | **Temperature** | 0 – 2 (default 0.2). Lower = steadier, more repeatable answers |
 | **Max tokens per answer** | The longest answer (default 8,192). An answer that reaches it is written again once (the **Agent** tab can turn that off) |
 | **Speculative decoding (MTP)** | **Auto** (default) = on when the model has an MTP head. The answers are the same, only faster. **Off** if you see a problem |
@@ -44,7 +50,7 @@ All the fields of a local model:
 
 | Field | What it sets |
 |---|---|
-| **Main GPU** | The index of the GPU that holds the model (default 0 — the first GPU) |
+| **Main GPU** | The index of the GPU that holds the model (default 0 — the first GPU). Shown only when **Run on** is **GPU** |
 | **Sequences** | How many conversations the model holds at once, 1 – 256 (default 1). More only helps when several conversations run together |
 | **Threads** | CPU threads the model uses while it writes, 1 – 256. Empty = the number of CPU cores, at most 8. With the model on the GPU it changes the speed little; fewer threads leave more of the CPU to the product |
 | **Batch threads** | CPU threads the model uses while it reads the conversation. Empty = the same as **Threads** |
@@ -59,7 +65,7 @@ All the fields of a local model:
 | **Input types** | What the model takes, such as `text, image`. Empty = the default (text, and images when an **Image projector** is set) |
 | **Shared context (unified KV cache)** | With several **Sequences**, one conversation may use the whole context (default on) |
 
-The first model you save becomes the one in use:
+A model you save is added to the list; the one in use stays until you click **Use** on another row. In the picture, a llama.cpp server (section B) was added and **Use** was clicked on it:
 
 ![Settings › Models after adding a model](images/models-list.png)
 
@@ -74,7 +80,7 @@ Run `llama-server` on this or another computer (for example `llama-server -m <mo
 
 1. **Type** — **llama.cpp server (OpenAI-compatible)**.
 2. **Server URL** — the server's address, ending in `/v1/`.
-3. **Read from server** fills in the model and its context size from the server.
+3. **Read from server** fills in the model, its context size and the reasoning levels it takes from the server.
 4. **Save**, then **Use**.
 
 All the fields of a llama.cpp server:
@@ -82,13 +88,13 @@ All the fields of a llama.cpp server:
 | Field | What it sets |
 |---|---|
 | **Server URL (required)** | The server's address, ending in `/v1/` — for example `http://localhost:8080/v1/`, or another computer's address |
-| **Read from server** | Asks the server for its model and context size and fills the two fields below |
+| **Read from server** | Asks the server for its model, context size and reasoning levels and fills the fields below |
 | **Model (as the server names it)** | The model name the server reports (filled by **Read from server**) |
 | **Context size of the server (tokens)** | The context of one request — the server's `--ctx-size` divided by its `--parallel` (a new model starts at 1,048,576 — set the server's own, or press **Read from server**). Filled by **Read from server**; long chats are compressed to fit it |
 | **Image input** | Turn it on when the server was started with `--mmproj` (for Qwen-VL models also `--image-min-tokens 1024`). Then you can attach images |
 | **Temperature** | 0 – 2 (default 0.2). Lower = steadier answers |
 | **Max tokens per answer** | The longest answer (default 8,192) |
-| **Reasoning effort** | How long the model thinks before answering: **low**, **medium** (default), **xhigh** — sent with every request. **xhigh** thinks much longer and may use up the answer's tokens |
+| **Reasoning effort** | How long the model thinks before answering. **Default** (the default) sends nothing: the server uses its own `--reasoning-effort`. **Read from server** lists the levels the server's model takes (Qwen4: **xhigh**, **high**, **low**, **off**) — a level the model does not take is not sent. Higher levels think longer and may use up the answer's tokens |
 
 **Advanced**:
 
@@ -101,7 +107,7 @@ A llama.cpp server needs no API key. If yours was started with `--api-key`, regi
 
 ## C. Claude or another vendor's model
 
-Prompts go to the vendor's service, and the vendor's API key is used. Choose the vendor in **Type** — **Anthropic Claude**, **OpenAI**, **Azure OpenAI**, **Google Gemini** or **Amazon Bedrock** — and its model. The vendors' models need a Pro or Unlimited key ([Editions](08-editions.md)).
+Prompts go to the vendor's service, and the vendor's API key is used. Choose the vendor in **Type** — **Anthropic Claude**, **OpenAI** or **Google Gemini** — and its model. The vendors' models need a Pro or Unlimited key ([Editions](08-editions.md)).
 
 ![Add model: Claude](images/models-add-vendor.png)
 
@@ -118,9 +124,7 @@ The key is never typed into the add-in and never saved in its files. It is kept 
 |---|---|
 | Anthropic Claude | `ANTHROPIC_API_KEY` |
 | OpenAI | `OPENAI_API_KEY` |
-| Azure OpenAI | `AZURE_OPENAI_API_KEY` (and the endpoint in **Endpoint**, or `AZURE_OPENAI_ENDPOINT`) |
 | Google Gemini | `GEMINI_API_KEY` |
-| Amazon Bedrock | No key here: Bedrock uses this computer's AWS credentials (the `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` variables or the AWS profile) |
 
 To register a key in the Windows Credential Manager, open **Command Prompt** (or PowerShell) as yourself — not as administrator — and run the command the editor shows, with the key name of your vendor:
 
@@ -138,14 +142,13 @@ All the fields of a vendor's model (which ones show depends on the vendor):
 
 | Field | What it sets |
 |---|---|
-| **Model id** (**Claude model id**, **Deployment name** for Azure OpenAI, **Model or inference profile id** for Bedrock) | The vendor's name of the model — for example `claude-sonnet-5-5`, `gpt-6-astra`, `gemini-3.6-flash`, `global.anthropic.claude-sonnet-5-5`, or your Azure deployment's name |
+| **Model id** (**Claude model id**) | The vendor's name of the model — for example `claude-sonnet-5-5`, `gpt-6-astra` or `gemini-3.6-flash` |
 | **Refresh list** (Claude, OpenAI, Gemini) | Lists the models your key can use |
-| **Endpoint** (OpenAI, Azure OpenAI, Gemini, Bedrock) | Empty = the vendor's own service. Set it for a proxy or a private endpoint. Azure OpenAI needs your resource's endpoint here (for example `https://my-resource.openai.azure.com/openai/v1/`) or in `AZURE_OPENAI_ENDPOINT` |
-| **AWS region** (Bedrock) | The region of the model. Empty = the `AWS_REGION` variable, then `AWS_DEFAULT_REGION` |
+| **Endpoint** (OpenAI, Gemini) | Empty = the vendor's own service. Set it for a proxy or a private endpoint. For OpenAI, the proxy must support the Responses API (`/v1/responses`). |
 | **Temperature** (not Claude) | 0 – 2 (default 0.2). Lower = steadier answers. Claude takes none |
 | **Max tokens per answer** | The longest answer (default 8,192) |
-| **Reasoning effort** (Claude, OpenAI, Azure OpenAI, Gemini) | How long the model thinks before answering: **low**, **medium**, **high**, **xhigh** — higher is slower and more careful. **Default** = the vendor's own |
-| **API key** | Whether the key is found, and the command that registers it (above). Bedrock shows that it uses the AWS credentials |
+| **Reasoning effort** (Claude, OpenAI, Gemini) | How long the model thinks before answering: **low**, **medium**, **high**, **xhigh** — higher is slower and more careful. **Default** = the vendor's own |
+| **API key** | Whether the key is found, and the command that registers it (above). |
 
 **Advanced**:
 

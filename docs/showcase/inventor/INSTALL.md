@@ -2,13 +2,15 @@
 
 Kudos Agent is an AI agent that runs inside **Autodesk Inventor 2027**: it reads the open part, assembly or drawing, writes Inventor API C# code, runs it after you approve it, and answers with a table. This page takes you from the download to the first answer.
 
-Version 1.0.0 — for evaluation under the [license agreement](https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/LICENSE) (30 days from your first use).
+Version 1.0.0 — for evaluation under the [license agreement](https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/LICENSE) (an evaluation license for 14 days, issued for your PC). What data leaves your PC and what we receive: the [privacy policy](https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/docs/showcase/common/PRIVACY.md).
+
+After installing, the [user manual](https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/docs/showcase/inventor/manual/README.md) explains every screen — it also opens from **F1** on the ribbon button (point at the button, wait for its tooltip, press F1) and from **⚙ Settings → About this extension → User manual**.
 
 ## 1. What You Need
 
 | | |
 |---|---|
-| Windows | Windows 10 or 11, 64-bit |
+| Windows | Windows 11, 64-bit |
 | Inventor | Autodesk Inventor **2027** |
 | A model | One of: **an NVIDIA GPU** for a local model (two 24 GB GPUs for Qwen4 35B-A3B; a small model also runs on the CPU), **a llama.cpp server** (`llama-server`) on this or another computer, or an API key of a model vendor (Claude and others) |
 | NVIDIA driver | For a local model on the GPU: a driver that supports CUDA 13 |
@@ -48,7 +50,6 @@ NVIDIA also publishes the cuBLAS library alone. Download the newest `libcublas-w
 From the [release page of Kudos Agent for Inventor 1.0.0](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/inventor-agent-v1.0.0) (the Releases page also lists the Revit versions), download:
 
 - `KudosAgent-1.0.0-Inventor2027.zip` — the add-in
-- `kudos-evaluation.license` — the evaluation License Key (its last day is written in the release notes; a new key is posted before it ends). The same key works for Kudos Agent for Revit.
 
 ## 3. Install
 
@@ -59,29 +60,34 @@ From the [release page of Kudos Agent for Inventor 1.0.0](https://github.com/aku
 
 ## 4. First Start — Unblock the Add-In
 
-The add-in is not code-signed, so Inventor blocks it the first time **without a message** (no ribbon button appears). Unblock it once:
+Inventor blocks an add-in that is not from Autodesk the first time it sees it: it shows **Add-in Manager Security Alert** and no ribbon button appears. At later starts it keeps blocking it **without a message** until you unblock it. Unblock it once:
 
-1. Start Inventor 2027.
-2. On the **Tools** tab, click **Add-Ins** (the Add-In Manager) and select **Kudos Agent** in the list.
+1. Start Inventor 2027. If the **Add-in Manager Security Alert** appears, click **Launch Add-in Manager** and go to step 2 — otherwise, on the **Tools** tab, click **Add-Ins** (the Add-In Manager).
+2. Select **Kudos Agent** in the list.
 3. Under **Load Behavior**, clear **Block**, and check **Loaded/Unloaded** (the add-in loads at once) and **Load Automatically** (it loads at every start — without it, the add-in is not loaded the next time). Click **OK**.
 
 Inventor keeps these settings — also after an update of the add-in — in a small file of its own, `%AppData%\Autodesk\Inventor 2027\Addins\Kudos.Inventor.Addin.addin`; leave it there.
 
-Open a part, assembly or drawing. On the **Tools** tab, the **Coding Agent** panel has a **kudos** button: it opens the **Kudos Agent** pane, docked on the right.
+Open a part, assembly or drawing — the add-in loads when the first document opens (not at Inventor's start, so Inventor starts as fast as without it). On the **Add-Ins** tab, the **Coding Agent** panel has a **kudos** button: it opens the **Kudos Agent** pane, docked on the right. If Inventor hides the **Add-Ins** tab, the add-in shows it the first time; a tab you hide later stays hidden (right-click the ribbon → **Show Tabs** → **Add-Ins** brings it back).
 
-The evaluation version shows an advertisement over the pane the first time you open it in each Inventor session (with the evaluation License Key, or before a key is installed). After 5 seconds a **Close** button appears; close the advertisement to use the pane. Its list of advertisements comes from the project's GitHub repository, at most once a day — a plain download; nothing about you or your key is sent.
+The evaluation version shows an advertisement over the pane the first time you open it in each Inventor session (with the evaluation license, or before a license is installed). After 5 seconds a **Close** button appears; close the advertisement to use the pane. Its list of advertisements comes from the project's GitHub repository, at most once a day — a plain download; nothing about you or your license is sent.
 
-## 5. Install the License Key
+## 5. Get the Evaluation License
 
-1. In the pane, click the **⚙ Settings** button → **About** tab.
-2. Click **Install key…** and choose `kudos-evaluation.license`.
-3. The header shows the edition (**Pro**, evaluation) and the last day of the key.
+1. In the pane, click the **⚙ Settings** button → **About** tab. Under **Evaluation**, click **Request by e-mail**. A message with this PC's registration code opens in your mail program.
+2. Send the message without changing it. The evaluation license comes back by e-mail, as an attached file; save it. If it does not arrive, look in your spam folder. Without a mail program on this PC, click **Copy code** and send the code to the address shown there, with the subject shown.
+3. Click **Install key…** and choose the file. The header shows the edition (**Unlimited**, evaluation) and the license's last day.
 
-The key is kept in the Windows Credential Manager of your Windows user — not in the add-in's folder. Kudos Agent for Revit reads the same key.
+The evaluation license works only on this PC, for 14 days, in Kudos Agent for Revit, Inventor and AutoCAD; a PC can be registered once. It is kept in the Windows Credential Manager of your Windows user — not in the add-in's folder. A PC without a usable TPM cannot make a registration code: the tab shows an address to write to instead. Buying a license works the same way, with the same code and **Install key…** ([License](manual/03-license.md#buy-a-license)). Kudos Agent for Revit reads the same key.
+
+
+### For an Organization: One License Server for Many PCs
+
+Your organization can run Kudos Agent's license server on one PC and lend its licenses to everyone's PCs: an administrator runs `Install-LicenseServer.ps1` from `KudosAgentInventor.bundle\Contents\Kudos.Inventor.Addin\LicenseServer` in the extracted zip on that PC, and each PC enters the server PC's name in ⚙ → **About this extension** → **License server**. The steps: [User manual › License › A license for your organization](manual/03-license.md#a-license-for-your-organization).
 
 ## 6. Add a Model
 
-The add-in starts without a model ("No model yet — add one in Settings → Models"). In **⚙ Settings → Models**, click **Add model**, then choose one:
+The add-in comes with **Qwen3.5-0.8B** set up, a small model that runs on the CPU, but not its file: download `Qwen3.5-0.8B-Q4_K_M.gguf` (532 MB) from [unsloth/Qwen3.5-0.8B-GGUF](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/blob/main/Qwen3.5-0.8B-Q4_K_M.gguf) and put it in `%LOCALAPPDATA%\Kudos\models\`. It shows that the agent works, but often gets numbers wrong. It also comes with **Qwen4-35B-A3B** set up for the GPU (two NVIDIA GPUs with 24 GB each and the NVIDIA CUDA Toolkit 13): download both files of the `UD-IQ4_XS` folder of [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS) (about 32 GB) into the same folder, then click **Use** on its line in **⚙ Settings → Models**. For another model, click **Add model** there, then choose one:
 
 **A. A local model (runs inside Inventor)**
 
@@ -118,7 +124,7 @@ The [user manual](https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/doc
 
 Close Inventor and run **`Uninstall.cmd`** from the extracted folder (or delete `%AppData%\Autodesk\ApplicationPlugins\KudosAgentInventor.bundle`).
 
-Your settings, skills and history stay in `%LocalAppData%\Kudos\InventorAgent`, and the License Key in the Windows Credential Manager (`kudos-dotnet-agent/license` — shared with Kudos Agent for Revit); delete them yourself if you no longer need them (Settings → About → **Remove key** removes the key).
+Your settings, skills and history stay in `%LocalAppData%\Kudos\InventorAgent`, the evaluation license in the Windows Credential Manager (`kudos-dotnet-agent/license-evaluation`) and a commercial license in `%LocalAppData%\Kudos\LicenseServer`; delete them yourself if you no longer need them (Settings → About → **Remove key** removes the license in use).
 
 ## 9. Troubleshooting
 
@@ -126,8 +132,8 @@ Your settings, skills and history stay in `%LocalAppData%\Kudos\InventorAgent`, 
 |---|---|
 | `Install.cmd` says "Inventor is running" | Close every Inventor window and run it again |
 | `Install.cmd` says "Another copy of Kudos Agent is installed" | An older copy of the add-in itself is in `%AppData%\Autodesk\Inventor 2027\Addins` (a `Kudos.Inventor.Addin.addin` that names the DLL, with a `Kudos.Inventor.Addin` folder) — remove both there |
-| No **Coding Agent** panel on the Tools tab | The add-in is still blocked, or not set to load automatically: in the Add-In Manager (section 4) clear **Block** and check **Loaded/Unloaded** and **Load Automatically** |
-| "Not installed — …" when installing the key | The key has ended: download the current `kudos-evaluation.license` from the latest release |
+| No **Coding Agent** panel on the Add-Ins tab | Open a document first: the add-in loads with the first part, assembly or drawing. No **Add-Ins** tab: right-click the ribbon → **Show Tabs** → **Add-Ins**. Still none: the add-in is blocked, or not set to load automatically — in the Add-In Manager (section 4) clear **Block** and check **Loaded/Unloaded** and **Load Automatically** |
+| "Not installed — …" when installing the license | The tab says why: a license for another PC or another product, or one whose last day has passed. An evaluation is once per PC — after it, buy a license ([License](manual/03-license.md)) |
 | The Models tab says "runs on the CPU — NVIDIA CUDA Toolkit 13 not found" | Install the CUDA Toolkit 13 ([Local Models on the GPU](#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) and restart Inventor. If it is installed, check that `cublas64_13.dll` and `cublasLt64_13.dll` are together in one of the folders of [Where the Add-in Looks for cuBLAS](#where-the-add-in-looks-for-cublas) — for example that `CUDA_PATH` names the folder that contains `bin`. "no NVIDIA driver": install the driver first |
 | The local model does not load (out of GPU memory) | Use a smaller model, a smaller context, or fewer GPU layers in the model's settings — or a llama.cpp server |
 | GPU memory stays full after switching local models | The previous local model is freed when the next one loads — on the first question after **Use**. If the memory is still full, restart Inventor |

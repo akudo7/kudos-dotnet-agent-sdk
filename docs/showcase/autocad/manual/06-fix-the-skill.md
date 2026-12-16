@@ -18,7 +18,7 @@ The agent answers only from an attempt in which no script failed. When a script 
 
    ![The answer after a stopped attempt](images/fix-answered.png)
 
-   1. **✓ Answered without failed scripts (attempt 3)** — here two attempts stopped before the rules worked; what the stopped attempts had changed (undone before asking again — nothing here), and the rules added to `autocad-csharp-learned`.
+   1. **✓ Answered without failed scripts (attempt 2)** — what the stopped attempt had changed, undone before asking again (nothing here), and the rule added to `autocad-csharp-learned`.
    2. The answer.
 
 The next conversations use the saved rule, so the same mistake is not made again. The rules are in **⚙ → Skills**, in your own skill next to the built-in one ([Settings](07-settings.md)); **/clear-learned-skill** clears them (a copy is kept).
@@ -29,6 +29,7 @@ If every attempt stops, the pane says **✗ No answer: all 3 attempts stopped at
 
 - **■ Stopped after attempt 2: the script failed the same way …** — the same failure again and no new rule was found.
 - **■ Stopped: the question took more than 5 minutes.** — the time the cards wait for you and Fix the skill takes is not counted.
+- **■ Stopped: … failed 3 times in a row (last error: …).** — one of the add-in's own tools (not a script) got an argument it could not use three times running, for example a category name that does not exist. Fix the skill is only for scripts; ask again with the exact name (the error suggests the closest ones).
 - **■ Not asked again: the rule was rejected and you chose to stop.**
 
 The failed script's **✗** is a button: click it to run Fix the skill yourself. When it saved a rule, **Ask again** undoes the attempt's changes (you approve it) and asks the question again.

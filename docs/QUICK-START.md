@@ -69,7 +69,7 @@ dotnet add package LLamaSharp.Backend.Cpu --version 0.30.0        # ...plus ONE 
   - `execute_code` (python) runs `python3`.
   - `glob_files` and `grep_search` run `rg` ([ripgrep](https://github.com/BurntSushi/ripgrep)).
   - Make sure these programs are on `PATH` for the process that hosts the agent, or remove the tools you cannot support (`RemoveTool`).
-- **Dependencies** brought in by the packages: `Microsoft.Agents.AI` 1.28.0 and `ModelContextProtocol` 2.4.0 (core); `LLamaSharp` 0.30.0 (LlamaSharp); `Anthropic`, `AWSSDK.Extensions.Bedrock.MEAI`, `Google.GenAI`, `Microsoft.Extensions.AI.OpenAI` (Providers).
+- **Dependencies** brought in by the packages: `Microsoft.Agents.AI` 1.28.0 and `ModelContextProtocol` 2.4.1 (core); `LLamaSharp` 0.30.0 (LlamaSharp); `Anthropic`, `AWSSDK.Extensions.Bedrock.MEAI`, `Google.GenAI`, `Microsoft.Extensions.AI.OpenAI` (Providers).
 
 ### License
 

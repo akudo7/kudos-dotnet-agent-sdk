@@ -26,7 +26,7 @@ In the evaluation version, the pane first shows an advertisement in each AutoCAD
 4. The model in use. Left of it: whether scripts need your approval (**Ask before running**).
 5. How much of the model's context the conversation uses.
 
-The header shows the edition of your License Key and its owner (a warning appears there when the key is close to its last day), **New chat** and the settings (⚙).
+The header shows the edition of your license and its owner (a warning appears there when the license is close to its last day), **New chat** and the settings (⚙).
 
 ## What the agent does
 

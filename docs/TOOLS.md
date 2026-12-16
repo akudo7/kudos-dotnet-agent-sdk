@@ -447,8 +447,8 @@ Tips:
 
 ## MCP Integration
 
-Stdio MCP servers are configured in the `mcpServers` section of `kudos-agent.json` and connected
-when the session is created (`McpClientManager.cs`,
+MCP servers — local programs (stdio) and remote servers over HTTP — are configured in the `mcpServers`
+section of `kudos-agent.json` and connected when the session is created (`McpClientManager.cs`,
 official `ModelContextProtocol` C# SDK).
 
 ```json
@@ -468,22 +468,29 @@ official `ModelContextProtocol` C# SDK).
 | Key | Type | Default | Notes |
 |-----|------|---------|-------|
 | `name` | string | required | Must match `[A-Za-z0-9._-]+` and be unique (case-insensitive). Used in tool names |
-| `command` | string | required | Executable to launch (stdio transport) |
+| `command` | string | — | Executable to launch (stdio transport). Each entry has either `command` or `url` |
 | `args` | string[] | `[]` | Arguments |
-| `env` | object | `{}` | Extra environment variables. The server also inherits the host process environment. `${VAR}` references are expanded by `KudosAgentConfig.WithEnvOverrides`, and a missing variable expands to an empty string |
+| `url` | string | — | Absolute `http(s)` address of a remote server |
+| `transport` | string | `"auto"` | With `url`: `auto` (Streamable HTTP, then HTTP+SSE), `streamable-http` or `sse` |
+| `headers` | object | `{}` | With `url`: HTTP headers of every request, for example `Authorization: Bearer ${TOKEN}`. `${VAR}` is expanded as in `env` |
+| `toolTimeoutSeconds` | int | none | Time limit of one tool call, counted after its approval. At the limit the call is cancelled and becomes `ok: false` (`… did not answer within <n> s …`) |
+| `env` | object | `{}` | Extra environment variables. `${VAR}` references are expanded by `KudosAgentConfig.WithEnvOverrides`, and a missing variable expands to an empty string |
+| `inheritEnvironment` | bool | `true` | The server also gets the host process's whole environment, API keys included. `false` = only the few variables a process needs to start (`PATH`, home and system folders) plus `env` |
 | `enabled` | bool | `true` | `false` keeps the entry but does not start the server |
+| `protocolVersion` | string | `"auto"` | The MCP protocol revision: `auto` (`2026-07-28`, falling back to the earlier revisions) or one revision only. See [CONFIGURATION.md](CONFIGURATION.md#7-mcpservers) |
 
 Behaviour:
 
 | Aspect | Behaviour |
 |--------|-----------|
 | Launch | Each enabled server is started as a child process with the session work directory as its working directory. Its stderr lines are sent to the session logger (`UseLogger`) as warnings, prefixed `[mcp:<name>] stderr:` |
+| HTTP | A server with a `url` is not started, only connected to. Redirects are not followed, so the headers stay with that address; an HTTP error (401, 404, …) or an unreachable address counts as a startup failure. See [CONFIGURATION.md](CONFIGURATION.md#servers-over-http) |
 | Naming | Each tool the server lists is exposed as `mcp_<server>_<tool>`, with the server's JSON schema unchanged |
 | Global switch | `MCP_ENABLED=0` / `false` / `off` / `no` in the environment passed to `WithEnvOverrides` starts no server at all. The entries stay in the file |
-| Startup failure | A server that fails to start (I/O error, cancellation, or `InvalidOperationException`, e.g. the command does not exist) is skipped with the warning `[mcp:<name>] startup failed (...) — server skipped`. The session runs without its tools |
-| Approval | MCP tools bypass the exec matrix. `approvalPolicy: on-request` always asks the approval handler (`SafetyOperation.Kind = "mcp"`, `Command = "mcp_<server>_<tool>"`), and with no handler the call is refused. `never` runs them automatically |
+| Startup failure | A server that fails to start (the command does not exist, it does not answer, it refuses the connection, it does not speak the `protocolVersion` you set, or it does not list its tools within 60 s) is stopped and skipped with the warning `[mcp:<name>] startup failed (...) — server skipped`. The session runs without its tools. Cancelling the session's creation stops the wait (`OperationCanceledException`) |
+| Approval | MCP tools bypass the exec matrix. `approvalPolicy: on-request` always asks the approval handler (`SafetyOperation.Kind = "mcp"`, `Command = "mcp_<server>_<tool>"`, `Detail` = the arguments as indented JSON — show it, it is what is sent to the server), and with no handler the call is refused. `never` runs them automatically |
 | Errors | A result with `isError` becomes `ToolResult.Fail(<text>)`. An exception during the call becomes `ok: false` with `mcp tool call failed: <message>`. The session is never dropped |
-| Result text | Text content blocks are joined with newlines. Other block types are converted to strings |
+| Result text | Text content blocks are joined with newlines. Other block types are converted to strings. A result is cut at 100,000 characters (`truncated: true`), a tool's description at 8,000 |
 | Shutdown | Disposing the session disconnects every server |
 | Shared connection | A host that creates many sessions can start the servers once: `McpClientManager.ConnectSharedAsync(servers, workingDirectory, onWarning)` and `AgentSessionBuilder.UseMcpConnection(connection)` per session. Each session gets its own `mcp_*` tools (`connection.ForContext(toolContext)`), so approvals and records stay per session; disposing a session leaves the servers running |
 
@@ -553,7 +560,7 @@ A result without media is not changed. See [ATTACHMENTS.md](ATTACHMENTS.md).
    - `guard.maxToolCalls` (0 = off) caps the total number of tool calls per session.
 6. **Tool-loop cap**: at most `CodingAgentFactory.MaxToolLoopIterations` (500) model calls per turn.
 7. **Images in tool results** (`view_image`, host tools): Anthropic, Bedrock and Gemini receive them inside the
-   tool result. The OpenAI Chat Completions format (OpenAI, Azure OpenAI, OpenAI-compatible servers) has no
+   tool result. The OpenAI Chat Completions format (Azure OpenAI, OpenAI-compatible servers) has no
    image in a tool message, so the tool result carries the text plus `… (shown in the next message)` and a user
    message right after the tool messages carries the images ([ATTACHMENTS.md](ATTACHMENTS.md#openai-format-tool-results)).
    The in-process model with its projector (`config.mmproj`) sees them inside the tool response, after each image's

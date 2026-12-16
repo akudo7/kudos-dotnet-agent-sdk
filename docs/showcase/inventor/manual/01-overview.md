@@ -2,11 +2,11 @@
 
 [Manual](README.md) · Next: [Installation](02-install.md)
 
-Kudos Agent adds a **Coding Agent** panel to Inventor's **Tools** tab and a **Kudos Agent** pane docked next to the document.
+Kudos Agent adds a **Coding Agent** panel to Inventor's **Add-Ins** tab and a **Kudos Agent** pane docked next to the document.
 
-![The Tools tab with the Coding Agent panel](images/ribbon-tools.png)
+![The Add-Ins tab with the Coding Agent panel](images/ribbon-addins.png)
 
-1. The **Tools** tab.
+1. The **Add-Ins** tab.
 2. The **kudos** button in the **Coding Agent** panel opens the pane.
 
 ![Inventor with the Kudos Agent pane](images/inventor-window.png)
@@ -26,7 +26,7 @@ In the evaluation version, the pane first shows an advertisement in each Invento
 4. The model in use. Left of it: whether scripts need your approval (**Ask before running**).
 5. How much of the model's context the conversation uses.
 
-The header shows the edition of your License Key and its owner (a warning appears there when the key is close to its last day), **New chat** and the settings (⚙).
+The header shows the edition of your license and its owner (a warning appears there when the license is close to its last day), **New chat** and the settings (⚙).
 
 ## What the agent does
 

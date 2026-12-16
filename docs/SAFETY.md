@@ -102,7 +102,7 @@ the C# name (`OnRequest`). The environment variables `SAFETY_APPROVAL_POLICY` an
 | `write` | `write_file`, `edit_file`, `apply_patch` (each path, including deletes and both paths of a move) | `Path` | Sandbox matrix + writable roots |
 | `exec` | `bash_command` | `Command` (the command line) | Exec rules, then `execDefault`, then sandbox matrix |
 | `exec` | `execute_code` | `Command = "execute_code(<language>)"`, `Detail` = full script | Same as above, but `Auto` is raised to `Ask` |
-| `mcp` | `mcp_<server>_<tool>` | `Command` = namespaced tool name | Not sent to the gate: `Ask` under `on-request`, `Auto` under `never` |
+| `mcp` | `mcp_<server>_<tool>` | `Command` = namespaced tool name, `Detail` = the arguments as JSON (none without arguments) — for a server with a `url` this is what leaves the machine | Not sent to the gate: `Ask` under `on-request`, `Auto` under `never` |
 | `a2a` | `a2a_<name>` ([A2A.md](A2A.md)) | `Command` = `<name> (<url>)`, `Detail` = the full request text that would be sent | Not sent to the gate: `Ask` under `on-request`, `Auto` under `never` |
 
 `glob_files`, `grep_search`, the TODO tools, `load_skill`, and `compress_context` do not go

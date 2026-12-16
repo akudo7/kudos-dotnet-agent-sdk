@@ -8,7 +8,7 @@ Ask about the open model in plain words. The agent reads the model with its tool
 
 ![The pane after a first answer](images/pane-overview.png)
 
-1. The edition of your key, and its owner.
+1. The edition of your license, and its owner.
 2. **New chat** and the settings.
 3. A tool the agent used — click the row to see what it sent and what came back.
 4. The input. **Enter** sends, **Shift+Enter** starts a new line.

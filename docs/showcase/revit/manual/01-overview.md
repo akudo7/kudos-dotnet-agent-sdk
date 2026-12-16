@@ -20,7 +20,7 @@ In the evaluation version, the pane first shows an advertisement in each Revit s
 
 ![The pane after a first answer](images/pane-overview.png)
 
-1. The edition of your License Key and its owner. A warning appears here when the key is close to its last day.
+1. The edition of your license and its owner. A warning appears here when the license is close to its last day.
 2. **New chat** starts a new conversation; the gear opens the settings.
 3. A tool the agent used — click a row to see what it sent and what came back.
 4. Type your question. **Enter** sends it, **Shift+Enter** starts a new line, **↑** in an empty input lists your past questions, **/** starts a command.

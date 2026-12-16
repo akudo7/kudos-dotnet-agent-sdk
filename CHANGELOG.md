@@ -7,6 +7,26 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Added
 
+- Add-ins (Revit, Inventor, AutoCAD): the MCP tab takes a **web address** with headers (a token) as well as a program — no Node.js or mcp-remote needed unless the service signs you in through the browser; Test says what to correct
+- Add-ins (Revit, Inventor, AutoCAD): tokens of MCP servers are kept like API keys — Headers and Environment name them as `${NAME}`, the value is in the Windows Credential Manager or an environment variable; the MCP tab shows its state and the command, and refuses a token written out
+- `mcpServers[].url` connects to a remote MCP server over HTTP (Streamable HTTP, or the older HTTP+SSE) instead of starting a `command`; `headers` carries the token (`${VAR}`), `transport` picks one of the two; redirects are not followed ([CONFIGURATION.md](docs/CONFIGURATION.md#servers-over-http))
+- `mcpServers[].toolTimeoutSeconds` (default: no limit) ends a tool call whose server does not answer: the call is cancelled and the model gets an error result ([CONFIGURATION.md](docs/CONFIGURATION.md#7-mcpservers))
+- `mcpServers[].inheritEnvironment` (default `true`): `false` gives an MCP server only the variables a process needs to start plus its `env`, not the host process's whole environment with its API keys ([CONFIGURATION.md](docs/CONFIGURATION.md#7-mcpservers))
+- Add-ins (Revit, Inventor, AutoCAD): an MCP tool call that gets no answer ends after 3 minutes (`toolTimeoutSeconds` in the server's entry changes it) and the agent says so — before, the question ended after 5 minutes without an answer
+- Add-ins (Revit, Inventor, AutoCAD): **Test** on the MCP tab waits up to 3 minutes while a server waits for a sign-in in the browser and says so; the manual shows how to add a server with a web address (through mcp-remote)
+- Add-ins (Revit, Inventor, AutoCAD): the MCP tab chooses the **MCP version** per server — Auto, 2026-07-28 or 2025-11-25 — and Test shows the one in use; editing a server keeps the settings written in the file by hand
+- `mcpServers[].protocolVersion` sets the MCP protocol revision per server: `auto` (default — `2026-07-28`, falling back to the earlier ones), `2026-07-28` only, or an earlier revision; the log line shows the one in use ([CONFIGURATION.md](docs/CONFIGURATION.md#7-mcpservers))
+- `Kudos.Agent.Sdk.A2A`: `A2AServerHostOptions.RunTurn` lets the host run a served turn its own way (e.g. stop at a failed step and ask again) and `PrepareAnswerText` changes the answer before the requester gets it; both off by default ([A2A.md](docs/A2A.md))
+- Add-ins (Revit, Inventor, AutoCAD): release builds come with one local model, Qwen3.5-0.8B on the CPU, set up without its file — the footer says "· file missing" and asking says where to download it and the folder to put it in; local model paths expand environment variables (`%LOCALAPPDATA%`)
+- Add-ins (Revit, Inventor, AutoCAD): a bundled license server counts a server license's seats — Install key… takes the file; the add-in starts the server as a user process on this PC and proves the PC with its TPM key
+- Add-ins: with no model set, the footer under the input says **No model** (in the accent colour, with a tooltip pointing to Settings › Models), so it shows before a question is asked
+- Add-ins: with a license server that does not answer, the product no longer stands still — a 3 s timeout, an unanswered server is not asked again for 30 s, and the license check, the session build and New chat's seat release run off the UI thread; New chat keeps the seat until the next conversation
+- Add-ins: `Install-LicenseServer.ps1 -License` checks the license before it registers the service and the firewall rule; a refused license (for another PC, say) undoes what the run added
+- Add-ins: an organization's license server — `Install-LicenseServer.ps1` runs the bundled server as a Windows service on the LAN with the PC's TPM key; clients set its address on the About tab or in `%ProgramData%\Kudos\license-server.json`
+- Licensing: release builds trust the Licensor's production key for server licenses — a server license issued by the Licensor is accepted by the packages and the add-ins' bundled license server (before, a release build accepted none)
+- Licensing: `KudosLicensing.UseLicenseServer` has a license server count the seats: the license comes from the server, signed by the Licensor; each session leases a seat proven with the client key, renews it and fails its next turn with `ServerUnavailable` once the lease ran out
+- Licensing: `KudosLicensing.UseSeatScope(LicenseSeatScope.Process)` counts one `maxConcurrent` seat per process — every session of the process runs in the seat the first one took, until the last is disposed; the default stays one seat per session.
+- License Keys: optional signed fields `products`, `evaluation` and `machine` (`KudosLicense.Products` / `IsEvaluation` / `Machine`); `KudosLicensing.UseProduct` and `UseMachineCheck` accept only keys for the application's product and PC (off by default); withdrawn key ids are refused (`Revoked`)
 - Add-ins: local models run Qwen4 35B-A3B in-process — the Models tab takes a split GGUF by its first file, reads the reasoning-effort choices from the model file and has Advanced fields for KV cache types, Flash attention, Ubatch size, Tensor placement, Threads and Batch threads
 - In-process models (`LlamaCpp`): `config.threads` / `config.batchThreads` (and `LlamaSharpChatClientOptions.Threads` / `BatchThreads`) set the CPU threads for generation and for reading the prompt — llama-server's `-t` / `-tb` ([CONFIGURATION.md](docs/CONFIGURATION.md#3-models))
 - `Kudos.Agent.Sdk.LlamaSharp`: `LlamaCppLibraries.FindFolder` / `Use` run the in-process model on a llama.cpp build of your choice (e.g. an official llama.cpp release) — loads its run-time backends (CUDA, the best CPU backend) and lists the devices ([API.md](docs/API.md#provider-registration))
@@ -19,7 +39,23 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - `Kudos.Agent.Sdk.A2A`: `A2AServerHostOptions.PrepareTurnText` — the host can change the text a served session gets (e.g. append a reply-language note); the task record and observers keep the requester's text.
 
 ### Changed
-- SDK dependencies updated: Anthropic 13.17.0, Google.GenAI 2.3.0, Microsoft.Extensions.AI.OpenAI 11.0.1 (with Microsoft.Extensions.AI.Abstractions 11.0.1), ModelContextProtocol 2.4.1
+- Add-ins (Revit, Inventor, AutoCAD): the evaluation key that came with the downloads (`kudos-evaluation.license`) is no longer accepted — the About tab says so and how to request an evaluation license for the PC
+- Add-ins (Revit, Inventor, AutoCAD): the Models tab no longer offers **Azure OpenAI** and **Amazon Bedrock** — they are not supported; an entry saved before stays in the list as "Not supported" and can only be deleted (the SDK keeps both providers)
+- Add-ins (Revit, Inventor, AutoCAD): MCP servers need a Pro or Unlimited license — with Basic the MCP tab is disabled and servers added before are kept but not started
+- Add-ins (Revit, Inventor, AutoCAD): the evaluation is requested by e-mail — **Request by e-mail** on the About tab opens the message with this PC's registration code, and the license comes back as an attached file
+- Add-ins (Revit, Inventor, AutoCAD): About this extension has a **Privacy policy** button that opens the policy in the browser (the Autodesk Marketplace asks for the link within the app)
+- Add-ins (Revit, Inventor, AutoCAD): a second built-in model, **Qwen4-35B-A3B** on the GPU (file not shipped — download it into `%LOCALAPPDATA%\Kudos\models\`); Qwen3.5-0.8B on the CPU stays the one in use at first
+- Add-ins (Revit, Inventor, AutoCAD): the line under the input shows where a local model runs (`· CPU`, `· GPU (<name>)`, `· CPU — <reason>`); the Models tab chooses **Run on** CPU or GPU, and GPU layers and Main GPU show only for the GPU
+- MCP: a tool result is cut at 100,000 characters and an MCP tool's or A2A agent's description at 8,000 — a server can no longer fill the model's context ([TOOLS.md](docs/TOOLS.md#mcp-integration))
+- MCP: cancelling a session's creation while its MCP servers connect throws `OperationCanceledException` — before, the server was skipped and the creation went on
+- Add-ins: a local model's context size is at least 65,536 tokens (a smaller value is raised) — below 64k tool calling does not work
+- Add-ins: `/clear-learned-skill` (and the agent's clear) keeps the learned rules that come with the add-in and clears only the rules learned on this computer
+- SDK dependencies updated: Anthropic 13.21.0, Google.GenAI 2.5.0, Microsoft.Extensions.AI.OpenAI 11.0.1 (with Microsoft.Extensions.AI.Abstractions 11.0.1), ModelContextProtocol 2.4.1; Microsoft.Agents.AI stays at 1.28.0 (1.29.0 needs .NET 11 runtime assemblies)
+- AutoCAD add-in: the Coding Agent panel comes from a partial CUIX in the bundle and AutoCAD loads the add-in at the first kudos click or `KUDOSAGENT`, not at start-up (Autodesk's publisher guideline) — the security question moves to that click
+- Add-ins (Revit, Inventor, AutoCAD): License Keys are kept per kind — this product's commercial key, keys from before (moved at first start), then an evaluation license bound to this PC; About shows the PC's registration code
+- Inventor add-in: the Coding Agent panel is on the Add-Ins tab (was the Tools tab) and the add-in loads with the first document, not at start-up; a hidden Add-Ins tab is shown once per ribbon
+- Add-in bundles (Revit, Inventor, AutoCAD): an icon (App Manager) and a support email in `PackageContents.xml`
+- Add-ins (Revit, Inventor, AutoCAD): help — F1 on the ribbon button opens the user manual (AutoCAD: the bundled install guide, which links it) and About this extension has a User manual button; the install guides link the manual
 
 - In-process models use the number of physical CPU cores, at most 8, as their CPU threads by default — before, half the logical processors (the same on CPUs with two threads per core, fewer threads on CPUs with more than 8 cores)
 - `LlamaSharpChatClientOptions.ReasoningEffort` is `string?` and null by default (= the template's default — still `medium` for Qwen3-style templates); an effort the loaded model's template does not take is now refused when the client is created instead of running at `medium`
@@ -30,6 +66,38 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - License agreement: the Software includes the applications Licensor distributes (such as Kudos Agent for Revit); a new section on the advertisement their evaluation version shows (when, what is downloaded, that nothing about you is sent, third-party ads).
 
 ### Fixed
+- Add-ins: Settings → Models accepts a model file path with an environment variable (`%LOCALAPPDATA%\Kudos\models\…`, as the manual writes it); it said the file was not found
+- Add-ins: a local model gives its GPU memory back when another model is chosen — at New chat, or when the settings close between chats — not only at the next question
+- Add-ins: the line under the input shows `· GPU` (the GPU's name is in its tooltip); the long name was cut off next to the context bar
+- `Kudos.Agent.Sdk.Providers`: a Gemini conversation goes on after a context compaction — the request gets a user turn before the first function call, which Gemini requires
+- `Anthropic` models: a conversation goes on after compaction — before, the next request could be refused (400, "Invalid `signature` in `thinking` block") because the kept thinking was signed with the replaced messages; the API now drops it ([MODELS.md](docs/MODELS.md#anthropic))
+- `OpenAI` models use the Responses API: `gpt-6-astra` refused every request with tools on Chat Completions (400); nothing is stored at OpenAI; a `serverUrl` proxy must support `/v1/responses`; `AzureOpenAI` and `OpenAICompatible` stay on Chat Completions ([MODELS.md](docs/MODELS.md#openai))
+- Add-ins (Revit, Inventor, AutoCAD): **Test** on the MCP tab says in plain words that a server does not support the MCP version chosen for it, and what to set instead
+- Add-ins (Revit, Inventor, AutoCAD): New chat stops the conversation's MCP servers at once — before, they ran until the next question and could keep the new conversation from starting its own
+- Add-ins (Revit, Inventor, AutoCAD): an A2A question runs like the pane's own — a failed script stops the attempt, its changes are undone, Fix the skill looks for a rule and the question is asked again; the requester gets one answer, or why there is none
+- Add-ins (Revit, Inventor, AutoCAD): Stop while Fix the skill's card waits no longer opens a second card
+- Add-ins (Revit, Inventor, AutoCAD): rejecting a script's card no longer counts as a failed script — the attempt stopped, Fix the skill looked for a rule and the same question came again; now the agent answers that nothing ran
+- Add-ins (Revit, Inventor, AutoCAD): `execute_code` compiles with the add-in's own C# compiler in a load context of its own — in AutoCAD it failed to start in the first session because AutoCAD's older compiler was already loaded
+- Add-ins (Revit, Inventor, AutoCAD): a tool given a name that does not exist suggests the closest names, and three failed calls of one tool in a row stop the question ("■ Stopped: … failed 3 times in a row") instead of up to 40 ✗ rows
+- Add-ins: a tool argument the local model writes in the wrong type (a word where true / false or a number belongs) gets a failed tool result that says what the parameter takes, instead of ending the turn after three such calls
+- Add-ins: `Install.cmd` ends with the first-start steps the products show for an unsigned add-in (Revit and AutoCAD: Always Load; Inventor: Add-in Manager Security Alert → unblock), the Add-Ins ribbon location, the License Key and the built-in Qwen3.5-0.8B model file
+- A2A server: a message with a file, file URL or data part is refused with `ContentTypeNotSupportedError`, as the specification requires — before, the part was ignored and the rest answered as a success ([A2A.md](docs/A2A.md#limits))
+- Security, A2A server without a token (an add-in's A2A server too): requests a web page could send to this computer are refused — another `Host` name, any `Origin` header, a body that is not JSON ([A2A.md](docs/A2A.md#how-a-request-is-served))
+- Security, A2A server: a `token` whose environment variable is missing keeps the server from starting — before, it ran on loopback without authentication
+- Security, A2A client: an agent configured with `https://` whose card names an `http://` address is skipped — before, requests and the configured headers (a token) went out unencrypted; a refused certificate is named in the message ([A2A.md](docs/A2A.md#client-remote-agents-as-tools))
+- Security, A2A client: redirects are not followed — a custom header such as an API key went to the new address
+- Security, MCP: the approval shows the arguments of the call (`SafetyOperation.Detail`), also in the add-ins' approval card and the CLI — before, only the tool's name
+- MCP: a server that answers the handshake but never lists its tools is stopped and skipped after 60 s — before, the session never started and could not be cancelled
+- An MCP server that refuses the connection, speaks another protocol revision or never answers is skipped with a warning — before, `McpException` and `TimeoutException` stopped the whole session from starting
+- `gpuLayers: 0` keeps all of the in-process model's work on the CPU, also when a GPU backend (a CUDA build) is loaded: op offload and KV cache offload are turned off — before, reading the prompt could still use the GPU
+- Add-ins: a model call the add-in stopped waiting for gives the model back when it ends — no product restart; the message says that without a graphics card the model may still be reading a long question
+- In-process models: a stop (cancellation) now takes effect while a long prompt is read — the prompt is read in batches of the context's batch size, the same batches as before, and the stop is checked between them; before, a prompt read on a CPU could not be stopped until it ended (minutes)
+- Concurrent sessions are counted across every process of the OS user again: seats are named mutexes on Windows (no files) and lock files in the local application data elsewhere — not the temporary folder, which a host may give each process ([Licensing](docs/LICENSING.md#concurrent-sessions))
+- An OpenAI-compatible server in `models[0]` stays at `development` when the host passes its own client for it (`UseChatClient` with the server's non-loopback address) — it was refused as a vendor API
+- Inventor add-in: the pane stays shown when the add-in is loaded after Inventor's start (Add-In Manager at the Home screen) — Inventor hid it right after it was made
+- Inventor add-in: when Inventor refuses the pane while a modal window is up (the trial screen at start-up), the pane is handed over again once a second instead of an error, a pane over Inventor's window and no ribbon button.
+- Add-ins (Revit, Inventor, AutoCAD): a llama.cpp server model no longer sends `medium` by default — Qwen4 servers answered 400; effort starts at Default (the server's own), Read from server lists the template's levels, and a saved level the template rejects is not sent.
+- Inventor add-in guide and manual: the first start shows Add-in Manager Security Alert (signed or not) with Launch Add-in Manager to unblock; later starts block silently until unblocked
 
 - Add-in guides, manuals and release notes (Revit, Inventor, AutoCAD): switching to another local model frees the previous one as the next one loads — no restart needed; restart only if the GPU memory stays full
 - Add-ins: a new local model starts at a 1,048,576-token context with the q4_0 KV cache (was 248,000 and f16 — 1M with f16 does not fit two 24 GB GPUs); a new llama-server model also starts at 1,048,576 until Read from server
@@ -54,11 +122,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Changed
 
+- `McpServerConfig.Command` is no longer a required member: an entry has either `command` or `url`. An entry with neither is refused with `InvalidOperationException` (before, a missing `command` was a `JsonException`)
 - Version 1.0.0: the public API follows semantic versioning from here on (a breaking change only with a new major version).
 - License levels: an OpenAI-compatible server needs only `development`, wherever it runs; `professional` is for the model vendors' APIs (`Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock`, `Gemini`). Evaluation keys are `enterprise` for 30 days ([licensing](docs/LICENSING.md)).
 - `RunTurnEventsAsync` with the in-process model: its reasoning block streams as `AgentReasoningDelta` instead of inside `AgentTextDelta` (as remote models' reasoning); the history and the cache are unchanged ([API](docs/API.md#agentevent)).
 
 ### Fixed
+- Inventor add-in guide and manual: the first start shows Add-in Manager Security Alert (signed or not) with Launch Add-in Manager to unblock; later starts block silently until unblocked
 
 - Docs (`LICENSING.md`): on Windows a License Key cannot be stored with `cmdkey` (quotes and spaces are lost) — use `Host.Cli license set` or the application's own installer; the Credential Manager is written from the desktop session, not over SSH.
 - In-process model, streaming: every call after a tool result re-processed the whole conversation (the history holds the raw reply, the cache check compared it with the parsed one); now only the new messages are decoded ([KV cache](docs/KV-CACHE.md)).
@@ -66,100 +136,3 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - `AgentTurnCompleted.FinalText` is the visible text, as the rollout's `model-item`: with the in-process model it could start with a reasoning block's closing tag (also in A2A answers) ([API](docs/API.md)).
 - A2A server: a task cancelled while an operation waited for the local approval kept waiting (up to `approvalTimeoutMinutes`, the cancel request up to 30 s); the operation is now denied and the turn ends at once ([A2A](docs/A2A.md)).
 
-## [0.7.0] - 2026-11-28
-
-### Added
-
-- `guard.retryOnCutoff` (default `true`): `false` returns an answer cut off at the output limit as it is instead of retrying once — for hosts that prefer a partial long answer ([config](docs/CONFIGURATION.md)).
-- The `safety-decision` rollout event carries the operation's `detail` (e.g. the code of an `execute_code` call), written before it runs, so the code survives a host crash while it runs ([events](docs/SESSIONS.md)).
-- `CodingAgentSession.CompactAsync(instructions?)` summarizes everything before the latest turn, now (`trigger: "manual"`, tokens before / after), also when automatic compaction is off, never by a reset; the CLI REPL has `/compact [focus]` ([manual compaction](docs/SESSIONS.md#manual-compaction)).
-- Docs: on Windows, local models need the Visual C++ 2015-2022 x64 runtime; `contextSize` must be 32,768 or more; plug-ins point LLaMASharp at their folder ([requirements](docs/QUICK-START.md#requirements), [troubleshooting](docs/TROUBLESHOOTING.md#the-native-library-cannot-be-correctly-loaded)).
-
-### Changed
-
-- The repeat breakers and the persistent repeat counter count per user turn, not per session: a loop stopped in one question no longer aborts every later question of the session; `guard.maxToolCalls` stays per session ([guards](docs/SESSIONS.md#what-each-guard-detects-and-does)).
-
-### Fixed
-
-- `LlamaCpp` models end a runaway repetition early (`stopAfterRepeatedLines`, default 12; opt-in `stopAfterSameShapeToolCallLines`), and an answer cut off at `maxTokens` is no longer the answer: one retry without it, then a short notice (`cutoff-guard` — [guards](docs/SESSIONS.md#loop-guards)).
-- A turn stopped by its cancellation token is recorded only as `turn-interrupted`: no `verify-fail` guard event for the empty answer a stopped local model returns, no `error` event; `RunTurnStreamingAsync` records the interruption itself ([API](docs/API.md#codingagentsession)).
-
-## [0.6.0] - 2026-11-26
-
-### Added
-
-- `Kudos.Agent.Licensing`: `KudosLicensing` (Resolve / Parse / UseLicense / Require), `KudosLicense`, `LicenseException`, and `AgentSessionBuilder.UseLicense` ([guide](docs/LICENSING.md)).
-- License levels: remote models and MCP need `professional`, A2A and image / PDF input need `enterprise`; `maxConcurrent` limits open sessions per OS user ([guide](docs/LICENSING.md#levels)).
-- The SDK checks its assemblies against a signed hash manifest recorded when the packages were built; single-file publishing is not supported ([guide](docs/LICENSING.md#integrity-check)).
-- `Host.Cli license status|set|remove` stores a verified License Key in the OS secret store; `KUDOS_LICENSE` gives one key for a single run.
-- Samples `MinimalHost` / `MultiAgentHost`: `--license <file>`; exit code 3 when there is no valid License Key ([examples](docs/EXAMPLES.md)).
-
-### Changed
-
-- **Breaking:** every session needs a valid License Key (Evaluation or commercial): `BuildAsync` and `CodingAgentSession.CreateAsync` throw `LicenseException` before creating anything ([guide](docs/LICENSING.md)).
-
-## [0.5.0] - 2026-11-26
-
-### Added
-
-- `THIRD-PARTY-NOTICES.txt` in every package: attribution and the Apache License 2.0 for the prompts derived from OpenAI Codex.
-
-### Changed
-
-- `LICENSE` covers the `Kudos.Agent.Sdk.*` NuGet packages; the old list of three omitted `Kudos.Agent.Sdk.Workflows` (shipped since 0.2.0).
-- `LICENSE` is about the SDK packages only: the Autodesk Plugin definition, clauses and trademark names are removed (an Autodesk plugin that embeds the SDK is still a commercial use).
-- **Breaking (license):** `LICENSE` no longer names kudosflow2: free use is Evaluation only, every other use needs a commercial License Key; `samples/` code may be copied and modified.
-- **Breaking (license):** Evaluation is limited to 30 days (prototypes allowed); governing law is Japan (Tokyo District Court).
-- `LICENSE`: you keep your applications and the agent's outputs; AI agent and data section; decompiling as permitted by law; configuring is not modifying.
-- `LICENSE`: new HIGH-RISK USE section (not for safety-critical systems) and INDEMNIFICATION section (you cover third-party claims arising from your use).
-- NuGet package tags no longer include `autodesk` (the SDK is not specific to Autodesk products).
-
-## [0.4.1] - 2026-11-25
-
-### Changed
-
-- Embedded base prompt and `output-format` skill: the 20-row cap applies to every table in an answer, including extra or derived tables.
-
-## [0.4.0] - 2026-11-25
-
-### Removed
-
-- **Breaking:** the `net8.0` target. All packages target `net10.0` only; LLaMASharp cannot load local models on .NET 8.
-
-## [0.3.0] - 2026-11-25
-
-### Added
-
-- In-process multiple sequences (`models[].config.seqMax`): agents sharing one local model keep their own KV state and run in parallel.
-- In-process MTP speculative decoding (`models[].config.mtp`), on by default for a model with an MTP head; output unchanged.
-- Image and PDF attachments, the `view_image` tool, and images for the in-process model (`mmproj`) with incremental KV.
-- API keys missing from the environment are read from the OS secret store (Keychain / libsecret / Credential Manager).
-- `a2a` configuration, A2A rollout events and `AgentSessionBuilder.UseMcpConnection` (shared MCP servers); client / server in the unpackaged `Kudos.Agent.Sdk.A2A`.
-
-### Changed
-
-- The packages ship obfuscated (public API kept); hosts must not rely on internal names or anonymous-type JSON.
-- Default Gemini model in the sample config and docs: `gemini-3.6-flash` (was `gemini-3.8-flash`).
-
-### Fixed
-
-- In-process responses use unique tool-call ids, so compaction can remove old tool-call pairs; the audit chain stays intact when several agents record at once.
-
-## [0.2.0] - 2026-11-24
-
-### Added
-
-- Sub-agents: `AddSubAgent` / `agent_<name>` tools, `subAgents[]` config, `spawn_agent`, parallel sub-agents.
-- `Kudos.Agent.Sdk.Workflows` package: concurrent (fan-out / fan-in) and sequential workflows over sessions; sample `samples/MultiAgentHost`.
-- English SDK documentation under [docs/](docs/README.md); the proprietary EULA ships in every package.
-
-### Changed
-
-- **Breaking:** `CodexAgentConfig` renamed to `KudosAgentConfig`, config files `json/codex-agent*.json` to `json/kudos-agent*.json` (JSON schema unchanged).
-
-## [0.1.0] - 2026-11-23
-
-### Added
-
-- First packages `Kudos.Agent.Sdk`, `.LlamaSharp`, `.Providers` (net8.0 + net10.0): `AgentSessionBuilder`, tool plug-in, approvals, typed events, cancellation, embedded prompts.
-- Models: in-process LLaMASharp, Anthropic, OpenAI, Azure OpenAI, Amazon Bedrock, Google Gemini; MCP client; skills; sample `samples/MinimalHost`.

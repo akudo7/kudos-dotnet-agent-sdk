@@ -7,11 +7,11 @@ An application built on Kudos Agent SDK: an AI agent add-in that runs **inside A
 | What | Download | Then |
 |---|---|---|
 | The add-in | [KudosAgent-1.0.0-Revit2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/revit-agent-v1.0.0/KudosAgent-1.0.0-Revit2027.zip) | [Installing for evaluation](INSTALL.md) — extract it, run `Install.cmd`, start Revit 2027 |
-| The evaluation License Key (30 days) | [kudos-evaluation.license](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/revit-agent-v1.0.0/kudos-evaluation.license) | [License Key](manual/03-license.md) — install it in **⚙ Settings → About this extension → Install key…** |
+| The evaluation license (14 days) | Click **Request by e-mail** in **⚙ Settings → About this extension** and send the message that opens — the license comes back by e-mail | [License](manual/03-license.md) — install it with **Install key…** in the same tab |
 
-Both are on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/revit-agent-v1.0.0), with the SHA-256 of the zip and the key's last day. A new evaluation key is posted there before the current one ends — the links above stay the same. The key also works for Kudos Agent for Autodesk® Inventor® and AutoCAD®.
+The add-in is on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/revit-agent-v1.0.0) with the SHA-256 of the zip. The evaluation license includes every feature for 14 days, works only on the PC you registered, and also works for Kudos Agent for Autodesk® Inventor® and AutoCAD®.
 
-You need Windows 10 or 11, Revit 2027 and a model: a local one on an NVIDIA GPU, a llama.cpp server or a model vendor's API key ([what you need](INSTALL.md#1-what-you-need)).
+You need Windows 11, Revit 2027 and a model: a local one on an NVIDIA GPU, a llama.cpp server or a model vendor's API key ([what you need](INSTALL.md#1-what-you-need)).
 
 ## Documentation
 
@@ -52,14 +52,14 @@ For example, asked "How many structural columns are on each level of this model?
 
 ## Settings
 
-- **Models**: local GGUF models in Revit's process or remote models (Anthropic, OpenAI, Azure OpenAI, Google Gemini, Amazon Bedrock, an OpenAI-compatible server such as llama.cpp). API keys are not entered in the add-in: they are read from the environment or the OS secret store
+- **Models**: local GGUF models in Revit's process or remote models (Anthropic, OpenAI, Google Gemini, an OpenAI-compatible server such as llama.cpp). API keys are not entered in the add-in: they are read from the environment or the OS secret store
 - **Instructions**: add to or replace the agent's instructions
 - **Skills**: the bundled Revit C# skill plus your own skills, each on or off (editing a bundled skill saves your own copy)
 - **MCP**: your MCP servers (add, edit, test, on / off)
 - **Agent**: conversation compression (when and how much to keep), loop guards, attachment limits and the script time limit — defaults follow the selected model
 - **A2A**: let another agent (for example Claude Code on another computer, through an ssh tunnel) ask this agent over A2A. Off by default and on `127.0.0.1` only; its conversations show in the pane one at a time with yours, and its scripts wait for approval there like yours (Unlimited edition)
-- **Editions**: Basic (everything with the in-process model and OpenAI-compatible servers — changing the model, images, Fix the skill, skills, bypass, MCP), Pro (+ Claude and the other vendors' models) and Unlimited (+ A2A) — set by the License Key; what an edition lacks stays visible with the edition it needs
-- **About this extension**: the product, its versions and copyright, the license agreement, and the License Key in use — its last day and days left; the header warns from 30 days before it (from 7 days before for a key of a month or less, such as the evaluation key). Install key… checks a key and keeps it in the Windows Credential Manager of your Windows user
+- **Editions**: Basic (everything with the in-process model and OpenAI-compatible servers — changing the model, images, Fix the skill, skills, bypass), Pro (+ Claude and the other vendors' models, and MCP servers) and Unlimited (+ A2A) — set by the license (the evaluation license has every feature for 14 days); what an edition lacks stays visible with the edition it needs
+- **About this extension**: the product, its versions and copyright, the license agreement, and the license in use — its last day (UTC) and days left; the header warns from 30 days before it (in the last 7 days for the evaluation license). The registration code of this PC for an evaluation or a purchase, and Install key…, which checks a license and keeps it for your Windows user — an evaluation license in the Windows Credential Manager, a commercial one with Kudos Agent's license server on this PC, which lends the licenses you bought to the products you open
 
 ## What the SDK Provides
 

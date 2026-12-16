@@ -293,7 +293,10 @@ built in code, call `config.Validate()` yourself.
 | `guard.maxToolCalls must be >= 0: <value>` | Use 0 (off) or a positive budget. |
 | `models must contain at least one entry` | Add a `models[]` entry; `models[0]` is the one the session runs. |
 | `mcpServers[<name>]: name must match [A-Za-z0-9._-]+` | Rename the server (the name becomes part of `mcp_<server>_<tool>`). |
-| `mcpServers[<name>]: command is required` | Set `command`. |
+| `mcpServers[<name>]: command is required (or url, for a server over HTTP)` | Set `command` for a local server or `url` for a remote one. |
+| `mcpServers[<name>]: a server has either a command (with args / env) or a url, not both` | Keep one. `args` and `env` belong to `command`; a remote server takes `headers`. |
+| `mcpServers[<name>]: headers['<header>'] is not a valid HTTP header` | The name has a character HTTP does not allow, or the value has a line break (often a token copied with its newline). |
+| `mcpServers[<name>]: protocolVersion must be auto \| 2024-11-05 \| …: <value>` | Use `auto` or one of the listed revisions (a date, not `2.0`). |
 | `mcpServers: duplicate name '<name>'` | Server names must be unique (case-insensitive). |
 | `models[<id>].config.model is required for LlamaCpp` | Set the GGUF path. |
 | `models[<id>].config.serverUrl is required for OpenAICompatible` | Set the server's base URL. |
@@ -329,7 +332,7 @@ The session continues without that server's tools. The logger shows one of:
 ```
 [mcp:<name>] startup failed (<ExceptionType>: <message>) — server skipped
 [mcp:<name>] stderr: <line>
-[mcp:<name>] connected: <n> tools
+[mcp:<name>] connected: <n> tools (protocol <version>)
 ```
 
 **Causes and fixes**:
@@ -341,10 +344,18 @@ The session continues without that server's tools. The logger shows one of:
 | A relative path in `command` or `args` | Servers start with the **session work directory** (`<resultsRoot>/<sessionId>/work`) as their working directory. Use absolute paths. |
 | `${VAR}` references in `env` were not expanded | Expansion happens only in `config.WithEnvOverrides(env)`. A variable missing from the environment is replaced by an empty string. |
 | The server is disabled | `enabled: false` on the entry, or `MCP_ENABLED=0` (also `false`, `off`, `no`) applied through `WithEnvOverrides`. |
-| The server takes too long or exits during the handshake | Run the same command in a terminal and check its stderr (forwarded as `[mcp:<name>] stderr:` lines). |
+| The server takes too long or exits during the handshake | Run the same command in a terminal and check its stderr (forwarded as `[mcp:<name>] stderr:` lines). A server that never answers is skipped after 60 seconds. |
+| `no tool list within 60 s` | The server answered the handshake but not `tools/list`; it was stopped and skipped. Check it as above. |
+| `McpException: The server does not support the requested protocol version` or `Server protocol version mismatch`, `UnsupportedProtocolVersionException` | The server does not speak the `protocolVersion` of its entry. Remove the key (`auto`), or set the revision the message names. |
+| `HttpRequestException: … 401 (Unauthorized)` or `403` | The server wants a token, or another one. Set `headers`, and check that the `${VAR}` in it has a value (`config.MissingEnvRefs`). |
+| `HttpRequestException: … 404 (Not Found)` or `405 (Method Not Allowed)` | Wrong path — MCP endpoints often end in `/mcp` or `/sse` — or `transport` is set to the one the server does not have. Remove `transport` (`auto`). |
+| `HttpRequestException: … 301` / `302` / `307` / `308` | The address redirects, and redirects are not followed. Use the address it names. |
+| `HttpRequestException: Connection refused`, an unknown host name or an SSL error | The address, the port, the network or the server's certificate. |
+| `TimeoutException` with a `url` | The server accepted the connection but never answered. |
+| The server works but startup takes 5 seconds longer | It does not answer requests it does not know, so the client waits before it falls back to the `initialize` handshake. Set `"protocolVersion": "2025-11-25"` (or the revision the log shows). |
 
-Only `IOException`, `OperationCanceledException` and `InvalidOperationException` are turned into the warning;
-any other exception during startup propagates out of `BuildAsync()`.
+`IOException`, `OperationCanceledException`, `InvalidOperationException`, `TimeoutException`, `HttpRequestException` and
+`McpException` are turned into the warning; any other exception during startup propagates out of `BuildAsync()`.
 
 At call time, an MCP tool error comes back to the model as a failed tool result, for example
 `mcp tool call failed: <message>`. Under `approvalPolicy: on-request` every MCP call needs approval; without an

@@ -2,13 +2,15 @@
 
 Kudos Agent is an AI agent that runs inside **Autodesk AutoCAD 2027**: it reads the open drawing, writes AutoCAD .NET API C# code, runs it after you approve it, and answers with a table. This page takes you from the download to the first answer.
 
-Version 1.0.0 — for evaluation under the [license agreement](https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/LICENSE) (30 days from your first use).
+Version 1.0.0 — for evaluation under the [license agreement](https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/LICENSE) (an evaluation license for 14 days, issued for your PC). What data leaves your PC and what we receive: the [privacy policy](https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/docs/showcase/common/PRIVACY.md).
+
+After installing, the [user manual](https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/docs/showcase/autocad/manual/README.md) explains every screen — it also opens from **⚙ Settings → About this extension → User manual**. **F1** on the ribbon button (point at the button, wait for its tooltip, press F1) opens this page in AutoCAD's Help window; the manual is the link above.
 
 ## 1. What You Need
 
 | | |
 |---|---|
-| Windows | Windows 10 or 11, 64-bit |
+| Windows | Windows 11, 64-bit |
 | AutoCAD | Autodesk AutoCAD **2027** (products built on AutoCAD, such as Civil 3D, are not supported) |
 | A model | One of: **an NVIDIA GPU** for a local model (two 24 GB GPUs for Qwen4 35B-A3B; a small model also runs on the CPU), **a llama.cpp server** (`llama-server`) on this or another computer, or an API key of a model vendor (Claude and others) |
 | NVIDIA driver | For a local model on the GPU: a driver that supports CUDA 13 |
@@ -48,7 +50,6 @@ NVIDIA also publishes the cuBLAS library alone. Download the newest `libcublas-w
 From the [release page of Kudos Agent for AutoCAD 1.0.0](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/autocad-agent-v1.0.0) (the Releases page also lists the Revit and Inventor versions), download:
 
 - `KudosAgent-1.0.0-AutoCAD2027.zip` — the add-in
-- `kudos-evaluation.license` — the evaluation License Key (its last day is written in the release notes; a new key is posted before it ends). The same key works for Kudos Agent for Revit and for Inventor.
 
 ## 3. Install
 
@@ -59,22 +60,27 @@ From the [release page of Kudos Agent for AutoCAD 1.0.0](https://github.com/akud
 
 ## 4. First Start
 
-1. Start AutoCAD 2027. It loads the add-in at start-up from `%AppData%\Autodesk\ApplicationPlugins`.
-2. Open a drawing. On the **Add-ins** tab, the **Coding Agent** panel has a **kudos** button: it opens the **Kudos Agent** palette, docked on the right. You can also type the command **`KUDOSAGENT`**.
+1. Start AutoCAD 2027. It reads the bundle from `%AppData%\Autodesk\ApplicationPlugins`: the **Add-ins** tab gets the **Coding Agent** panel with a **kudos** button. The add-in itself is not loaded at start-up — AutoCAD loads it the first time you click **kudos** (or type **`KUDOSAGENT`**), so AutoCAD starts as fast as without it.
+2. Open a drawing and click **kudos** (or type the command **`KUDOSAGENT`**): it opens the **Kudos Agent** palette, docked on the right. If the palette is open when you close AutoCAD, AutoCAD opens it again — and loads the add-in — at the next start.
 
-The evaluation version shows an advertisement over the pane the first time you open it in each AutoCAD session (with the evaluation License Key, or before a key is installed). After 5 seconds a **Close** button appears; close the advertisement to use the pane. Its list of advertisements comes from the project's GitHub repository, at most once a day — a plain download; nothing about you or your key is sent.
+The evaluation version shows an advertisement over the pane the first time you open it in each AutoCAD session (with the evaluation license, or before a license is installed). After 5 seconds a **Close** button appears; close the advertisement to use the pane. Its list of advertisements comes from the project's GitHub repository, at most once a day — a plain download; nothing about you or your license is sent.
 
-## 5. Install the License Key
+## 5. Get the Evaluation License
 
-1. In the pane, click the **⚙ Settings** button → **About** tab.
-2. Click **Install key…** and choose `kudos-evaluation.license`.
-3. The header shows the edition (**Pro**, evaluation) and the last day of the key.
+1. In the pane, click the **⚙ Settings** button → **About** tab. Under **Evaluation**, click **Request by e-mail**. A message with this PC's registration code opens in your mail program.
+2. Send the message without changing it. The evaluation license comes back by e-mail, as an attached file; save it. If it does not arrive, look in your spam folder. Without a mail program on this PC, click **Copy code** and send the code to the address shown there, with the subject shown.
+3. Click **Install key…** and choose the file. The header shows the edition (**Unlimited**, evaluation) and the license's last day.
 
-The key is kept in the Windows Credential Manager of your Windows user — not in the add-in's folder. Kudos Agent for Revit and for Inventor read the same key.
+The evaluation license works only on this PC, for 14 days, in Kudos Agent for Revit, Inventor and AutoCAD; a PC can be registered once. It is kept in the Windows Credential Manager of your Windows user — not in the add-in's folder. A PC without a usable TPM cannot make a registration code: the tab shows an address to write to instead. Buying a license works the same way, with the same code and **Install key…** ([License](manual/03-license.md#buy-a-license)). Kudos Agent for Revit and for Inventor read the same key.
+
+
+### For an Organization: One License Server for Many PCs
+
+Your organization can run Kudos Agent's license server on one PC and lend its licenses to everyone's PCs: an administrator runs `Install-LicenseServer.ps1` from `KudosAgentAutoCAD.bundle\Contents\LicenseServer` in the extracted zip on that PC, and each PC enters the server PC's name in ⚙ → **About this extension** → **License server**. The steps: [User manual › License › A license for your organization](manual/03-license.md#a-license-for-your-organization).
 
 ## 6. Add a Model
 
-The add-in starts without a model ("No model yet — add one in Settings → Models"). In **⚙ Settings → Models**, click **Add model**, then choose one:
+The add-in comes with **Qwen3.5-0.8B** set up, a small model that runs on the CPU, but not its file: download `Qwen3.5-0.8B-Q4_K_M.gguf` (532 MB) from [unsloth/Qwen3.5-0.8B-GGUF](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/blob/main/Qwen3.5-0.8B-Q4_K_M.gguf) and put it in `%LOCALAPPDATA%\Kudos\models\`. It shows that the agent works, but often gets numbers wrong. It also comes with **Qwen4-35B-A3B** set up for the GPU (two NVIDIA GPUs with 24 GB each and the NVIDIA CUDA Toolkit 13): download both files of the `UD-IQ4_XS` folder of [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS) (about 32 GB) into the same folder, then click **Use** on its line in **⚙ Settings → Models**. For another model, click **Add model** there, then choose one:
 
 **A. A local model (runs inside AutoCAD)**
 
@@ -111,7 +117,7 @@ When the agent wants to change the drawing or run code in AutoCAD, it shows an a
 
 Close AutoCAD and run **`Uninstall.cmd`** from the extracted folder (or delete `%AppData%\Autodesk\ApplicationPlugins\KudosAgentAutoCAD.bundle`).
 
-Your settings, skills, history and the API documentation (if you got it) stay in `%LocalAppData%\Kudos\AutoCADAgent`, and the License Key in the Windows Credential Manager (`kudos-dotnet-agent/license` — shared with Kudos Agent for Revit and Inventor); delete them yourself if you no longer need them (Settings → About → **Remove key** removes the key).
+Your settings, skills, history and the API documentation (if you got it) stay in `%LocalAppData%\Kudos\AutoCADAgent`, the evaluation license in the Windows Credential Manager (`kudos-dotnet-agent/license-evaluation`) and a commercial license in `%LocalAppData%\Kudos\LicenseServer`; delete them yourself if you no longer need them (Settings → About → **Remove key** removes the license in use).
 
 ## 9. Troubleshooting
 
@@ -120,8 +126,8 @@ Your settings, skills, history and the API documentation (if you got it) stay in
 | `Install.cmd` says "AutoCAD is running" | Close every AutoCAD window and run it again |
 | No **Add-ins** tab on the ribbon | Right-click an empty part of the ribbon → **Show Tabs** → **Add-ins** — or type `KUDOSAGENT` |
 | No **Coding Agent** panel on the Add-ins tab | Type `KUDOSAGENT`. If AutoCAD says the command is unknown, the add-in was not loaded: check that `%AppData%\Autodesk\ApplicationPlugins\KudosAgentAutoCAD.bundle` exists and restart AutoCAD |
-| AutoCAD asks whether to load `Kudos.AutoCAD.Addin.dll` (a security message) | Choose to load it (**Always Load**) — the add-in is not code-signed yet |
-| "Not installed — …" when installing the key | The key has ended: download the current `kudos-evaluation.license` from the latest release |
+| AutoCAD asks whether to load `Kudos.AutoCAD.Addin.dll` (a security message — the first time you click **kudos**) | Choose to load it (**Always Load**) — the add-in is not code-signed yet |
+| "Not installed — …" when installing the license | The tab says why: a license for another PC or another product, or one whose last day has passed. An evaluation is once per PC — after it, buy a license ([License](manual/03-license.md)) |
 | The Models tab says "runs on the CPU — NVIDIA CUDA Toolkit 13 not found" | Install the CUDA Toolkit 13 ([Local Models on the GPU](#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) and restart AutoCAD. If it is installed, check that `cublas64_13.dll` and `cublasLt64_13.dll` are together in one of the folders of [Where the Add-in Looks for cuBLAS](#where-the-add-in-looks-for-cublas) — for example that `CUDA_PATH` names the folder that contains `bin`. "no NVIDIA driver": install the driver first |
 | The local model does not load (out of GPU memory) | Use a smaller model, a smaller context, or fewer GPU layers in the model's settings — or a llama.cpp server |
 | GPU memory stays full after switching local models | The previous local model is freed when the next one loads — on the first question after **Use**. If the memory is still full, restart AutoCAD |
