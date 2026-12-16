@@ -15,7 +15,7 @@ There are two kinds:
 |---|---|---|
 | How long | 14 days from the day it is issued | one year |
 | Edition | every feature (Unlimited — see [Editions](08-editions.md)) | Basic, Pro or Unlimited, as bought |
-| Products | Kudos Agent for Revit, Inventor and AutoCAD | the product or products it was bought for |
+| Products | Kudos Agent for Revit, Inventor and AutoCAD | the product it was bought for |
 | Conversations at the same time | one | one per license bought ([Conversations at the same time](08-editions.md#conversations-at-the-same-time)) |
 | Where it works | the PC whose registration code you sent | the PC whose registration code you sent |
 
@@ -43,15 +43,15 @@ A PC and an e-mail address can have one evaluation. If you lose the file, send t
 
 ## Buy a license
 
-Prices for one license (one conversation at a time) for one year, in US dollars, without tax:
+Prices for one license for one year, in US dollars, without tax:
 
-| Edition | One product | Two products | Three products |
-|---|---|---|---|
-| Basic | $250 | $300 | $350 |
-| Pro | $350 | $400 | $450 |
-| Unlimited | $450 | $500 | $550 |
+| Edition | Price |
+|---|---|
+| Basic | $250 |
+| Pro | $350 |
+| Unlimited | $450 |
 
-The products are Kudos Agent for Revit, Inventor and AutoCAD. [Editions](08-editions.md) lists what each edition includes. For licenses that a server lends to several people ([A license for your organization](#a-license-for-your-organization)), ask us for the price.
+A license is for one product: Kudos Agent for Revit, for Inventor or for AutoCAD. Buy a license for each product you want to use. [Editions](08-editions.md) lists what each edition includes. For licenses that a server lends to several people ([A license for your organization](#a-license-for-your-organization)), ask us for the price.
 
 1. Copy the registration code of the PC you will work on (⚙ → **About this extension** → **Copy code**).
 2. Write to us ([Contact](README.md#contact)) with the code, the product or products, the edition and the number of licenses. You receive an invoice in US dollars from Stripe; after you pay it, the license file is sent to you by e-mail.
