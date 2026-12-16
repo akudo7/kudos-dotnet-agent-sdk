@@ -51,13 +51,27 @@ Prices for one license for one year, in US dollars, without tax:
 | Pro | $350 |
 | Unlimited | $450 |
 
-A license is for one product: Kudos Agent for Revit, for Inventor or for AutoCAD. Buy a license for each product you want to use. [Editions](08-editions.md) lists what each edition includes. For licenses that a server lends to several people ([A license for your organization](#a-license-for-your-organization)), ask us for the price.
+A license is for one product: Kudos Agent for Revit, for Inventor or for AutoCAD. Buy a license for each product you want to use. The licenses of one PC come in one file, so all products on that PC have the same edition, start date and last day. [Editions](08-editions.md) lists what each edition includes. For licenses that a server lends to several people ([A license for your organization](#a-license-for-your-organization)), ask us for the price.
 
 1. Copy the registration code of the PC you will work on (⚙ → **About this extension** → **Copy code**).
-2. Write to us ([Contact](README.md#contact)) with the code, the product or products, the edition and the number of licenses. You receive an invoice in US dollars from Stripe; after you pay it, the license file is sent to you by e-mail.
+2. Write to us ([Contact](README.md#contact)) with the code, the product or products, the edition, the number of licenses and the [start date](#choose-the-start-date). You receive an invoice in US dollars from Stripe; after you pay it, the license file is sent to you by e-mail on the start date or the day before.
 3. Click **Install key…** and choose the file.
 
 The add-in keeps the license in `%LOCALAPPDATA%\Kudos\LicenseServer` and starts **Kudos Agent's license server** on this PC, which lends your licenses to the products you open. You do not start or stop it: it runs as your Windows user without a window or administrator rights, answers only on this PC, and stops about 3 minutes after you close the last product. **About this extension** then shows **From** "the license server on this PC". With a commercial license installed, the evaluation section and the advertisement no longer show.
+
+### Choose the start date
+
+A license lasts one year from the start date you choose: one that starts on January 1 ends on December 31. An order covers every product you use on that PC, each for the full year.
+
+The start date is a date in UTC, like the last day, and cannot be in the past. In the Americas the UTC date is already tomorrow's in the evening (from 4 p.m. in Los Angeles and 7 p.m. in New York, one hour later in summer): to start at once, choose tomorrow's date then. If your payment arrives after the start date, the license starts on the day (UTC) we receive the payment.
+
+| When you | Choose as the start date |
+|---|---|
+| buy during an evaluation | the day after the evaluation's last day — you keep the rest of the evaluation |
+| renew | the day after the last day of your license |
+| add a product to a PC that has a license | the day after the last day of your license — you lose nothing, and the new product works from that day. To use it sooner, choose an earlier date: the new year starts then for all products, and the time left on your current license is not credited |
+
+**About this extension** shows the last day of the license in use (**Valid through**).
 
 The license file works only on the PC whose code you sent. To move to another PC, write to us ([Contact](README.md#contact)) with the new PC's registration code.
 
@@ -71,7 +85,7 @@ On the server PC, as an administrator:
 2. Open PowerShell as administrator and run the script in the extracted folder:
    `powershell -ExecutionPolicy Bypass -File "<extracted folder>\KudosAgent.bundle\Contents\Kudos.Revit.Addin\LicenseServer\Install-LicenseServer.ps1"`
    It installs the server in `C:\Program Files\Kudos\LicenseServer`, makes the PC's key in its TPM, registers the service (it starts with Windows), opens TCP port 47800 for domain and private networks, and shows this PC's **registration code**.
-3. Write to us ([Contact](README.md#contact)) with that registration code to buy the licenses. The number of licenses is how many Revit windows can work with the agent at the same time, on all PCs together.
+3. Write to us ([Contact](README.md#contact)) with that registration code and the [start date](#choose-the-start-date) to buy the licenses. The number of licenses is how many Revit windows can work with the agent at the same time, on all PCs together.
 4. Run the script again with the file you receive: add `-License "<the file>"`. It shows the licenses and the address the other PCs use — the PC's name with port 47800. A file that is refused (for example one issued for another PC) installs nothing: the script says why and leaves the PC as it was.
 
 On each PC that works with Kudos Agent: ⚙ → **About this extension** → **License server** — type the server PC's name (`server01`, or `server01:47800`) and click **Apply**. The address is kept for your Windows user and used by Kudos Agent for Revit, Inventor and AutoCAD alike; **From** then shows "your organization's license server (server01)". An administrator can set it for every user of a PC instead, in `%ProgramData%\Kudos\license-server.json` — a text file with `{"address": "server01"}`; a value typed in the field replaces it for that user. Clear the field and click **Apply** to stop using the server.
