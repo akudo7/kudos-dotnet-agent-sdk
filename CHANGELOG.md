@@ -39,6 +39,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - `Kudos.Agent.Sdk.A2A`: `A2AServerHostOptions.PrepareTurnText` — the host can change the text a served session gets (e.g. append a reply-language note); the task record and observers keep the requester's text.
 
 ### Changed
+- License agreement ([LICENSE](LICENSE)): Evaluation ends with the evaluation license when that is earlier than 30 days; one evaluation per computer and e-mail address; the bundled prompts, skills and tool definitions may not be used for a competing product; testing and comparing stay allowed
 - Add-ins (Revit, Inventor, AutoCAD): the evaluation key that came with the downloads (`kudos-evaluation.license`) is no longer accepted — the About tab says so and how to request an evaluation license for the PC
 - Add-ins (Revit, Inventor, AutoCAD): the Models tab no longer offers **Azure OpenAI** and **Amazon Bedrock** — they are not supported; an entry saved before stays in the list as "Not supported" and can only be deleted (the SDK keeps both providers)
 - Add-ins (Revit, Inventor, AutoCAD): MCP servers need a Pro or Unlimited license — with Basic the MCP tab is disabled and servers added before are kept but not started
