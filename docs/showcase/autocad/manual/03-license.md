@@ -44,7 +44,7 @@ A PC and an e-mail address can have one evaluation. If you lose the file, send t
 ## Buy a license
 
 1. Copy the registration code of the PC you will work on (⚙ → **About this extension** → **Copy code**).
-2. Write to us ([Contact](README.md#contact)) with the code, the edition and the number of licenses. You receive an invoice from Stripe; after you pay it, the license file is sent to you by e-mail.
+2. Write to us ([Contact](README.md#contact)) with the code, the product or products, the edition and the number of licenses. You receive an invoice in US dollars from Stripe; after you pay it, the license file is sent to you by e-mail.
 3. Click **Install key…** and choose the file.
 
 The add-in keeps the license in `%LOCALAPPDATA%\Kudos\LicenseServer` and starts **Kudos Agent's license server** on this PC, which lends your licenses to the products you open. You do not start or stop it: it runs as your Windows user without a window or administrator rights, answers only on this PC, and stops about 3 minutes after you close the last product. **About this extension** then shows **From** "the license server on this PC". With a commercial license installed, the evaluation section and the advertisement no longer show.
