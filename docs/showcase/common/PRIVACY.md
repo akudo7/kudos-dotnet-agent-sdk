@@ -1,0 +1,128 @@
+# Kudos Agent — Privacy Policy
+
+**Effective date:** December 16, 2026
+
+This policy covers the Kudos Agent add-ins for Autodesk® Revit®, Autodesk® Inventor® and
+Autodesk® AutoCAD® ("the add-in") and the licensing and purchases that go with
+them. The add-in is published by Akira Kudo ("we"). Contact: akirakudo911@gmail.com.
+
+## 1. In short
+
+- The add-in collects no telemetry, no usage analytics and no crash reports, and it does not
+  check for updates in the background.
+- Your drawings, models and conversations leave your PC only to the AI model services and
+  servers that you configure yourself.
+- For licensing we receive your e-mail address and an identifier of your PC
+  (section 4). Payments are processed by Stripe; we never see your card details.
+
+## 2. What the add-in does not send
+
+The add-in contains no telemetry, analytics, crash reporting, advertising identifiers or
+automatic update checks. It does not send anything to us while you work.
+
+## 3. What leaves your PC, and only where you choose
+
+3.1 AI models. The add-in works with a language model that you add on the Models tab:
+  - a model file that runs on your own PC (nothing is sent);
+  - a llama.cpp server at an address you enter (for example on your own network);
+  - an AI service that you add with your own API key (Anthropic, OpenAI or
+    Google Gemini).
+  When you ask a question, the add-in sends to that model: your request and the
+  conversation so far, the add-in's instructions and skills, the definitions of its tools,
+  the results of the tools — which include data the agent read from the open drawing,
+  model or document — and images you attach or views the agent captures. These services
+  process the data under their own terms and privacy policies, which you accept with them.
+  When you refresh the list of models on the Models tab, the add-in asks the service you chose
+  for its list and sends it your API key. Until you add a model, no model is contacted.
+
+3.2 Scripts the agent writes. The agent writes code and runs it inside the Autodesk product
+  after you approve it (or automatically, if you turn on "bypass"). A script can do what
+  the product's API and .NET allow, including network access. Review the code before you
+  approve it.
+
+3.3 MCP servers. If you add a Model Context Protocol server that is a program, the add-in
+  starts it on your PC and passes it the arguments of the tool calls the agent makes. What
+  that program sends elsewhere is up to it. If you add a server at a web address, the add-in
+  connects to that address and sends it the headers you set up (for example with your token) and
+  the arguments of the tool calls; these can contain content from your document. What the
+  service does with them is governed by its own terms and privacy policy.
+
+3.4 Evaluation version from GitHub. The evaluation version that you download from our GitHub
+  releases shows an advertisement the first time you open its pane after each start of the
+  Autodesk product, until you install a license you bought. At most once a day it downloads
+  the list of advertisements and their images from our public GitHub repository
+  (raw.githubusercontent.com) with a plain HTTP GET: nothing about you, your PC or your
+  work is sent, beyond what any web request carries (your IP address and standard request
+  headers, which GitHub receives under its own privacy policy). The version on the Autodesk
+  App Store does not contain this feature.
+
+3.5 Things you open. "User manual" and links you click open in your web browser
+  (the manual is hosted on GitHub). In the AutoCAD add-in, "Get…" on the About tab
+  downloads the AutoCAD API documentation package from nuget.org.
+
+## 4. Licensing
+
+4.1 Evaluation. To start the 14-day evaluation you send us an e-mail with a registration
+  code; the add-in prepares the message and you send it. We receive your e-mail address, the
+  message and the code. The code contains a
+  salted hash of your PC's TPM endorsement public key and the public part of a key the
+  add-in creates for your Windows user. We use them only to deliver the evaluation license
+  by e-mail and to refuse a second evaluation on the same PC. The hash cannot be turned
+  back into the key. By itself it identifies only the PC; we keep it together with your e-mail
+  address.
+
+4.2 Purchase. To buy a license you write to us with the registration code of your PC (for an
+  organization, of the PC that runs the license server), and we send you an invoice through
+  Stripe. Stripe processes your payment details under its own privacy policy; we receive your
+  name, e-mail address, billing address and the details of your purchase. We need them, and
+  the code that ties the license to the PC, to issue licenses, invoices and refunds and to meet
+  tax and accounting rules.
+
+4.3 License checks. The add-in checks its license on your PC with a digital signature; it
+  does not contact us to do so. If you choose to run the optional license server for your
+  office, it runs on your own network and talks only to the add-ins on that network.
+
+4.4 How long we keep it. We keep the records of an evaluation (e-mail, registration code,
+  license issued) for 3 years after it ends, and the records of a purchase for 7 years after the
+  end of the year in which the license ends, because tax law requires us to keep invoices. Then
+  we delete them. We delete them earlier if you ask us to (section 7).
+
+4.5 Who else receives it. We share this data only with the services that do the work for us:
+  Google (Gmail — the mailbox that receives your request and sends the license) and Stripe
+  (payments and invoices). We use a service only if its terms protect the data to the same
+  standard as this policy: for Google its privacy policy (https://policies.google.com/privacy),
+  for Stripe its data processing agreement (https://stripe.com/legal/dpa). We name a new
+  service here before we use it. We do not sell the data and do not use it for advertising.
+
+## 5. What the add-in keeps on your PC
+
+In `%LocalAppData%\Kudos\RevitAgent\`, `InventorAgent\` or `AutoCADAgent\`: the conversation
+records with attachments and captured views (`results\`), a log file that includes your
+requests (`addin.log`), the history of your inputs, the skills the agent learned and your
+settings (MCP server settings may contain values you entered, in plain text).
+The evaluation license, API keys and the tokens of MCP servers are kept in the Windows
+Credential Manager (API keys and tokens can also be in environment variables that you set); a
+license you bought is kept in `%LocalAppData%\Kudos\LicenseServer\`.
+You can delete these files at any time; uninstalling the add-in does not delete them.
+
+## 6. Children
+
+The add-in and our pages are meant for professional use and are not directed at children.
+
+## 7. Your rights: copy, correction, deletion, withdrawing consent
+
+You can ask us for a copy of the personal data we hold about you (section 4), to correct it,
+or to delete it, by writing to the contact address at the top. You can also withdraw your consent at
+any time in the same way: we then delete your registration, and an evaluation or license tied
+to it cannot be renewed. After such a request we
+keep only what tax and accounting law requires, and delete it when that period ends.
+
+To stop data going to an AI service or a server, remove it on the Models or MCP tab
+(section 3); what it already received is handled under its own privacy policy.
+
+The laws of the place where you live may give you further rights, such as a complaint to your
+data protection authority.
+
+## 8. Changes
+
+We will post changes to this policy at https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/docs/showcase/common/PRIVACY.md with a new effective date.
