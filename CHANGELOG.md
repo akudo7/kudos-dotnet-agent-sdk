@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Added
 
+- The add-ins' [commerce disclosure](docs/showcase/common/COMMERCE-DISCLOSURE.md) (Japanese and English): seller, prices, payment, delivery, refunds; the manuals' prices are the total invoiced
 - Add-ins (Revit, Inventor, AutoCAD): the MCP tab takes a **web address** with headers (a token) as well as a program — no Node.js or mcp-remote needed unless the service signs you in through the browser; Test says what to correct
 - Add-ins (Revit, Inventor, AutoCAD): tokens of MCP servers are kept like API keys — Headers and Environment name them as `${NAME}`, the value is in the Windows Credential Manager or an environment variable; the MCP tab shows its state and the command, and refuses a token written out
 - `mcpServers[].url` connects to a remote MCP server over HTTP (Streamable HTTP, or the older HTTP+SSE) instead of starting a `command`; `headers` carries the token (`${VAR}`), `transport` picks one of the two; redirects are not followed ([CONFIGURATION.md](docs/CONFIGURATION.md#servers-over-http))

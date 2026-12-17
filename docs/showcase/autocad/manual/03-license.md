@@ -43,13 +43,15 @@ A PC and an e-mail address can have one evaluation. If you lose the file, send t
 
 ## Buy a license
 
-Prices for one license for one year, in US dollars, without tax:
+Prices for one license for one year, in US dollars. This is the total we invoice; we do not add Japanese consumption tax:
 
 | Edition | Price |
 |---|---|
 | Basic | $250 |
 | Pro | $350 |
 | Unlimited | $450 |
+
+You can cancel an order and get a full refund until the license is sent to you; after that there are no refunds. The terms of sale: [Commerce disclosure (特定商取引法に基づく表記)](../../common/COMMERCE-DISCLOSURE.md).
 
 A license is for one product: Kudos Agent for Revit, for Inventor or for AutoCAD. Buy a license for each product you want to use. The licenses of one PC come in one file, so all products on that PC have the same edition, start date and last day. [Editions](08-editions.md) lists what each edition includes. For licenses that a server lends to several people ([A license for your organization](#a-license-for-your-organization)), ask us for the price.
 

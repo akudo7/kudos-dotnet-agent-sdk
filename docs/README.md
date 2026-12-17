@@ -70,6 +70,7 @@ Applications built on the SDK — what each does, how it is built with the SDK, 
 - **[Kudos Agent for Inventor](showcase/inventor/README.md)** — the same agent inside Autodesk Inventor 2027 (evaluation download), sharing its pane and settings with the Revit add-in
 - **[Kudos Agent for AutoCAD](showcase/autocad/README.md)** — the same agent inside Autodesk AutoCAD 2027 (evaluation download): it reads the open drawing and writes AutoCAD .NET API code
 - [Privacy policy of the add-ins](showcase/common/PRIVACY.md) — what leaves the PC, and what is received for licensing and purchases
+- [Commerce disclosure of the add-ins (特定商取引法に基づく表記)](showcase/common/COMMERCE-DISCLOSURE.md) — the seller, prices, payment, delivery and refunds
 
 ---
 

@@ -12,6 +12,8 @@
 
 **Showcase — Kudos Agent for Autodesk® AutoCAD®:** [overview](docs/showcase/autocad/README.md) · [user manual](docs/showcase/autocad/manual/README.md) · [installing for evaluation](docs/showcase/autocad/INSTALL.md) · [built with the SDK](docs/showcase/autocad/BUILT-WITH-SDK.md)
 
+**Buying the add-ins:** [prices and how to buy](docs/showcase/revit/manual/03-license.md#buy-a-license) · [commerce disclosure (特定商取引法に基づく表記)](docs/showcase/common/COMMERCE-DISCLOSURE.md) · [privacy policy](docs/showcase/common/PRIVACY.md)
+
 [Overview](#overview) · [In-Process Model Engine](#in-process-model-engine) · [Multi-Agent and A2A](#multi-agent-and-a2a) · [Packages](#packages) · [Getting the Packages](#getting-the-packages) · [Quick Start](#quick-start) · [Showcase](#showcase) · [Documentation](#documentation) · [License](#license) · [Author](#author)
 
 ---
