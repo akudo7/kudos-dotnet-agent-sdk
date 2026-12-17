@@ -2,7 +2,7 @@
 
 Version 1.0.0 · Autodesk Revit 2027 · [Built with Kudos Agent SDK](../BUILT-WITH-SDK.md)
 
-Kudos Agent is an AI agent inside Revit: you ask about the open model in a chat pane, the agent writes Revit API C# code, runs it after you approve it, and answers — often with a table.
+Kudos Agent is an AI agent inside Revit: you tell it in a chat pane what to do with the open model, the agent writes Revit API C# code, runs it after you approve it, and reports the result — often with a table.
 
 [![Claude Code on another computer asks the agent inside Revit 2027 over A2A: its answer, marked "Sent to the A2A client", and the table Claude Code saved as CSV](images/revit-agent-a2a.png)](https://www.youtube.com/watch?v=JokgPIHajRs)
 

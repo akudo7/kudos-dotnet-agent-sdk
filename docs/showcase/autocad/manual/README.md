@@ -2,7 +2,7 @@
 
 Version 1.0.0 · Autodesk AutoCAD 2027 · [Built with Kudos Agent SDK](../BUILT-WITH-SDK.md)
 
-Kudos Agent is an AI agent inside AutoCAD: you ask about the open drawing in a chat pane, the agent writes AutoCAD .NET API C# code, runs it after you approve it, and answers — often with a table.
+Kudos Agent is an AI agent inside AutoCAD: you tell it in a chat pane what to do with the open drawing, the agent writes AutoCAD .NET API C# code, runs it after you approve it, and reports the result — often with a table.
 
 [![AutoCAD with the Kudos Agent palette: a drawing and the agent's answer as a table](images/autocad-window.png)](https://www.youtube.com/watch?v=JokgPIHajRs)
 
