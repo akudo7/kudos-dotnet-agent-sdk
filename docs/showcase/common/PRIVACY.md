@@ -1,6 +1,6 @@
 # Kudos Agent — Privacy Policy
 
-**Effective date:** December 16, 2026
+**Effective date:** December 17, 2026
 
 This policy covers the Kudos Agent add-ins for Autodesk® Revit®, Autodesk® Inventor® and
 Autodesk® AutoCAD® ("the add-in") and the licensing and purchases that go with
@@ -14,6 +14,8 @@ them. The add-in is published by Akira Kudo ("we"). Contact: akirakudo911@gmail.
   servers that you configure yourself.
 - For licensing we receive your e-mail address and an identifier of your PC
   (section 4). Payments are processed by Stripe; we never see your card details.
+- If you get the add-in from the Autodesk Marketplace, Autodesk may give us your name and
+  e-mail address (section 4.6).
 
 ## 2. What the add-in does not send
 
@@ -54,7 +56,7 @@ automatic update checks. It does not send anything to us while you work.
   (raw.githubusercontent.com) with a plain HTTP GET: nothing about you, your PC or your
   work is sent, beyond what any web request carries (your IP address and standard request
   headers, which GitHub receives under its own privacy policy). The version on the Autodesk
-  App Store does not contain this feature.
+  Design and Make Marketplace does not contain this feature.
 
 3.5 Things you open. "User manual" and links you click open in your web browser
   (the manual is hosted on GitHub). In the AutoCAD add-in, "Get…" on the About tab
@@ -94,6 +96,17 @@ automatic update checks. It does not send anything to us while you work.
   for Stripe its data processing agreement (https://stripe.com/legal/dpa). We name a new
   service here before we use it. We do not sell the data and do not use it for advertising.
 
+4.6 Data from the Autodesk Marketplace. If you get the add-in from the Autodesk Design and Make
+  Marketplace, Autodesk may give us personal data about you, such as your name, your e-mail
+  address and the details of your download or of a question you asked there. Autodesk collects
+  it under its own privacy statement
+  (https://www.autodesk.com/company/legal-notices-trademarks/privacy-statement); for what we do
+  with it, this policy applies. We use it only to support you, to answer your questions, to
+  handle licenses and to meet our legal duties. We do not try to find out who you are from the
+  statistics Autodesk gives us. We keep this data for at most 1 year after we receive it and
+  then delete it; what belongs to a purchase is kept with the records of the purchase
+  (section 4.4).
+
 ## 5. What the add-in keeps on your PC
 
 In `%LocalAppData%\Kudos\RevitAgent\`, `InventorAgent\` or `AutoCADAgent\`: the conversation
@@ -126,3 +139,6 @@ data protection authority.
 ## 8. Changes
 
 We will post changes to this policy at https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/docs/showcase/common/PRIVACY.md with a new effective date.
+The add-in from the Autodesk Marketplace also contains a copy of this policy, at the end of its
+`LICENSE.txt` (Settings → About this extension → License agreement). The version at the address above is
+the current one.
