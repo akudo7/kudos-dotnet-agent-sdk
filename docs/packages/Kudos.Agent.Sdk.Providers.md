@@ -20,16 +20,14 @@ Version 1.x: the public API follows semantic versioning — a breaking change co
 |---|---|---|
 | `Anthropic` | Claude API | `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` (or an `ant auth login` profile) |
 | `OpenAI` | OpenAI API | `OPENAI_API_KEY` |
-| `AzureOpenAI` | Azure OpenAI (v1 API; model = deployment name) | `AZURE_OPENAI_API_KEY`; endpoint = `serverUrl` in the config or `AZURE_OPENAI_ENDPOINT` |
 | `OpenAICompatible` | Any OpenAI-compatible server (llama-server, vLLM, Ollama, …) | `OPENAI_API_KEY` optional; `serverUrl` required. With sub-agents, requests carry llama-server's `id_slot` (`subAgentPolicy.slots`). |
-| `Bedrock` | Amazon Bedrock Converse | `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (/ `AWS_SESSION_TOKEN`), otherwise the AWS SDK default chain (profile / SSO / instance role); region = `region` in the config or `AWS_REGION` |
 | `Gemini` | Google Gemini API | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
 
 Notes:
 
 - Gemini: a free-tier API key (no billing on its Google Cloud project) is limited to a few requests per minute and per day (measured 2026-11-25 for `gemini-3.6-flash`: 5 per minute, 20 per day). An agent run uses that up within one or two tasks and then fails with `429`, which the SDK does not retry. Enable billing for real use.
 - Remote models send prompts and tool results (file contents, script output) to the service. Keep them opt-in and announce them, as the Quick Start does.
-- API keys are read from environment variables, and a key not set there from the OS secret store under the same name (macOS Keychain / Linux libsecret / Windows Credential Manager, service `kudos-dotnet-agent`; Bedrock can also use the AWS SDK default chain) — never put keys in the config file. `CreateAsync(model)` without an `environment` does the store lookup itself; turn it off with `KUDOS_SECRET_STORE=off`.
+- API keys are read from environment variables, and a key not set there from the OS secret store under the same name (macOS Keychain / Linux libsecret / Windows Credential Manager, service `kudos-dotnet-agent`) — never put keys in the config file. `CreateAsync(model)` without an `environment` does the store lookup itself; turn it off with `KUDOS_SECRET_STORE=off`.
 
 ---
 

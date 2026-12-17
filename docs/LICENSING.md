@@ -89,7 +89,7 @@ Each level includes the one before it.
 | Level | Sessions (default `maxConcurrent`) | Allows |
 |---|---|---|
 | `development` | 1 | The in-process model (`LlamaCpp`) and OpenAI-compatible servers (`OpenAICompatible`) — on this machine, the local network or a hosted service — the built-in tools and skills, MCP servers, and image / PDF input (attachments and the `view_image` tool) |
-| `professional` | 5 | + the model vendors' APIs (`Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock`, `Gemini`) |
+| `professional` | 5 | + the model vendors' APIs (`Anthropic`, `OpenAI`, `Gemini`) |
 | `enterprise` | 20 | + A2A (the `a2a_<name>` tools and the A2A server). **Evaluation keys are this level** (30 days, 1 session) |
 | `unlimited` | no limit | everything |
 

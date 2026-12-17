@@ -42,16 +42,6 @@
       "config": { "model": "gpt-6-astra", "maxTokens": 16000, "effort": "high", "contextWindow": 1000000 }
     },
     {
-      "id": "azure-openai",
-      "type": "AzureOpenAI",
-      "config": { "model": "gpt-6-astra", "maxTokens": 16000, "effort": "high", "contextWindow": 1000000 }
-    },
-    {
-      "id": "bedrock",
-      "type": "Bedrock",
-      "config": { "model": "global.anthropic.claude-sonnet-5-5", "region": "us-east-1", "maxTokens": 16000, "contextWindow": 1000000 }
-    },
-    {
       "id": "lan-qwen",
       "type": "OpenAICompatible",
       "config": { "model": "unsloth/Qwen3.8", "serverUrl": "http://llmserver.local:8001/v1/", "maxTokens": 16384, "contextWindow": 262144, "inputModalities": ["text", "image"] }

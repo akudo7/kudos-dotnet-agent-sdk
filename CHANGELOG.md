@@ -123,6 +123,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Changed
 
+- `Kudos.Agent.Sdk.Providers`: the package description names the supported providers — Anthropic Claude, OpenAI, OpenAI-compatible servers and Google Gemini
+- `LICENSE`: a section for applications obtained through the Autodesk Marketplace (Licensor, not Autodesk, is responsible; age 18; Autodesk as third-party beneficiary; contact); the terms of the SDK and of downloads from GitHub do not change
 - `McpServerConfig.Command` is no longer a required member: an entry has either `command` or `url`. An entry with neither is refused with `InvalidOperationException` (before, a missing `command` was a `JsonException`)
 - Version 1.0.0: the public API follows semantic versioning from here on (a breaking change only with a new major version).
 - License levels: an OpenAI-compatible server needs only `development`, wherever it runs; `professional` is for the model vendors' APIs (`Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock`, `Gemini`). Evaluation keys are `enterprise` for 30 days ([licensing](docs/LICENSING.md)).

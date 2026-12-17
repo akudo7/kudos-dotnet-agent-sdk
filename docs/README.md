@@ -24,7 +24,7 @@ The core use case: an instruction goes in, the agent writes and runs a script, a
 |---|---|
 | [`Kudos.Agent.Sdk`](packages/Kudos.Agent.Sdk.md) | Agent loop, built-in tools, safety gate and approvals, skills, MCP client, context compaction, loop guards, session records |
 | [`Kudos.Agent.Sdk.LlamaSharp`](packages/Kudos.Agent.Sdk.LlamaSharp.md) | In-process local models (LLaMASharp / llama.cpp GGUF) — model type `LlamaCpp` |
-| [`Kudos.Agent.Sdk.Providers`](packages/Kudos.Agent.Sdk.Providers.md) | Remote APIs — `Anthropic`, `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock`, `Gemini` |
+| [`Kudos.Agent.Sdk.Providers`](packages/Kudos.Agent.Sdk.Providers.md) | Remote APIs — `Anthropic`, `OpenAI`, `OpenAICompatible`, `Gemini` |
 | [`Kudos.Agent.Sdk.Workflows`](packages/Kudos.Agent.Sdk.Workflows.md) | Multi-agent workflows — sessions in parallel (fan-out / fan-in) or in sequence, a workflow as a sub-agent |
 | [`Kudos.Agent.Sdk.A2A`](packages/Kudos.Agent.Sdk.A2A.md) | Agent2Agent — remote agents as `a2a_<name>` tools, a session served over A2A (a release candidate: its A2A dependencies are previews) |
 

@@ -75,12 +75,10 @@ The key name is the environment variable name, for example `ANTHROPIC_API_KEY`. 
 |---|---|
 | `Anthropic` | `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` |
 | `OpenAI`, `OpenAICompatible` | `OPENAI_API_KEY` |
-| `AzureOpenAI` | `AZURE_OPENAI_API_KEY` |
-| `Bedrock` | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` |
 | `Gemini` | `GEMINI_API_KEY`, `GOOGLE_API_KEY` |
 | `LlamaCpp` | none |
 
-Settings that are not secrets (`AZURE_OPENAI_ENDPOINT`, `AWS_REGION`, `MODEL_ID`, …) are read from the environment only.
+Settings that are not secrets (`MODEL_ID`, …) are read from the environment only.
 
 A key in the store is treated exactly like the environment variable of the same name. For example, an `OPENAI_API_KEY` in the store is also sent to an `OpenAICompatible` server, just as the environment variable would be (see [MODELS.md](MODELS.md#remote-providers)).
 

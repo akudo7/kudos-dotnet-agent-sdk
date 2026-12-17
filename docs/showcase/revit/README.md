@@ -22,7 +22,7 @@ You need Windows 11, Revit 2027 and a model: a local one on an NVIDIA GPU, a lla
 
 ## What It Does
 
-You ask in a chat pane docked in Revit. The agent reads the open model, writes Revit API C# code, runs it inside Revit after you approve it, and answers with a table.
+You ask in a chat pane docked in Revit. The agent reads the open model, writes Revit API C# code, runs it inside Revit after you approve it, and reports the result.
 
 For example, asked "How many structural columns are on each level of this model? Answer with a Markdown table.":
 

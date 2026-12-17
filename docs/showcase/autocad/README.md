@@ -22,7 +22,7 @@ You need Windows 11, AutoCAD 2027 and a model: a local one on an NVIDIA GPU, a l
 
 ## What It Does
 
-You ask in a palette docked in AutoCAD. The agent reads the open drawing, writes AutoCAD .NET API C# code, runs it inside AutoCAD after you approve it, and answers with a table.
+You ask in a palette docked in AutoCAD. The agent reads the open drawing, writes AutoCAD .NET API C# code, runs it inside AutoCAD after you approve it, and reports the result.
 
 For example, asked "How many entities are there on each layer of this drawing? Show a table.":
 

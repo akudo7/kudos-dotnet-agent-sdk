@@ -281,7 +281,7 @@ var config = new KudosAgentConfig
 |---|---|
 | `sealed record ModelConfig` | `required string Id`, `ModelType Type` (default `LlamaCpp`), `ModelSettings Config` |
 | `sealed record ModelSettings` | `Model`, `ServerUrl`, `Region`, `ContextSize`, `GpuLayers`, `MainGpu`, `Temperature`, `MaxTokens`, `Effort`, `ContextWindow`, `TimeoutSeconds`, `MaxRetries`, `InputModalities`, and the in-process settings (`SeqMax`, `KvUnified`, `Threads`, `BatchThreads`, `CacheTypeK`, `CacheTypeV`, `FlashAttention`, `OverrideTensors`, `UbatchSize`, `Mmproj`, `ImageMinTokens`, `ImageMaxTokens`, `Mtp`, `StopAfterRepeatedLines`, `StopAfterSameShapeToolCallLines`); `const int DefaultTimeoutSeconds` |
-| `enum ModelType` | `LlamaCpp`, `Anthropic`, `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock`, `Gemini` |
+| `enum ModelType` | `LlamaCpp`, `Anthropic`, `OpenAI`, `OpenAICompatible`, `Gemini` |
 
 What each setting means per model type: [MODELS.md](MODELS.md) and [CONFIGURATION.md](CONFIGURATION.md).
 
@@ -323,7 +323,7 @@ Creates the agent's `IChatClient` from a `models[]` entry through the provider r
 | Package | Call | Model types |
 |---|---|---|
 | `Kudos.Agent.Sdk.LlamaSharp` | `LlamaSharpChatClientProvider.Register()` | `LlamaCpp` |
-| `Kudos.Agent.Sdk.Providers` | `RemoteChatClientProvider.Register()` | `Anthropic`, `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock`, `Gemini` |
+| `Kudos.Agent.Sdk.Providers` | `RemoteChatClientProvider.Register()` | `Anthropic`, `OpenAI`, `OpenAICompatible`, `Gemini` |
 
 Call them once at startup, before `ChatClientFactory.CreateAsync`. Both are idempotent. Both classes are `sealed`, implement `IChatClientProvider`, and have a public parameterless constructor (`ChatClientFactory.Register(new RemoteChatClientProvider())` is equivalent).
 

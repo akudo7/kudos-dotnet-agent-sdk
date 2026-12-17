@@ -28,7 +28,7 @@ The core use case: an instruction goes in, the agent writes and runs a script, a
 - **A local-model engine built for agents** — the SDK's own executor on top of LLaMASharp reuses the KV cache across calls, runs MTP speculative decoding with the model's own prediction head, and serves several agents from one loaded model ([details](#in-process-model-engine)).
 - **Your product's tools, your approval UI** — replace the built-in tools with your own API, send every approval to your own dialog, stream the agent's progress into your UI, and ship product knowledge as Markdown skills.
 - **Safe and auditable** — generated scripts never run without approval; approval policies, sandbox modes and command rules decide the rest. Every session is recorded, can be resumed or forked, and keeps a hash-chained audit log with secrets redacted.
-- **One codebase, any model** — switch between local GGUF models and Anthropic, OpenAI, Azure OpenAI, Amazon Bedrock or Google Gemini by configuration, or mix them, such as a local agent with a cloud reviewer.
+- **One codebase, any model** — switch between local GGUF models and Anthropic, OpenAI or Google Gemini by configuration, or mix them, such as a local agent with a cloud reviewer.
 
 ### Where It Fits
 
@@ -89,7 +89,7 @@ The SDK ships as four NuGet packages (target `net10.0`):
 |---|---|
 | [`Kudos.Agent.Sdk`](docs/packages/Kudos.Agent.Sdk.md) | Agent loop, built-in tools, safety gate and approvals, skills, MCP client, context compaction, loop guards, session records |
 | [`Kudos.Agent.Sdk.LlamaSharp`](docs/packages/Kudos.Agent.Sdk.LlamaSharp.md) | In-process local models (LLaMASharp / llama.cpp GGUF) |
-| [`Kudos.Agent.Sdk.Providers`](docs/packages/Kudos.Agent.Sdk.Providers.md) | Remote APIs — Anthropic, OpenAI, Azure OpenAI, OpenAI-compatible, Bedrock, Gemini |
+| [`Kudos.Agent.Sdk.Providers`](docs/packages/Kudos.Agent.Sdk.Providers.md) | Remote APIs — Anthropic, OpenAI, OpenAI-compatible, Gemini |
 | [`Kudos.Agent.Sdk.Workflows`](docs/packages/Kudos.Agent.Sdk.Workflows.md) | Multi-agent workflows — sessions in parallel (fan-out / fan-in) or in sequence |
 
 ---

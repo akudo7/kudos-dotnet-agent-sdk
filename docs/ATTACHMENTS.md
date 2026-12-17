@@ -90,7 +90,7 @@ When the turn starts, the attachments are checked against the limit and the mode
 
 ## Which Models Take Images and PDFs
 
-`models[].config.inputModalities` declares what a model takes (`text`, `image`, `pdf`). Without it, the four remote vendors (`Anthropic`, `OpenAI` / `AzureOpenAI`, `Bedrock`, `Gemini`) take all three, `OpenAICompatible` takes text only, and `LlamaCpp` takes text — plus images when its projector is configured (`config.mmproj`). `session.InputModalities` returns the effective set.
+`models[].config.inputModalities` declares what a model takes (`text`, `image`, `pdf`). Without it, the three remote vendors (`Anthropic`, `OpenAI`, `Gemini`) take all three, `OpenAICompatible` takes text only, and `LlamaCpp` takes text — plus images when its projector is configured (`config.mmproj`). `session.InputModalities` returns the effective set.
 
 ```json
 { "id": "lan", "type": "OpenAICompatible",
@@ -127,7 +127,7 @@ A result without media is not changed.
 
 ## OpenAI-Format Tool Results
 
-Anthropic, OpenAI (Responses API), Bedrock and Gemini carry images inside the tool result. The OpenAI Chat Completions format (`AzureOpenAI`, `OpenAICompatible`) cannot: a `role: tool` message holds text only. For these two types the request is rewritten before it is sent:
+Anthropic, OpenAI (Responses API) and Gemini carry images inside the tool result. The OpenAI Chat Completions format (`OpenAICompatible`) cannot: a `role: tool` message holds text only. For this type the request is rewritten before it is sent:
 
 - the tool result keeps its text plus one line per image: `[image: chart.png 640x480 — attachments/chart.png] (shown in the next message)`;
 - right after the tool messages of that step, one user message carries the images, each introduced by its call id: `Media returned by the tool calls above:` / `[call_1] [image: chart.png …]` / the image.

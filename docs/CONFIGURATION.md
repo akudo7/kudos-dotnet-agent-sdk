@@ -93,7 +93,7 @@ Source: `../src/Kudos.Agent.Sdk/Config/KudosAgentConfig.cs`.
 | Unknown keys | Ignored at every level, top-level included. For example, an extra top-level `"runner": { ... }` block loads without error and has no effect. |
 | Comments | `//` and `/* */` comments are allowed and skipped. |
 | Trailing commas | Allowed. |
-| Enum values | Must be JSON strings. They match the enum name case-insensitively in PascalCase, camelCase or kebab-case, with or without hyphens. `"on-request"`, `"OnRequest"`, `"onRequest"` and `"onrequest"` are equivalent, and so are `"azure-openai"` and `"AzureOpenAI"`. Any other value throws `JsonException: Invalid value '<raw>' for <EnumType>`. |
+| Enum values | Must be JSON strings. They match the enum name case-insensitively in PascalCase, camelCase or kebab-case, with or without hyphens. `"on-request"`, `"OnRequest"`, `"onRequest"` and `"onrequest"` are equivalent, and so are `"llama-cpp"` and `"LlamaCpp"`. Any other value throws `JsonException: Invalid value '<raw>' for <EnumType>`. |
 | Required members | `models[].id`, `safety.execRules[].prefix`, `safety.execRules[].effect`, and `mcpServers[].name` are required. If one is missing, deserialization throws `JsonException`. |
 | Free-form strings | `contextCompression.mode` and `models[].config.effort` are plain strings that are matched **case-sensitively** (lower case only). |
 
@@ -168,16 +168,15 @@ The models the host can run. **`models[0]` is the primary model**: `config.Prima
 | Key | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `id` | string | yes | — | Your name for the entry. `MODEL_ID` matches it exactly (case-sensitive). Uniqueness is not validated; `MODEL_ID` selects the first match. |
-| `type` | enum `ModelType` | no | `"LlamaCpp"` | `LlamaCpp`, `OpenAICompatible`, `Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock`, `Gemini`. |
+| `type` | enum `ModelType` | no | `"LlamaCpp"` | `LlamaCpp`, `OpenAICompatible`, `Anthropic`, `OpenAI`, `Gemini`. |
 | `config` | object `ModelSettings` | no | all defaults | One flat settings object shared by every type. See the next table. |
 
 **`models[].config` (`ModelSettings`)**
 
 | Key | Type | Default | Used by | Description |
 |---|---|---|---|---|
-| `model` | string | `null` | all | `LlamaCpp`: path to the GGUF file. `AzureOpenAI`: deployment name. `Bedrock`: model ID or inference profile ID. Others: model ID. Required for every type except `OpenAICompatible`. |
-| `serverUrl` | string | `null` | `OpenAICompatible` (required), `AzureOpenAI`, `OpenAI`, `Bedrock`, `Gemini` | Endpoint. `AzureOpenAI` falls back to `AZURE_OPENAI_ENDPOINT`. For `OpenAI`, `Bedrock` and `Gemini` it is an optional override (proxy or VPC endpoint). `Anthropic` ignores it. |
-| `region` | string | `null` | `Bedrock` | AWS region. Falls back to `AWS_REGION`, then `AWS_DEFAULT_REGION`. |
+| `model` | string | `null` | all | `LlamaCpp`: path to the GGUF file. Others: model ID. Required for every type except `OpenAICompatible`. |
+| `serverUrl` | string | `null` | `OpenAICompatible` (required), `OpenAI`, `Gemini` | Endpoint. For `OpenAI` and `Gemini` it is an optional override (for example a proxy). `Anthropic` ignores it. |
 | `contextSize` | int | `4096` | `LlamaCpp` | llama.cpp context length in tokens (KV-cache size). |
 | `gpuLayers` | int | `999` | `LlamaCpp` | Number of layers offloaded to the GPU. `999` offloads all layers. `0` keeps all of the work on the CPU, also when a GPU backend is loaded (no op offload, no KV cache offload). |
 | `mainGpu` | int | `0` | `LlamaCpp` | Index of the main GPU. |
@@ -198,11 +197,11 @@ The models the host can run. **`models[0]` is the primary model**: `config.Prima
 | `stopAfterSameShapeToolCallLines` | int | `0` (off) | `LlamaCpp` | Ends a generation whose open tool call has this many lines in a row with the same shape (the same once every run of letters and digits counts as one placeholder — e.g. a model listing invented member names, one per line). Off by default because legitimate tool calls often contain same-shape lines (CSV rows, JSON arrays, test data). Turn it on for hosts whose tool calls are short scripts (e.g. `32`). ≥ 2 when set. |
 | `temperature` | number | `0.2` | `LlamaCpp` | Sampling temperature. The remote adapters do not send it, and the Anthropic adapter strips sampling parameters. |
 | `maxTokens` | int | `32768` | all | Output-token cap per model call. `Anthropic` caps it at 16000. |
-| `effort` | string or `null` | `null` (model default) | `Anthropic`, `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Gemini`, `LlamaCpp` | Reasoning effort: `low`, `medium`, `high` or `xhigh` (case-sensitive). Rejected for `Bedrock`. `LlamaCpp` takes the values of the loaded model's chat template, checked when the model loads (a value it does not take is refused with the ones it takes): Qwen3-style templates take `low`, `medium` or `xhigh` (`null` and `high` reason at `medium`); templates that write the effort line themselves list their own values — for example `xhigh`, `high`, `low` or `off` with the default `high` (`off` answers without reasoning). For `LlamaCpp` the config check only asks for one lowercase word. |
+| `effort` | string or `null` | `null` (model default) | `Anthropic`, `OpenAI`, `OpenAICompatible`, `Gemini`, `LlamaCpp` | Reasoning effort: `low`, `medium`, `high` or `xhigh` (case-sensitive). `LlamaCpp` takes the values of the loaded model's chat template, checked when the model loads (a value it does not take is refused with the ones it takes): Qwen3-style templates take `low`, `medium` or `xhigh` (`null` and `high` reason at `medium`); templates that write the effort line themselves list their own values — for example `xhigh`, `high`, `low` or `off` with the default `high` (`off` answers without reasoning). For `LlamaCpp` the config check only asks for one lowercase word. |
 | `contextWindow` | int or `null` | `null` | all | Per-model context window for compaction. When this model is primary, `WithEnvOverrides` copies it into `contextCompression.modelContextWindow`. |
-| `timeoutSeconds` | int or `null` | `null` | remote types | Per-request HTTP timeout. When `null`: 1800 s (`ModelSettings.DefaultTimeoutSeconds`) for `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock` and `Gemini`; the SDK default for `Anthropic`. |
+| `timeoutSeconds` | int or `null` | `null` | remote types | Per-request HTTP timeout. When `null`: 1800 s (`ModelSettings.DefaultTimeoutSeconds`) for `OpenAI`, `OpenAICompatible` and `Gemini`; the SDK default for `Anthropic`. |
 | `maxRetries` | int or `null` | `null` (vendor SDK default) | remote types | Retries after a failed attempt. |
-| `inputModalities` | string array or `null` | `null` (provider default) | all | What the model takes as input: `text`, `image`, `pdf` (`text` is always added). When `null`: `Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock` and `Gemini` take text, images and PDFs; `OpenAICompatible` takes text only; `LlamaCpp` takes text, plus images when `mmproj` is set. Set `["text", "image"]` for an OpenAI-compatible server that has a vision projector (llama-server `--mmproj`). Decides whether `view_image` is offered and what happens to attachments; see [ATTACHMENTS.md](ATTACHMENTS.md). |
+| `inputModalities` | string array or `null` | `null` (provider default) | all | What the model takes as input: `text`, `image`, `pdf` (`text` is always added). When `null`: `Anthropic`, `OpenAI` and `Gemini` take text, images and PDFs; `OpenAICompatible` takes text only; `LlamaCpp` takes text, plus images when `mmproj` is set. Set `["text", "image"]` for an OpenAI-compatible server that has a vision projector (llama-server `--mmproj`). Decides whether `view_image` is offered and what happens to attachments; see [ATTACHMENTS.md](ATTACHMENTS.md). |
 
 API keys are **never** read from this file. Each provider reads them from environment variables; see [MODELS.md](MODELS.md#remote-providers).
 
@@ -457,11 +456,10 @@ Limits for images and PDFs attached to a message or returned by a tool. They are
 | `mcpServers[].protocolVersion` not `auto` or a supported revision | `mcpServers[<name>]: protocolVersion must be auto \| 2024-11-05 \| …: <value>` |
 | Duplicate `mcpServers[].name` (case-insensitive) | `mcpServers: duplicate name '<name>'` |
 | `LlamaCpp` without `config.model` | `models[<id>].config.model is required for LlamaCpp` |
-| `Anthropic`, `OpenAI`, `AzureOpenAI`, `Bedrock` or `Gemini` without `config.model` | `models[<id>].config.model ... is required for <Type>` |
+| `Anthropic`, `OpenAI` or `Gemini` without `config.model` | `models[<id>].config.model ... is required for <Type>` |
 | `OpenAICompatible` without `config.serverUrl` | `models[<id>].config.serverUrl is required for OpenAICompatible` |
 | `config.timeoutSeconds ≤ 0` (when set) | `models[<id>].config.timeoutSeconds must be > 0` |
 | `config.maxRetries < 0` (when set) | `models[<id>].config.maxRetries must be >= 0` |
-| `config.effort` set on a `Bedrock` model | `models[<id>].config.effort is not supported for Bedrock ...` |
 | `config.effort` not one of `low`, `medium`, `high`, `xhigh` (types other than `LlamaCpp`) | `models[<id>].config.effort must be one of low \| medium \| high \| xhigh` |
 | `LlamaCpp` `config.effort` not one lowercase word | `models[<id>].config.effort must be one lowercase word the model's chat template takes ...` |
 | `config.cacheTypeK` / `cacheTypeV` not a cache type, an `overrideTensors` item without `<pattern>=<buffer type>`, `ubatchSize` outside 1–65536 | `models[<id>].config.<key> must be ...` / `... items are '<tensor name pattern>=<buffer type>' ...` |
@@ -580,18 +578,6 @@ The example below is derived from the repository's `json/kudos-agent.json`. Comm
       "id": "openai",
       "type": "OpenAI",
       "config": { "model": "gpt-6-astra", "maxTokens": 16000, "effort": "high", "contextWindow": 1000000 }
-    },
-    {
-      // Remote: AZURE_OPENAI_API_KEY + AZURE_OPENAI_ENDPOINT (or "serverUrl"); "model" = deployment name
-      "id": "azure-openai",
-      "type": "AzureOpenAI",
-      "config": { "model": "gpt-6-astra", "maxTokens": 16000, "effort": "high", "contextWindow": 1000000 }
-    },
-    {
-      // Remote: AWS credential chain; "effort" is not allowed for Bedrock
-      "id": "bedrock",
-      "type": "Bedrock",
-      "config": { "model": "global.anthropic.claude-sonnet-5-5", "region": "us-east-1", "maxTokens": 16000, "contextWindow": 1000000 }
     },
     {
       // An OpenAI-compatible server on your network (llama-server, vLLM, Ollama, ...)

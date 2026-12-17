@@ -559,8 +559,8 @@ A result without media is not changed. See [ATTACHMENTS.md](ATTACHMENTS.md).
      final answer.
    - `guard.maxToolCalls` (0 = off) caps the total number of tool calls per session.
 6. **Tool-loop cap**: at most `CodingAgentFactory.MaxToolLoopIterations` (500) model calls per turn.
-7. **Images in tool results** (`view_image`, host tools): Anthropic, Bedrock and Gemini receive them inside the
-   tool result. The OpenAI Chat Completions format (Azure OpenAI, OpenAI-compatible servers) has no
+7. **Images in tool results** (`view_image`, host tools): Anthropic and Gemini receive them inside the
+   tool result. The OpenAI Chat Completions format (OpenAI-compatible servers) has no
    image in a tool message, so the tool result carries the text plus `… (shown in the next message)` and a user
    message right after the tool messages carries the images ([ATTACHMENTS.md](ATTACHMENTS.md#openai-format-tool-results)).
    The in-process model with its projector (`config.mmproj`) sees them inside the tool response, after each image's

@@ -174,7 +174,7 @@ Model type 'LlamaCpp' has no registered chat client provider — reference Kudos
 Model type 'Anthropic' has no registered chat client provider — reference Kudos.Agent.Sdk.Providers and call RemoteChatClientProvider.Register().
 ```
 
-(The second form is used for every remote type: `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock`,
+(The second form is used for every remote type: `OpenAI`, `OpenAICompatible`,
 `Gemini`, `Anthropic`.)
 
 **Cause**: the core package contains no model client. Providers live in the model packages and must be
@@ -197,8 +197,6 @@ Thrown as `InvalidOperationException` when the client is created:
 | Type | Message |
 |---|---|
 | `OpenAI` | `OPENAI_API_KEY is not set` |
-| `AzureOpenAI` | `AZURE_OPENAI_API_KEY is not set`, or `Azure OpenAI endpoint: set config.serverUrl or AZURE_OPENAI_ENDPOINT` |
-| `Bedrock` | `Bedrock region: set config.region or AWS_REGION` |
 | `Gemini` | `GEMINI_API_KEY / GOOGLE_API_KEY is not set` |
 
 **Cause**: credentials never live in `kudos-agent.json`; they are read from environment variables, and a key
@@ -217,8 +215,6 @@ name must be the variable name exactly). Notes per provider:
   `ant auth login` profile. `ChatClientFactory.CredentialWarning(model, env)` returns
   `ANTHROPIC_API_KEY / ANTHROPIC_AUTH_TOKEN not set — relying on an `ant auth login` profile.` when no
   variable is visible.
-- `Bedrock`: `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (and `AWS_SESSION_TOKEN`) when present, otherwise
-  the AWS SDK's default credential chain.
 - `OpenAICompatible`: the key is optional (`OPENAI_API_KEY` if set); `config.serverUrl` is required.
 - Call `ChatClientFactory.CredentialWarning(model, SecretsLoader.Resolve(ChatClientFactory.ProcessEnvironment(),
   SecretsLoader.CredentialKeys(model.Type)))` at startup to warn early, and `ChatClientFactory.RemoteNotice(model)` to tell the user that prompts and tool results leave the
@@ -268,7 +264,7 @@ store it again with `Host.Cli secrets set GEMINI_API_KEY`.
 timeout.
 
 **Solution**: per model, set `config.timeoutSeconds` and `config.maxRetries`. When `timeoutSeconds` is unset,
-`OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock` and `Gemini` use 1800 seconds (the vendor SDK defaults
+`OpenAI`, `OpenAICompatible` and `Gemini` use 1800 seconds (the vendor SDK defaults
 of about 100 seconds are too short for agent runs); `Anthropic` keeps its SDK default. For Claude the output
 cap of a request is limited to 16000 tokens (`AnthropicChatClient.MaxNonStreamingOutputTokens`) regardless
 of `maxTokens`. Both values must be positive / non-negative or validation fails (next section).
@@ -303,8 +299,7 @@ built in code, call `config.Validate()` yourself.
 | `models[<id>].config.timeoutSeconds must be > 0` | Remove it or use a positive value. |
 | `models[<id>].config.maxRetries must be >= 0` | Remove it or use 0 or more. |
 | `models[<id>].config.model (Claude model id) is required for Anthropic` | Set the model id. |
-| `models[<id>].config.model is required for <type>` | `OpenAI`, `AzureOpenAI` (deployment name), `Bedrock` (model or inference profile id), `Gemini`. |
-| `models[<id>].config.effort is not supported for Bedrock (the Converse adapter sends thinking.budget_tokens, which Claude 5 models reject)` | Remove `effort` from the Bedrock entry. |
+| `models[<id>].config.model is required for <type>` | `OpenAI`, `Gemini`. |
 | `models[<id>].config.effort must be one of low \| medium \| high \| xhigh: '<value>'` | Use one of the four values. |
 | `models[<id>].config.contextWindow must be > 0` | Remove it or use a positive value. |
 
@@ -312,7 +307,7 @@ Other configuration errors:
 
 | Message | Where | Fix |
 |---|---|---|
-| `Invalid value '<value>' for <EnumName>` | JSON parsing (`JsonException`) | Enum values accept exact, camelCase or kebab-case names, e.g. `on-request`, `workspace-write`, `LlamaCpp`, `azure-openai`. |
+| `Invalid value '<value>' for <EnumName>` | JSON parsing (`JsonException`) | Enum values accept exact, camelCase or kebab-case names, e.g. `on-request`, `workspace-write`, `llama-cpp`. |
 | `Config JSON was empty` | `FromJson` | The file contains `null` or nothing. |
 | `MODEL_ID '<id>' matches no models[] entry (ids: <list>)` | `WithEnvOverrides` | Use one of the listed ids. |
 | `Invalid value for SAFETY_APPROVAL_POLICY: '<value>'` (or `SAFETY_SANDBOX_MODE`) | `WithEnvOverrides` | Use a valid policy / mode name. |

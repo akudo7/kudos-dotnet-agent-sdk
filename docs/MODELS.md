@@ -21,7 +21,7 @@ The core package `Kudos.Agent.Sdk` contains **no model client**. Two optional pa
 | Package | Adds | Where the model runs |
 |---|---|---|
 | `Kudos.Agent.Sdk.LlamaSharp` | `LlamaCpp` | Inside your process (LLamaSharp / llama.cpp). Prompts and files never leave the machine. |
-| `Kudos.Agent.Sdk.Providers` | `Anthropic`, `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock`, `Gemini` | On a remote service, or a server you run. |
+| `Kudos.Agent.Sdk.Providers` | `Anthropic`, `OpenAI`, `OpenAICompatible`, `Gemini` | On a remote service, or a server you run. |
 
 All SDK packages are version 1.0.0 (`Kudos.Agent.Sdk.A2A` 1.0.0-rc.1) and target `net10.0`.
 
@@ -39,8 +39,6 @@ All SDK packages are version 1.0.0 (`Kudos.Agent.Sdk.A2A` 1.0.0-rc.1) and target
 | `OpenAICompatible` | `"OpenAICompatible"`, `"openai-compatible"` | Providers | OpenAI Chat Completions against any compatible server | `false` only on loopback |
 | `Anthropic` | `"Anthropic"`, `"anthropic"` | Providers | Claude API, official `Anthropic` SDK | `true` |
 | `OpenAI` | `"OpenAI"`, `"openai"` | Providers | OpenAI Responses API, `Microsoft.Extensions.AI.OpenAI` | `true` |
-| `AzureOpenAI` | `"AzureOpenAI"`, `"azure-openai"` | Providers | Azure OpenAI v1 API through the OpenAI client | `true` |
-| `Bedrock` | `"Bedrock"`, `"bedrock"` | Providers | Amazon Bedrock Converse, `AWSSDK.Extensions.Bedrock.MEAI` | `true` |
 | `Gemini` | `"Gemini"`, `"gemini"` | Providers | Gemini Developer API, `Google.GenAI` SDK | `true` |
 
 ---
@@ -255,7 +253,7 @@ depends on a near tie.
 
 ## Remote Providers
 
-`Kudos.Agent.Sdk.Providers` wraps each vendor's official .NET SDK behind `IChatClient`. **Credentials come only from environment variables (or, for Bedrock, the AWS credential chain). They are never read from `kudos-agent.json`.**
+`Kudos.Agent.Sdk.Providers` wraps each vendor's official .NET SDK behind `IChatClient`. **Credentials come only from environment variables. They are never read from `kudos-agent.json`.**
 
 ### Summary
 
@@ -263,9 +261,7 @@ depends on a near tie.
 |---|---|---|---|---|
 | `Anthropic` | `model` | `ANTHROPIC_API_KEY`, then `ANTHROPIC_AUTH_TOKEN`, then an `ant auth login` profile | Anthropic SDK default; `serverUrl` ignored | adaptive thinking + `output_config.effort` |
 | `OpenAI` | `model` | `OPENAI_API_KEY` (required) | OpenAI SDK default; `serverUrl` optional override | `reasoning.effort` |
-| `AzureOpenAI` | `model` (= deployment name) | `AZURE_OPENAI_API_KEY` (required) | `serverUrl`, else `AZURE_OPENAI_ENDPOINT` (required) | `reasoning_effort` |
 | `OpenAICompatible` | `serverUrl` | `OPENAI_API_KEY` (optional) | `serverUrl` | `reasoning_effort` |
-| `Bedrock` | `model` (model ID or inference profile ID) | `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY` (+ `AWS_SESSION_TOKEN`), else the AWS SDK default chain | region from `region`, else `AWS_REGION`, else `AWS_DEFAULT_REGION` (required); `serverUrl` optional override | not allowed (`Validate()` rejects it) |
 | `Gemini` | `model` | `GEMINI_API_KEY`, else `GOOGLE_API_KEY` (required) | Google.GenAI default; `serverUrl` optional override | `thinkingConfig.thinkingLevel` |
 
 ### Common settings
@@ -274,8 +270,8 @@ depends on a near tie.
 |---|---|---|
 | `maxTokens` | `32768` | The default output cap for each request. `Anthropic` caps it at **16000** (`AnthropicChatClient.MaxNonStreamingOutputTokens`), because the agent issues non-streaming requests. The repository's sample config uses `16000` for remote models. |
 | `effort` | `null` | `low`, `medium`, `high` or `xhigh` (case-sensitive). `null` uses the model's default. The value maps to the M.E.AI `ReasoningEffort` (`xhigh` → `ExtraHigh`). |
-| `timeoutSeconds` | `null` | Per-request HTTP timeout. When `null`, `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock` and `Gemini` use **1800 s** (`ModelSettings.DefaultTimeoutSeconds`), which replaces the vendor SDKs' 100 s default so that long generations and compaction summaries don't time out. `Anthropic` keeps the Anthropic SDK default. |
-| `maxRetries` | `null` | Retries after a failed attempt. When `null`, the vendor SDK default applies (per the source: OpenAI 3, Anthropic 2, Bedrock 2, Gemini 4). Applied as the OpenAI `ClientRetryPolicy`, Anthropic `MaxRetries`, Bedrock `MaxErrorRetry`, and Gemini `RetryOptions.Attempts` (= `maxRetries + 1`). |
+| `timeoutSeconds` | `null` | Per-request HTTP timeout. When `null`, `OpenAI`, `OpenAICompatible` and `Gemini` use **1800 s** (`ModelSettings.DefaultTimeoutSeconds`), which replaces the vendor SDKs' 100 s default so that long generations and compaction summaries don't time out. `Anthropic` keeps the Anthropic SDK default. |
+| `maxRetries` | `null` | Retries after a failed attempt. When `null`, the vendor SDK default applies (per the source: OpenAI 3, Anthropic 2, Gemini 4). Applied as the OpenAI `ClientRetryPolicy`, Anthropic `MaxRetries` and Gemini `RetryOptions.Attempts` (= `maxRetries + 1`). |
 | `contextWindow` | `null` | Set it to the model's real window (for example `1000000`) so that compaction uses it when this model is primary. |
 | `temperature` | `0.2` | Not sent by any remote adapter. |
 | `contextSize`, `gpuLayers`, `mainGpu` | — | Not used. |
@@ -308,16 +304,6 @@ Every remote adapter also rewrites tool blocks that the remote API would reject 
 - `OPENAI_API_KEY` is required. If it is missing, `CreateAsync` throws `InvalidOperationException: OPENAI_API_KEY is not set`.
 - `serverUrl` (optional) replaces the API endpoint, for example to go through a proxy. The proxy must support `/v1/responses`; for a server that has only `/v1/chat/completions`, use `OpenAICompatible`.
 
-### Azure OpenAI
-
-```json
-{ "id": "azure-openai", "type": "AzureOpenAI", "config": { "model": "<deployment-name>", "serverUrl": "https://<resource>.openai.azure.com", "maxTokens": 16000 } }
-```
-
-- Uses the Azure OpenAI **v1 API** (Chat Completions) through the plain OpenAI client. `model` is the **deployment name**.
-- Endpoint: `serverUrl`, else `AZURE_OPENAI_ENDPOINT`. If the endpoint does not already end in `/openai/v1`, that path is appended (`https://<resource>.openai.azure.com` → `https://<resource>.openai.azure.com/openai/v1/`). If neither source is set, `CreateAsync` throws `InvalidOperationException`.
-- `AZURE_OPENAI_API_KEY` is required. If it is missing, `CreateAsync` throws `InvalidOperationException`.
-
 ### OpenAI-compatible servers
 
 ```json
@@ -328,21 +314,6 @@ Every remote adapter also rewrites tool blocks that the remote API would reject 
 - `serverUrl` is required. `model` is optional; if it is omitted, `"default"` is sent.
 - No key is needed. If `OPENAI_API_KEY` is set, though, **it is sent to this server**. Unset it, or scope it per process, when the server is not one you trust with that key.
 - On a loopback `serverUrl` the model counts as local (`IsRemote == false`). On a private-network host, data leaves the machine but stays on the local network, and `RemoteNotice` says so.
-
-### Amazon Bedrock
-
-```json
-{ "id": "bedrock", "type": "Bedrock", "config": { "model": "global.anthropic.claude-sonnet-5-5", "region": "us-east-1", "maxTokens": 16000, "contextWindow": 1000000 } }
-```
-
-- Uses the Converse API. `model` is a model ID or an inference profile ID.
-- **Region:** `config.region`, else `AWS_REGION`, else `AWS_DEFAULT_REGION`. If none is set, `CreateAsync` throws `InvalidOperationException: Bedrock region: set config.region or AWS_REGION`.
-- **Credentials:**
-  - If `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` are both set, they are used, together with `AWS_SESSION_TOKEN` when present.
-  - Otherwise the AWS SDK default chain is used (profile, SSO or instance role).
-  - `CredentialWarning` never warns for Bedrock, because the chain cannot be checked up front.
-- `serverUrl` (optional) sets the service URL, for example a VPC endpoint, and signs requests for the configured region.
-- **`effort` is rejected by `Validate()`.** The Converse adapter would send `thinking.budget_tokens`, which Claude 5 models reject.
 
 ### Google Gemini
 
@@ -386,13 +357,9 @@ Every remote adapter also rewrites tool blocks that the remote API would reject 
 | `ANTHROPIC_API_KEY` | `Anthropic` (Anthropic SDK) | One of the two, or an `ant auth login` profile |
 | `ANTHROPIC_AUTH_TOKEN` | `Anthropic` (Anthropic SDK) | (see above) |
 | `OPENAI_API_KEY` | `OpenAI` (required), `OpenAICompatible` (optional) | `OpenAI` only |
-| `AZURE_OPENAI_API_KEY` | `AzureOpenAI` | yes |
-| `AZURE_OPENAI_ENDPOINT` | `AzureOpenAI` when `serverUrl` is not set | if no `serverUrl` |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` | `Bedrock` (static credentials) | no; the AWS default chain is the fallback |
-| `AWS_REGION`, `AWS_DEFAULT_REGION` | `Bedrock` when `region` is not set | if no `region` |
 | `GEMINI_API_KEY`, `GOOGLE_API_KEY` | `Gemini` | one of the two |
 
-They are looked up in the `environment` dictionary passed to `ChatClientFactory.CreateAsync`. Without one, the factory uses the process environment and fills the model type's missing credential keys from the OS secret store (non-secret settings such as `AZURE_OPENAI_ENDPOINT` and `AWS_REGION` come from the environment only) — see [SECRETS.md](SECRETS.md). Empty or whitespace values count as unset.
+They are looked up in the `environment` dictionary passed to `ChatClientFactory.CreateAsync`. Without one, the factory uses the process environment and fills the model type's missing credential keys from the OS secret store — see [SECRETS.md](SECRETS.md). Empty or whitespace values count as unset.
 
 ---
 
@@ -404,11 +371,9 @@ What a model takes as input decides whether `view_image` is offered and what hap
 | Type | Default input | Attachments (user message) | Images in tool results |
 |---|---|---|---|
 | `Anthropic` | text, image, pdf | `image` / `document` blocks | inside `tool_result` |
-| `Bedrock` | text, image, pdf | `image` / `document` blocks. A document name may only contain letters, digits, single spaces, `-`, `(`, `)`, `[`, `]` — the SDK sends a cleaned copy (`spec.pdf` → `spec-pdf`) | inside `toolResult` |
 | `Gemini` | text, image, pdf | `inlineData` parts | inside `functionResponse` |
 | `OpenAI` | text, image, pdf | `input_image` / `input_file` parts | inside `function_call_output` |
-| `AzureOpenAI` | text, image, pdf | `image_url` / `file` parts | moved to a user message right after the tool messages (a `role: tool` message cannot hold an image) |
-| `OpenAICompatible` | **text** | as `AzureOpenAI`, when the server takes them | as `AzureOpenAI` |
+| `OpenAICompatible` | **text** | `image_url` / `file` parts, when the server takes them | moved to a user message right after the tool messages (a `role: tool` message cannot hold an image) |
 | `LlamaCpp` | **text** (text + image with `mmproj`) | images in place in the prompt (the chat template's image position) | inside the tool response, after the image's reference sentence |
 
 For an OpenAI-compatible llama-server, start the server with the model's vision projector (`--mmproj <mmproj>.gguf`;

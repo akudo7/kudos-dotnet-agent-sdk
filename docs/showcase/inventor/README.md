@@ -22,7 +22,7 @@ You need Windows 11, Inventor 2027 and a model: a local one on an NVIDIA GPU, a 
 
 ## What It Does
 
-You ask in a chat pane docked in Inventor. The agent reads the open part, assembly or drawing, writes Inventor API C# code, runs it inside Inventor after you approve it, and answers with a table.
+You ask in a chat pane docked in Inventor. The agent reads the open part, assembly or drawing, writes Inventor API C# code, runs it inside Inventor after you approve it, and reports the result.
 
 For example, asked "How many components of each part number does the open assembly have? Show a table.":
 

@@ -22,7 +22,7 @@ native runtimes, vendor SDKs and the workflow engine out of the core package: a 
 |---|---|---|
 | `Kudos.Agent.Sdk` | Agent loop and session, built-in tools, safety gate, skills, MCP client, prompts, rollout, guards, compaction, verify gate, audit chain, the Qwen-style prompt renderer and tool-call parser, and the model-provider registry (`ChatClientFactory`). Ships no model client. | `Microsoft.Agents.AI` 1.28.0, `ModelContextProtocol` 2.4.1 |
 | `Kudos.Agent.Sdk.LlamaSharp` | In-process GGUF models: `LlamaSharpChatClient`, `StatefulLlamaExecutor` (incremental KV-cache reuse, one sequence per conversation with `seqMax` > 1, MTP speculative decoding with `mtp`), `LlamaSharpChatClientProvider` for `ModelType.LlamaCpp`. | `Kudos.Agent.Sdk`, `LLamaSharp` 0.30.0 |
-| `Kudos.Agent.Sdk.Providers` | Remote model APIs through the vendors' official .NET SDKs: `RemoteChatClientProvider` for `Anthropic`, `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock`, `Gemini`. | `Kudos.Agent.Sdk`, `Anthropic` 13.12.0, `AWSSDK.Extensions.Bedrock.MEAI` 4.0.101.8, `Google.GenAI` 2.2.0, `Microsoft.Extensions.AI.OpenAI` 10.11.1 |
+| `Kudos.Agent.Sdk.Providers` | Remote model APIs through the vendors' official .NET SDKs: `RemoteChatClientProvider` for `Anthropic`, `OpenAI`, `OpenAICompatible`, `Gemini`. | `Kudos.Agent.Sdk`, `Anthropic` 13.12.0, `AWSSDK.Extensions.Bedrock.MEAI` 4.0.101.8, `Google.GenAI` 2.2.0, `Microsoft.Extensions.AI.OpenAI` 10.11.1 |
 | `Kudos.Agent.Sdk.Workflows` | Multi-agent workflows over sessions: `AgentWorkflows.Concurrent` (fan-out / fan-in) and `Sequential`, a workflow as an `AIAgent` for `AddSubAgent`. | `Kudos.Agent.Sdk`, `Microsoft.Agents.AI.Workflows` 1.28.0 |
 | `Kudos.Agent.Sdk.A2A` (a release candidate — its A2A dependencies are previews) | A2A client (`A2AToolSource` → `a2a_<name>` tools) and server (`A2AServerHost` + `CodingAgentA2AHandler`) — [A2A.md](A2A.md). | `Kudos.Agent.Sdk`, `Microsoft.Agents.AI.A2A` / `Microsoft.Agents.AI.Hosting.A2A.AspNetCore` 1.28.0-preview.261106.1 (preview), ASP.NET Core shared framework |
 
@@ -57,7 +57,7 @@ flowchart TB
 
     subgraph models["Model packages"]
         llama["Kudos.Agent.Sdk.LlamaSharp<br/>LlamaSharpChatClient"]
-        remote["Kudos.Agent.Sdk.Providers<br/>Anthropic, OpenAI, Azure, Bedrock, Gemini"]
+        remote["Kudos.Agent.Sdk.Providers<br/>Anthropic, OpenAI, OpenAI-compatible, Gemini"]
     end
 
     workflows["Kudos.Agent.Sdk.Workflows<br/>AgentWorkflows (MSAF Workflows)"]

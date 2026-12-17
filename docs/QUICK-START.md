@@ -16,7 +16,7 @@ The SDK ships as five NuGet packages (version `1.0.0` — `Kudos.Agent.Sdk.A2A` 
 |---|---|---|
 | `Kudos.Agent.Sdk` | Agent loop (Microsoft Agent Framework), built-in tools, safety gate and approvals, skills, MCP client, context compaction, loop guards, session records | Always |
 | `Kudos.Agent.Sdk.LlamaSharp` | In-process local models (LLamaSharp / llama.cpp GGUF) — model type `LlamaCpp` | Local models |
-| `Kudos.Agent.Sdk.Providers` | Remote APIs — model types `Anthropic`, `OpenAI`, `AzureOpenAI`, `OpenAICompatible`, `Bedrock`, `Gemini` | Remote models |
+| `Kudos.Agent.Sdk.Providers` | Remote APIs — model types `Anthropic`, `OpenAI`, `OpenAICompatible`, `Gemini` | Remote models |
 | `Kudos.Agent.Sdk.Workflows` | Multi-agent workflows on Microsoft Agent Framework Workflows — sessions in parallel (fan-out / fan-in) or in sequence | Several agents in one run |
 | `Kudos.Agent.Sdk.A2A` | Agent2Agent — remote agents as `a2a_<name>` tools, a session served over A2A. A release candidate (`1.0.0-rc.1`): its A2A dependencies are previews | Talking to other agents |
 
@@ -173,9 +173,7 @@ Remote model types read their credentials from **environment variables**, and a 
 |---|---|---|
 | `Anthropic` | `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` (otherwise an `ant auth login` profile) | — |
 | `OpenAI` | `OPENAI_API_KEY` | `serverUrl` (optional override) |
-| `AzureOpenAI` | `AZURE_OPENAI_API_KEY` | `serverUrl` or `AZURE_OPENAI_ENDPOINT`; `model` = deployment name |
 | `OpenAICompatible` | `OPENAI_API_KEY` (optional) | `serverUrl` (required) |
-| `Bedrock` | `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (/ `AWS_SESSION_TOKEN`), otherwise the AWS SDK default chain (profile / SSO / instance role) | `region` or `AWS_REGION` / `AWS_DEFAULT_REGION` |
 | `Gemini` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` | `serverUrl` (optional override) |
 
 ```bash
