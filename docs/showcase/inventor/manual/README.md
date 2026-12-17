@@ -21,7 +21,7 @@ The add-in is on the [release page](https://github.com/akudo7/kudos-dotnet-agent
 
 1. [Overview](01-overview.md) — the pane and what the agent can do
 2. [Installation](02-install.md) — download, install, unblock, first start
-3. [License](03-license.md) — the evaluation license, buying a license, the registration code and the About screen
+3. [License](03-license.md) — the evaluation license, buying licenses, licenses for several PCs and the About screen
 4. [Models](04-models.md) — a local model, a llama.cpp server or a vendor's model
 5. [Asking](05-asking.md) — questions, approvals, tables, undo, attachments, past questions, commands
 6. [Fix the Skill](06-fix-the-skill.md) — a failed script: the attempt undone, a rule learned, the question asked again

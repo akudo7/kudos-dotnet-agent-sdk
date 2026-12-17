@@ -7,7 +7,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Added
 
-- The add-ins' [commerce disclosure](docs/showcase/common/COMMERCE-DISCLOSURE.md) (Japanese and English): seller, prices, payment, delivery, refunds; the manuals' prices are the total invoiced
+- Add-ins (Revit, Inventor, AutoCAD): **Share with other PCs…** on the About tab lends this PC's licenses to other PCs from a Windows service, also with nobody signed in; **Stop sharing** undoes it
+- Add-ins (Revit, Inventor, AutoCAD): **Buy a license…** on the About tab opens the payment page for this PC, where the products, editions, numbers and the start date are chosen
+- Add-ins (Revit, Inventor, AutoCAD): one license server lends licenses of several editions — the About tab lists them and **Edition to use** picks one, or Automatic for the highest with a free license; one license file holds them all
+- The add-ins' [commerce disclosure](docs/showcase/common/COMMERCE-DISCLOSURE.md) (Japanese and English): seller, prices, payment, delivery, refunds; the manuals' prices are the total you pay
 - Add-ins (Revit, Inventor, AutoCAD): the MCP tab takes a **web address** with headers (a token) as well as a program — no Node.js or mcp-remote needed unless the service signs you in through the browser; Test says what to correct
 - Add-ins (Revit, Inventor, AutoCAD): tokens of MCP servers are kept like API keys — Headers and Environment name them as `${NAME}`, the value is in the Windows Credential Manager or an environment variable; the MCP tab shows its state and the command, and refuses a token written out
 - `mcpServers[].url` connects to a remote MCP server over HTTP (Streamable HTTP, or the older HTTP+SSE) instead of starting a `command`; `headers` carries the token (`${VAR}`), `transport` picks one of the two; redirects are not followed ([CONFIGURATION.md](docs/CONFIGURATION.md#servers-over-http))
@@ -52,7 +55,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - MCP: cancelling a session's creation while its MCP servers connect throws `OperationCanceledException` — before, the server was skipped and the creation went on
 - Add-ins: a local model's context size is at least 65,536 tokens (a smaller value is raised) — below 64k tool calling does not work
 - Add-ins: `/clear-learned-skill` (and the agent's clear) keeps the learned rules that come with the add-in and clears only the rules learned on this computer
-- SDK dependencies updated: Anthropic 13.21.0, Google.GenAI 2.5.0, Microsoft.Extensions.AI.OpenAI 11.0.1 (with Microsoft.Extensions.AI.Abstractions 11.0.1), ModelContextProtocol 2.4.1; Microsoft.Agents.AI stays at 1.28.0 (1.29.0 needs .NET 11 runtime assemblies)
+- SDK dependencies updated: Anthropic 13.22.0, Google.GenAI 2.6.0, Microsoft.Extensions.AI.OpenAI 11.0.1 (with Microsoft.Extensions.AI.Abstractions 11.0.1), ModelContextProtocol 2.4.1; Microsoft.Agents.AI stays at 1.28.0 (1.29.0 needs .NET 11 runtime assemblies)
 - AutoCAD add-in: the Coding Agent panel comes from a partial CUIX in the bundle and AutoCAD loads the add-in at the first kudos click or `KUDOSAGENT`, not at start-up (Autodesk's publisher guideline) — the security question moves to that click
 - Add-ins (Revit, Inventor, AutoCAD): License Keys are kept per kind — this product's commercial key, keys from before (moved at first start), then an evaluation license bound to this PC; About shows the PC's registration code
 - Inventor add-in: the Coding Agent panel is on the Add-Ins tab (was the Tools tab) and the add-in loads with the first document, not at start-up; a hidden Add-Ins tab is shown once per ribbon
@@ -68,6 +71,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - License agreement: the Software includes the applications Licensor distributes (such as Kudos Agent for Revit); a new section on the advertisement their evaluation version shows (when, what is downloaded, that nothing about you is sent, third-party ads).
 
 ### Fixed
+- Add-ins (Revit, Inventor, AutoCAD): a license file the license server refuses shows its reason (replaced by a newer file, for another PC, …) — before, every refusal said the key was changed or not issued by the licensor
+- Add-ins: **Install key…** checks a license file before it changes anything — a file without a license for the product used to remove the licenses already installed; the file dialog now shows `.lic` files too
 - Add-ins: Settings → Models accepts a model file path with an environment variable (`%LOCALAPPDATA%\Kudos\models\…`, as the manual writes it); it said the file was not found
 - Add-ins: a local model gives its GPU memory back when another model is chosen — at New chat, or when the settings close between chats — not only at the next question
 - Add-ins: the line under the input shows `· GPU` (the GPU's name is in its tooltip); the long name was cut off next to the context bar

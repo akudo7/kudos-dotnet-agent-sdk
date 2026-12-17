@@ -1,6 +1,6 @@
 # Kudos Agent — Privacy Policy
 
-**Effective date:** December 17, 2026
+**Effective date:** December 18, 2026
 
 This policy covers the Kudos Agent add-ins for Autodesk® Revit®, Autodesk® Inventor® and
 Autodesk® AutoCAD® ("the add-in") and the licensing and purchases that go with
@@ -58,9 +58,9 @@ automatic update checks. It does not send anything to us while you work.
   headers, which GitHub receives under its own privacy policy). The version on the Autodesk
   Design and Make Marketplace does not contain this feature.
 
-3.5 Things you open. "User manual" and links you click open in your web browser
-  (the manual is hosted on GitHub). In the AutoCAD add-in, "Get…" on the About tab
-  downloads the AutoCAD API documentation package from nuget.org.
+3.5 Things you open. "User manual", "Buy a license…" and links you click open in your web browser
+  (the manual is hosted on GitHub, the payment page by Stripe — section 4.2). In the AutoCAD
+  add-in, "Get…" on the About tab downloads the AutoCAD API documentation package from nuget.org.
 
 ## 4. Licensing
 
@@ -73,25 +73,27 @@ automatic update checks. It does not send anything to us while you work.
   back into the key. By itself it identifies only the PC; we keep it together with your e-mail
   address.
 
-4.2 Purchase. To buy a license you write to us with the registration code of your PC (for an
-  organization, of the PC that runs the license server), and we send you an invoice through
-  Stripe. Stripe processes your payment details under its own privacy policy; we receive your
-  name, e-mail address, billing address and the details of your purchase. We need them, and
-  the code that ties the license to the PC, to issue licenses, invoices and refunds and to meet
-  tax and accounting rules.
+4.2 Purchase. "Buy a license…" opens Stripe's payment page in your web browser. The address of
+  the page carries the registration code of the PC that will keep the licenses (section 4.1), and
+  nothing else about you or your PC. Stripe processes your payment details under its own privacy
+  policy; we receive your name, the licensee's name, your e-mail address, your billing address and
+  the details of your purchase, but never your card details. We need them, and the code that ties
+  the licenses to the PC, to issue licenses and refunds, to send you the license file by e-mail
+  and to meet tax and accounting rules.
 
 4.3 License checks. The add-in checks its license on your PC with a digital signature; it
-  does not contact us to do so. If you choose to run the optional license server for your
-  office, it runs on your own network and talks only to the add-ins on that network.
+  does not contact us to do so. If you share the licenses of a PC with other PCs, or run
+  the optional license server for your office, it runs on your own network and talks only to the
+  add-ins on that network.
 
 4.4 How long we keep it. We keep the records of an evaluation (e-mail, registration code,
   license issued) for 3 years after it ends, and the records of a purchase for 7 years after the
-  end of the year in which the license ends, because tax law requires us to keep invoices. Then
-  we delete them. We delete them earlier if you ask us to (section 7).
+  end of the year in which the license ends, because tax law requires us to keep the records of
+  sales. Then we delete them. We delete them earlier if you ask us to (section 7).
 
 4.5 Who else receives it. We share this data only with the services that do the work for us:
   Google (Gmail — the mailbox that receives your request and sends the license) and Stripe
-  (payments and invoices). We use a service only if its terms protect the data to the same
+  (the payment page and payments). We use a service only if its terms protect the data to the same
   standard as this policy: for Google its privacy policy (https://policies.google.com/privacy),
   for Stripe its data processing agreement (https://stripe.com/legal/dpa). We name a new
   service here before we use it. We do not sell the data and do not use it for advertising.
@@ -115,7 +117,9 @@ requests (`addin.log`), the history of your inputs, the skills the agent learned
 settings (MCP server settings may contain values you entered, in plain text).
 The evaluation license, API keys and the tokens of MCP servers are kept in the Windows
 Credential Manager (API keys and tokens can also be in environment variables that you set); a
-license you bought is kept in `%LocalAppData%\Kudos\LicenseServer\`.
+license you bought is kept in `%LocalAppData%\Kudos\LicenseServer\`. A PC that lends licenses also keeps
+a record of the sharing or the server's license, the licenses being lent and a log in
+`%ProgramData%\Kudos\LicenseServer\`.
 You can delete these files at any time; uninstalling the add-in does not delete them.
 
 ## 6. Children

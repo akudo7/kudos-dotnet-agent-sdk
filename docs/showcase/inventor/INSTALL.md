@@ -78,12 +78,12 @@ The evaluation version shows an advertisement over the pane the first time you o
 2. Send the message without changing it. The evaluation license comes back by e-mail, as an attached file; save it. If it does not arrive, look in your spam folder. Without a mail program on this PC, click **Copy code** and send the code to the address shown there, with the subject shown.
 3. Click **Install key…** and choose the file. The header shows the edition (**Unlimited**, evaluation) and the license's last day.
 
-The evaluation license works only on this PC, for 14 days, in Kudos Agent for Revit, Inventor and AutoCAD; a PC can be registered once. It is kept in the Windows Credential Manager of your Windows user — not in the add-in's folder. A PC without a usable TPM cannot make a registration code: the tab shows an address to write to instead. Buying a license works the same way, with the same code and **Install key…** ([License](manual/03-license.md#buy-a-license)). Kudos Agent for Revit reads the same key.
+The evaluation license works only on this PC, for 14 days, in Kudos Agent for Revit, Inventor and AutoCAD; a PC can be registered once. It is kept in the Windows Credential Manager of your Windows user — not in the add-in's folder. A PC without a usable TPM cannot make a registration code: the tab shows an address to write to instead. To buy a license, click **Buy a license…** on the same tab and install the file you receive with **Install key…** ([License](manual/03-license.md#buy-a-license)). Kudos Agent for Revit reads the same key.
 
 
-### For an Organization: One License Server for Many PCs
+### Licenses for Several PCs
 
-Your organization can run Kudos Agent's license server on one PC and lend its licenses to everyone's PCs: an administrator runs `Install-LicenseServer.ps1` from `KudosAgentInventor.bundle\Contents\Kudos.Inventor.Addin\LicenseServer` in the extracted zip on that PC, and each PC enters the server PC's name in ⚙ → **About this extension** → **License server**. The steps: [User manual › License › A license for your organization](manual/03-license.md#a-license-for-your-organization).
+One PC can lend the licenses bought for it to other PCs: click **Share with other PCs…** in its ⚙ → **About this extension**, then enter that PC's name on the other PCs under **License server**. On a server without Revit, Inventor and AutoCAD, an administrator runs `Install-LicenseServer.ps1` from `KudosAgentInventor.bundle\Contents\Kudos.Inventor.Addin\LicenseServer` in the extracted zip instead. The steps: [User manual › License › Licenses for several PCs](manual/03-license.md#licenses-for-several-pcs).
 
 ## 6. Add a Model
 
@@ -121,6 +121,8 @@ When the agent wants to change the document or run code in Inventor, it shows an
 The [user manual](https://github.com/akudo7/kudos-dotnet-agent-sdk/blob/main/docs/showcase/inventor/manual/README.md) covers the rest: the pane, approvals, settings, skills, A2A and more.
 
 ## 8. Uninstall
+
+If this PC lends its licenses to other PCs, first click **Stop sharing** in ⚙ → **About this extension**: otherwise the license server stays on this PC.
 
 Close Inventor and run **`Uninstall.cmd`** from the extracted folder (or delete `%AppData%\Autodesk\ApplicationPlugins\KudosAgentInventor.bundle`).
 
