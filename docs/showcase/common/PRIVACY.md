@@ -109,6 +109,16 @@ automatic update checks. It does not send anything to us while you work.
   then delete it; what belongs to a purchase is kept with the records of the purchase
   (section 4.4).
 
+4.7 Support. Report problems and ask questions on GitHub Issues
+  (https://github.com/akudo7/kudos-dotnet-agent-sdk/issues). What you post there is public, and
+  GitHub processes it under its own privacy statement
+  (https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement): never post
+  a license file, a registration code, an API key, personal data or content from your work that you
+  may not share. Questions about licenses and purchases, and anything you do not want to make
+  public, go to the contact address at the top. We use such a message only to answer it and keep it
+  for at most 1 year; a message about an evaluation or a purchase is kept with its records
+  (section 4.4).
+
 ## 5. What the add-in keeps on your PC
 
 In `%LocalAppData%\Kudos\RevitAgent\`, `InventorAgent\` or `AutoCADAgent\`: the conversation

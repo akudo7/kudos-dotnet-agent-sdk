@@ -43,4 +43,4 @@ Issues are public: never paste a license file, an API key, or anything from your
 
 ## Contact
 
-Questions about Kudos Agent for Autodesk® Inventor®, a commercial license (Basic, Pro or Unlimited) or a license after the evaluation: write to [akirakudo911@gmail.com](mailto:akirakudo911@gmail.com) (Akira Kudo).
+Questions about Kudos Agent for Autodesk® Inventor®, a commercial license (Basic, Pro or Unlimited), a license after the evaluation, or anything you do not want to post publicly: write to [akirakudo911@gmail.com](mailto:akirakudo911@gmail.com) (Akira Kudo).
