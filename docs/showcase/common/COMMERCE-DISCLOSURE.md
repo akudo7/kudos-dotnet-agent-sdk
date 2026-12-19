@@ -30,7 +30,7 @@ This is the disclosure that the Japanese Act on Specified Commercial Transaction
 | Address | Disclosed without delay on request. Write to the e-mail address below |
 | Telephone number | Disclosed without delay on request. Write to the e-mail address below |
 | E-mail | akirakudo911@gmail.com |
-| Products | One-year licenses for Kudos Agent for Autodesk® Revit®, Kudos Agent for Autodesk® Inventor®, Kudos Agent for Autodesk® AutoCAD® and Kudos Agent for Autodesk® Civil 3D® (not on sale yet — coming soon) |
+| Products | One-year licenses for Kudos Agent for Autodesk® Revit®, Kudos Agent for Autodesk® Inventor®, Kudos Agent for Autodesk® AutoCAD® and Kudos Agent for Autodesk® Civil 3D® |
 | Prices | For one product, one license and one year: Basic $250, Pro $350, Unlimited $450, in US dollars. This is the total you pay; we do not add Japanese consumption tax |
 | Other costs | You pay for your internet connection, the currency conversion fees of your card company and the AI services you choose |
 | Payment method | Credit card, in US dollars, on Stripe's payment page |

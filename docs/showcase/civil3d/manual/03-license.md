@@ -53,7 +53,7 @@ Prices for one license for one year, in US dollars. This is the total you pay; w
 | Pro | $350 |
 | Unlimited | $450 |
 
-A license is for one product and one edition ([Editions](08-editions.md) lists what each edition includes). One order can hold several products and editions, for example one Civil 3D Basic and two AutoCAD Pro. The number of licenses is how many conversations can run at the same time in that product and edition ([Conversations at the same time](08-editions.md#conversations-at-the-same-time)).
+A license is for one product and one edition ([Editions](08-editions.md) lists what each edition includes). One order is for one product and can hold several editions, for example one Civil 3D Basic and two Civil 3D Pro. The number of licenses is how many conversations can run at the same time in that product and edition ([Conversations at the same time](08-editions.md#conversations-at-the-same-time)).
 
 You can cancel an order and get a full refund until the license is sent to you; after that there are no refunds. The terms of sale: [Commerce disclosure (特定商取引法に基づく表記)](../../common/COMMERCE-DISCLOSURE.md). Questions before you buy? Write to us ([Contact](README.md#contact)).
 
@@ -69,10 +69,8 @@ Licenses are bound to the PC you buy them for, so decide this first:
 
 ### Order
 
-**Coming soon:** Civil 3D licenses cannot be ordered yet. Until then, use the evaluation license.
-
 1. On the PC that keeps the licenses, open ⚙ → **About this extension** and click **Buy a license…**. The payment page (Stripe) opens in your browser. Its address carries the registration code of this PC, so you do not copy the code yourself. If someone else pays, send them the address of the page that opened.
-2. On the payment page, enter the licensee (the company or person the licenses are for) and, if the license should start later, the [start date](#choose-the-start-date). Add each product and edition you need, and set its quantity.
+2. On the payment page, choose the add-in, enter the licensee (the company or person the licenses are for) and, if the license should start later, the [start date](#choose-the-start-date). Add each edition you need, and set its quantity. One order is for one add-in: for licenses of two add-ins, order once for each.
 3. Pay by credit card.
 4. The license file (`kudos-agent.license`) comes by e-mail to the address you entered on the page: soon after the payment when the license starts that day, otherwise the day before the start date. If it does not arrive, look in your spam folder, then write to us ([Contact](README.md#contact)).
 5. On the PC you bought for, click **Install key…** and choose the file.
@@ -141,7 +139,7 @@ Use this for a PC without Revit, Inventor, AutoCAD and Civil 3D. On that PC, as 
 3. Open that address in a browser, on any PC, and buy the licenses as in [Order](#order).
 4. Run the script again with the file you receive: add `-License "<the file>"`. It lists the licenses and shows the name the other PCs enter. A file that is refused (for example one issued for another PC) installs nothing: the script says why and leaves the PC as it was.
 
-To add licenses or to renew, run the script without `-License` to see the address again, buy, and run it with the new file.
+To add licenses — another product, more of the same, or a renewal — run the script without `-License` to see the address again and buy (one order per product: for two products, order twice). Then run it with `-License` and the newest file you received: it holds every license of this PC that is still valid, the earlier ones too, and replaces the file before. You never install two files side by side, and a file older than the installed one is refused.
 
 The server's log is `C:\ProgramData\Kudos\LicenseServer\server.log`. To remove the server, run `Uninstall-LicenseServer.ps1` from the same folder as an administrator (`-RemoveData` also deletes the license file and the server's records).
 

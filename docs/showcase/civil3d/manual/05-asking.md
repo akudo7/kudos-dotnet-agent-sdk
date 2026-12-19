@@ -38,7 +38,7 @@ When the agent wants to run code inside Civil 3D, it stops and shows the code:
 
 ## Undoing a change
 
-Every change the agent makes is one step of Civil 3D's **Undo** — one approved script that modifies the drawing, or one inserted block. Press **Undo** in Civil 3D (`U` or Ctrl+Z) to take it back and **Redo** (Ctrl+Y) to bring it back — or ask the agent:
+Every change the agent makes is one step of Civil 3D's **Undo** — one approved script that modifies the drawing, or one inserted block. Press **Undo** in Civil 3D (`U` or Ctrl+Z) to take it back — or ask the agent. Civil 3D keeps no Redo for a change to its own objects (an alignment, a surface …) once it is undone; Redo brings back changes to AutoCAD objects (**Redo**, Ctrl+Y):
 
 ![A change, then "Undo that change."](images/undo-change.png)
 
@@ -47,7 +47,7 @@ Every change the agent makes is one step of Civil 3D's **Undo** — one approved
 3. The agent asks first — **Approve a change to the drawing?** — and lists the steps it will undo by name.
 4. It tells you what was undone.
 
-The agent undoes only its own changes of this conversation, newest first: one, several ("Undo the last two changes") or all of them ("Undo every change you made in this chat"). If your own work in Civil 3D is on top of its change, it refuses instead of undoing yours. "Redo it." brings an undone change back — until another change is made.
+The agent undoes only its own changes of this conversation, newest first: one, several ("Undo the last two changes") or all of them ("Undo every change you made in this chat"). If your own work in Civil 3D is on top of its change, it refuses instead of undoing yours. "Redo it." brings an undone change to AutoCAD objects back — until another change is made; Civil 3D keeps no Redo for its own objects, so the agent tells you when nothing came back.
 
 ## Seeing how the agent thinks
 
