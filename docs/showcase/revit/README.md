@@ -55,7 +55,7 @@ For example, asked "How many structural columns are on each level of this model?
 - **Models**: local GGUF models in Revit's process or remote models (Anthropic, OpenAI, Google Gemini, an OpenAI-compatible server such as llama.cpp). API keys are not entered in the add-in: they are read from the environment or the OS secret store
 - **Instructions**: add to or replace the agent's instructions
 - **Skills**: the bundled Revit C# skill plus your own skills, each on or off (editing a bundled skill saves your own copy)
-- **MCP**: your MCP servers (add, edit, test, on / off)
+- **MCP**: your MCP servers (add, edit, test, on / off) — the add-in is an MCP client only and comes with no server
 - **Agent**: conversation compression (when and how much to keep), loop guards, attachment limits and the script time limit — defaults follow the selected model
 - **A2A**: let another agent (for example Claude Code on another computer, through an ssh tunnel) ask this agent over A2A. Off by default and on `127.0.0.1` only; its conversations show in the pane one at a time with yours, and its scripts wait for approval there like yours (Unlimited edition)
 - **Editions**: Basic (everything with the in-process model and OpenAI-compatible servers — changing the model, images, Fix the skill, skills, bypass), Pro (+ Claude and the other vendors' models, and MCP servers) and Unlimited (+ A2A) — set by the license (the evaluation license has every feature for 14 days); what an edition lacks stays visible with the edition it needs

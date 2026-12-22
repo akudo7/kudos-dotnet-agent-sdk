@@ -25,6 +25,8 @@ Open the settings with the gear in the pane's header. Changes apply from the nex
 
 ## MCP
 
+Kudos Agent is an MCP **client** only: it does not come with an MCP server, does not install or run one by itself, and does not offer its own tools to other programs. You choose the servers it connects to — it starts or reaches a server only after you add it here and switch it on.
+
 ![Settings › MCP](images/settings-mcp.png)
 
 1. **Add server** — an MCP server gives the agent more tools. It is a program on this computer, or a service at a web address. Every call of its tools asks for your approval. MCP servers need a Pro or Unlimited license; with a Basic license the tab is greyed out and the servers you added before are kept but not started.

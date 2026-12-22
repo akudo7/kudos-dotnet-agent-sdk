@@ -72,6 +72,14 @@ A model you save is added to the list; the one in use stays until you click **Us
 1. The model, marked **In use** — new chats use it. **Use** on another row switches; the change applies from the next **New chat**. **Edit** changes its settings.
 2. **Add model** adds another one.
 
+### Reference: the product on one GPU, the model on others
+
+Tested on 2026-12-21. This is a reference, not a requirement. Inventor 2027 ran in a Windows 11 Hyper-V virtual machine that had three of the host's GPUs through GPU partitioning: an AMD Radeon 780M (integrated) and two NVIDIA GeForce RTX 3090. The local model was Qwen4-35B-A3B (IQ4_XS), with all of it on the GPU and a context size of 65,536. It ran on both NVIDIA GPUs, about 10–11 GB on each, and the first answer took 75–125 seconds, model loading included. Inventor kept drawing normally while the model answered.
+
+Inventor could not be moved to the AMD GPU. It ignored the Windows setting (*Settings → System → Display → Graphics*, `Inventor.exe` set to *Power saving*), and its own options have no choice of GPU, so it kept drawing on an NVIDIA GPU with DirectX 11. It was set to draw without the GPU instead: *Application Options → Hardware → Software graphics*, then restart Inventor. Inventor then draws on the CPU, and the model keeps both NVIDIA GPUs to itself. The Jet Engine sample drew correctly in this mode.
+
+In this virtual machine, the AMD GPU had to be added after the two NVIDIA GPUs. When the AMD GPU was added first, all three GPUs failed in Device Manager (Code 43).
+
 ## B. A llama.cpp server
 
 Run `llama-server` on this or another computer (for example `llama-server -m <model>.gguf --mmproj <mmproj>.gguf --host 127.0.0.1 --port 8080 -np 1 -c 1048576 -ctk q4_0 -ctv q4_0 -fa on -ngl 999 --jinja`), then add it:
@@ -142,12 +150,12 @@ All the fields of a vendor's model (which ones show depends on the vendor):
 
 | Field | What it sets |
 |---|---|
-| **Model id** (**Claude model id**) | The vendor's name of the model — for example `claude-sonnet-5-5`, `gpt-6-astra` or `gemini-3.6-flash` |
+| **Model id** (**Claude model id**) | The vendor's name of the model — for example `claude-sonnet-5-6`, `gpt-6-astra` or `gemini-3.6-flash`. `claude-opus-5-6` needs 30-day data retention at Anthropic: an organization with zero data retention gets an error unless Anthropic has approved it — use `claude-opus-5-5` |
 | **Refresh list** (Claude, OpenAI, Gemini) | Lists the models your key can use |
 | **Endpoint** (OpenAI, Gemini) | Empty = the vendor's own service. Set it for a proxy or a private endpoint. For OpenAI, the proxy must support the Responses API (`/v1/responses`). |
 | **Temperature** (not Claude) | 0 – 2 (default 0.2). Lower = steadier answers. Claude takes none |
 | **Max tokens per answer** | The longest answer (default 8,192) |
-| **Reasoning effort** (Claude, OpenAI, Gemini) | How long the model thinks before answering: **low**, **medium**, **high**, **xhigh** — higher is slower and more careful. **Default** = the vendor's own |
+| **Reasoning effort** (Claude, OpenAI, Gemini) | How long the model thinks before answering: **low**, **medium**, **high**, **xhigh** — higher is slower and more careful. **Default** = the vendor's own (Claude Opus 5.6 and Sonnet 5.6: medium; Claude Sonnet 5.5: high) |
 | **API key** | Whether the key is found, and the command that registers it (above). |
 
 **Advanced**:
