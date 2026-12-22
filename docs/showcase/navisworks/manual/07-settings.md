@@ -1,0 +1,101 @@
+# 7. Settings
+
+[Manual](README.md) · Previous: [Fix the Skill](06-fix-the-skill.md) · Next: [Editions](08-editions.md)
+
+Open the settings with the gear in the pane's header. The tabs are **Instructions**, **Skills**, **MCP**, **A2A**, **Models** ([Models](04-models.md)), **Agent** and **About this extension**. Changes apply from the next **New chat** unless the screen says otherwise; **Save** keeps them, **Cancel** leaves the tab without saving.
+
+## Instructions
+
+1. **Your instructions** — added after the built-in instructions, for example "Report lengths in millimetres." **Restore the default (none)** empties it.
+2. **Replace the built-in instructions** (Advanced) — use your own text instead of the built-in instructions (how the agent reads the model with C# scripts against Navisworks' .NET API, names its changes on the Undo list, and answers with tables). An add-in update does not change your text.
+3. **Save**.
+
+## Skills
+
+1. The built-in skill `navisworks-csharp` — how to write C# for Navisworks' API (the model tree and its items, properties, searches, selection sets and viewpoints, colours / transparency / hiding as one Undo step, Clash Detective, units). **Edit** on a built-in skill saves your own copy; the built-in one comes back when you delete yours. Below it, your own skills, and `navisworks-csharp-learned`, the skill Fix the skill writes its rules to, once it has saved one.
+2. Turn a skill on or off.
+3. **New skill** — write your own procedure or rules: a **Name** (for example `item-report`), a **Description** that tells the agent when to read it, and the steps.
+
+**/clear-learned-skill** in the pane clears the rules Fix the skill saved (a copy is kept).
+
+## MCP
+
+Kudos Agent is an MCP **client** only: it does not come with an MCP server, does not install or run one by itself, and does not offer its own tools to other programs. You choose the servers it connects to — it starts or reaches a server only after you add it here and switch it on.
+
+An MCP server gives the agent more tools. It is a program on this computer, or a service at a web address. Every call of its tools asks for your approval. MCP servers need a Pro or Unlimited license; with a Basic license the tab is greyed out and the servers you added before are kept but not started. **Add server** opens the editor; **Test** starts the server and shows its tools, whether it connected and the MCP version in use.
+
+### Which MCP version does a server use?
+
+You do not need to know it: *Auto* works for almost every server, and the other fields are the same for every version. To find out — also for another company's server:
+
+1. Add the server as its documentation says, leave **MCP version** on *Auto* and press **Test**. The result names the version in use, for example "MCP 2025-11-25".
+2. To check that it supports the newest version, choose *2026-07-28* and press **Test** again: it connects, or says why not. (With *Auto*, a server that takes more than 5 seconds to answer can end up on an earlier version.)
+
+Before you install a server:
+
+- Look in its documentation, README or release notes for a date such as `2026-07-28` or `2025-11-25` — MCP versions are dates ("MCP 2.0" is an informal name for 2026-07-28).
+- If its source is public, see which MCP library it uses (for example in `package.json` or `pyproject.toml`) and look up in that library's release notes which MCP versions it supports.
+- Otherwise ask its vendor which MCP protocol version it supports.
+
+The server's own version number is something else: a server "v2.0" does not necessarily support the newest MCP version. For an older server that starts slowly, choose *2025-11-25*: the add-in then does not try the newest version first.
+
+### A server on the internet (a web address)
+
+A service on the internet gives you an MCP address (`https://…`). How you add it depends on how the service knows who you are — its documentation says which.
+
+#### With a token, or without a sign-in
+
+The token is kept like a vendor's API key ([Registering the API key](04-models.md#registering-the-api-key)): in the **Windows Credential Manager** of your Windows user, or in an environment variable with the same name — never in the add-in's files.
+
+- To change the token, run the same command again.
+- To remove it, run `cmdkey /delete:kudos-dotnet-agent/TICKETS_TOKEN` (with your name), or remove the entry in **Control Panel → Credential Manager → Windows Credentials**.
+- The add-in reads environment variables when Navisworks starts it: restart Navisworks after you set one.
+- If a chat says "MCP server '…' was not started: … is not registered on this computer", the token is missing: press **Edit** on that server and register it as in step 4.
+
+A program on this computer that needs a token gets it the same way: in **Environment**, write for example `API_TOKEN=${API_TOKEN}`. A token that an earlier version of the add-in saved in the file keeps working; write its name instead when you next edit that server.
+
+#### With a sign-in in the browser
+
+This goes through **mcp-remote**, a free program from another publisher that passes the calls on and handles the sign-in. It needs [Node.js](https://nodejs.org/) on this computer.
+
+1. Press **Add server** and leave **Connection** on *A program on this computer*. **Command**: `npx`. **Arguments**, one per line — the address is the one from the service's documentation:
+
+   ```text
+   -y
+   mcp-remote@0.18.3
+   https://<the service's MCP address>
+   ```
+
+2. Save it and press **Test**. If the service asks you to sign in, your web browser opens and the row says "Waiting for your sign-in in the browser window that opened…". You have 3 minutes; if they run out, press **Test** again.
+3. Start a new chat. The sign-in is kept, so chats connect without asking again.
+
+Good to know:
+
+- With mcp-remote, sign in with **Test** first. A chat waits only one minute for a server to start, and then goes on without it.
+- A sign-in can end while you are chatting. The browser opens again at the next call: sign in there. A call that gets no answer ends after 3 minutes; you can also press Stop. If calls keep failing, press **New chat**.
+- mcp-remote keeps the sign-in in the folder `.mcp-auth` in your Windows user folder. Anyone who can read that folder can use the service as you. Delete the folder to remove every sign-in it keeps.
+- What the agent sends to the server leaves your computer. Each call still asks for your approval and shows what is sent.
+
+## A2A
+
+With an Unlimited license (or the evaluation license), **A2A** lets another agent — for example Claude Code on another computer — ask this agent. With other editions the tab is greyed out.
+
+1. Turn the server on — it listens on this computer only (`127.0.0.1`; another computer reaches it through an ssh tunnel, shown under **Connecting**). It introduces itself as `kudos-navisworks`.
+2. **Port** — where it listens. Kudos Agent for Revit, Inventor, AutoCAD, Civil 3D, Fusion and Navisworks use the same default port: if more than one serves A2A on one computer, give each another port.
+3. **Connecting** — how another agent connects: on this computer, or from another one through the ssh tunnel shown there.
+
+Conversations from another agent show in the pane, one at a time with yours — the question is marked **A2A Client request** — and their approvals come to you. A question from another agent runs like your own: a failed script is undone, the skill is fixed (you approve the rule) and the question is asked again ([Fix the Skill](06-fix-the-skill.md)). The other agent gets one reply — the answer, or why there is none, so it can ask in other words.
+
+## Agent
+
+1. **Compress long conversations** — older messages are summarized before the context is full, so a long conversation can go on.
+2. **Show the model's thinking** — the Thinking rows in the pane ([Asking](05-asking.md)).
+3. **Send API descriptions to vendors' models** (off by default): when the agent looks up Navisworks' API (`nw_api_lookup`), a local model or a llama.cpp server gets the descriptions of the API documentation that Navisworks installs; Claude and the other vendors' models get the API's names and types only. Before turning it on, check that the documentation's license allows sending its text to that service. From the next new chat.
+4. **Limits** — **Script run time** — how long one script may run (Navisworks waits meanwhile). **Tool calls per chat** limits a conversation. Further down — when a script fails ([Fix the Skill](06-fix-the-skill.md)): **Attempts per question** (1–5, default 3), **Fix the skill automatically** (on by default), **Fix the skill steps** (1–16, default 8), **Stop a repeated thought** (2–10, default 4) and the **Fix the skill request** (folded) — **Restore the built-in text** puts it back.
+5. **Reset to defaults** puts the tab's values back; **Save** keeps them.
+
+## About this extension
+
+The product and its version, then four buttons — **User manual** (this manual), **License agreement**, **Privacy policy** (what leaves this computer and when; opens in your browser) and **Third-party notices** — the trademark notice, and the license: see [License](03-license.md).
+
+> **Built with the SDK** — the instructions are the SDK session's instructions; skills, MCP servers, A2A, compression and limits are SDK configuration (`kudos-agent.json` keys) that the add-in edits for you. See [Configuration](../../../CONFIGURATION.md), [Skills guide](../../../SKILLS-GUIDE.md), [Tools — MCP integration](../../../TOOLS.md#mcp-integration), [A2A](../../../A2A.md).

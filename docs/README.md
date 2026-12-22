@@ -71,6 +71,7 @@ Applications built on the SDK — what each does, how it is built with the SDK, 
 - **[Kudos Agent for AutoCAD](showcase/autocad/README.md)** — the same agent inside Autodesk AutoCAD 2027 (evaluation download): it reads the open drawing and writes AutoCAD .NET API code
 - **[Kudos Agent for Civil 3D](showcase/civil3d/README.md)** — the same agent inside Autodesk Civil 3D 2027 (coming soon): it reads alignments, surfaces and profiles and writes Civil 3D .NET API code
 - **[Kudos Agent for Fusion](showcase/fusion/README.md)** — the same agent inside Autodesk Fusion on Windows (coming soon): it reads the open design and writes Python against Fusion's API, with the model in a llama.cpp server
+- **[Kudos Agent for Navisworks](showcase/navisworks/README.md)** — the same agent inside Autodesk Navisworks Manage and Simulate 2027 (coming soon): it reads the open model — its items, properties, selection sets and clashes — and writes Navisworks .NET API code
 - [Privacy policy of the add-ins](showcase/common/PRIVACY.md) — what leaves the PC, and what is received for licensing and purchases
 - [Commerce disclosure of the add-ins (特定商取引法に基づく表記)](showcase/common/COMMERCE-DISCLOSURE.md) — the seller, prices, payment, delivery and refunds
 
