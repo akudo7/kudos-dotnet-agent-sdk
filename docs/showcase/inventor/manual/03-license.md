@@ -71,7 +71,7 @@ Licenses are bound to the PC you buy them for, so decide this first:
 
 1. On the PC that keeps the licenses, open ⚙ → **About this extension** and click **Buy a license…**. The payment page (Stripe) opens in your browser. Its address carries the registration code of this PC, so you do not copy the code yourself. If someone else pays, send them the address of the page that opened.
 2. On the payment page, choose the add-in, enter the licensee (the company or person the licenses are for) and, if the license should start later, the [start date](#choose-the-start-date). Add each edition you need, and set its quantity. One order is for one add-in: for licenses of two add-ins, order once for each.
-3. Pay by credit card.
+3. Pay by credit card (Visa or Mastercard; JCB, Diners Club and Discover are not accepted).
 4. The license file (`kudos-agent.license`) comes by e-mail to the address you entered on the page: soon after the payment when the license starts that day, otherwise the day before the start date. If it does not arrive, look in your spam folder, then write to us ([Contact](README.md#contact)).
 5. On the PC you bought for, click **Install key…** and choose the file.
 
