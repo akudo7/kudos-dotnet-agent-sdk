@@ -18,6 +18,8 @@ If every attempt stops, the pane says **✗ No answer: all 3 attempts stopped at
 
 - **■ Stopped after attempt 2: the script failed the same way …** — the same failure again and no new rule was found.
 - **■ Stopped: the question took more than 5 minutes.** — the time the cards wait for you and Fix the skill takes is not counted.
+- **■ Stopped: the attempt reached 40 tool calls.** — the model kept calling tools without coming to an answer. The rows of calls whose result had not come yet show **–**. Ask for less at a time, or choose a larger model.
+- **■ Stopped: … failed 3 times in a row (last error: …).** — one of the add-in's own tools (not a script) got an argument it could not use three times running, for example a category name that does not exist. Fix the skill is only for scripts; ask again with the exact name (the error suggests the closest ones).
 - **■ Not asked again: the rule was rejected and you chose to stop.**
 
 The failed script's **✗** is a button: click it to run Fix the skill yourself. When it saved a rule, **Ask again** undoes the attempt's changes (you approve it) and asks the question again.

@@ -6,9 +6,15 @@ Open **⚙ → Models**. The **Models** tab lists the models the agent can use a
 
 Kudos Agent comes with two models already set up, but not their files: **Qwen3.5-0.8B**, a small model that runs on the CPU (532 MB — in use at first), and **Qwen4-35B-A3B**, a large model that runs on the GPU (two files, about 32 GB — needs two NVIDIA GPUs with 24 GB each and the NVIDIA CUDA Toolkit 13). Until the file is in place, **file missing** shows next to the model under the input, and a question gets an answer that names the missing file and the folder it belongs in.
 
+![A question before the model's file is in place](images/no-model-answer.png)
+
 To use the small model, download `Qwen3.5-0.8B-Q4_K_M.gguf` from [unsloth/Qwen3.5-0.8B-GGUF](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/blob/main/Qwen3.5-0.8B-Q4_K_M.gguf) (Hugging Face, Apache-2.0) and put it in `%LOCALAPPDATA%\Kudos\models\` — type that path in File Explorer's address bar (create the `models` folder first). The next question uses it. Being so small, it shows that the agent works on any computer, but it often gets numbers wrong: for real work, use Qwen4-35B-A3B on a computer with the GPUs above, a llama.cpp server, or a vendor's model.
 
 For **Qwen4-35B-A3B**, download both files of its `UD-IQ4_XS` folder — `Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf` and `Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf` — from [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS) (Hugging Face, Apache-2.0) into the same `%LOCALAPPDATA%\Kudos\models\` folder, then click **Use** on its line. Without the GPUs it runs on the CPU and is far too slow.
+
+The list shows the two models at first; Qwen3.5-0.8B is in use.
+
+![Settings › Models with the models that come with the add-in](images/models-empty.png)
 
 There are three kinds of models:
 
@@ -21,6 +27,8 @@ There are three kinds of models:
 The example in this chapter, Qwen4 35B-A3B (IQ4_XS — two files, about 30 GB), needs two NVIDIA GPUs with 24 GB of memory each and the NVIDIA CUDA Toolkit 13 ([installing it](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — without the toolkit the model runs on the CPU and the model's line in the list says "runs on the CPU"; a small model also runs on the CPU (set **Run on** to **CPU**). A new model starts at a 1,048,576-token **Context size** — Qwen4's own — with **KV cache type** q4_0 (under **Advanced**): so Qwen4 35B-A3B fits two 24 GB GPUs. A larger context needs more GPU memory; with the f16 cache (**Default**) a 1,048,576-token context does not fit. For a smaller model, or one on the CPU, set a smaller **Context size** — at most the model's own — before you save it.
 
 To add one: **Add model**, **Type** — **Local model (GGUF, runs in Navisworks)**, **Model file (.gguf)** — the full path of the GGUF file you downloaded, then **Save** and **Use**.
+
+![Add model: a local GGUF model](images/models-add-local.png)
 
 All the fields of a local model:
 
@@ -80,6 +88,12 @@ All the fields of a local model:
 
 With the server running (a larger set-up with images and a longer context, for example: `llama-server -m <model>.gguf --mmproj <mmproj>.gguf --host 127.0.0.1 --port 8080 -np 1 -c 1048576 -ctk q4_0 -ctv q4_0 -fa on -ngl 999 --jinja`), add it: **Type** — **llama.cpp server (OpenAI-compatible)**, **Server URL** — the server's address ending in `/v1/`, **Read from server** fills in the model, its context size and the reasoning levels, then **Save** and **Use**.
 
+![Add model: a llama.cpp server](images/models-add-server.png)
+
+A model you save is added to the list; the one in use stays until you click **Use** on another row. In the picture, the llama.cpp server was added and **Use** was clicked on it:
+
+![Settings › Models after adding a model](images/models-list.png)
+
 All the fields of a llama.cpp server:
 
 | Field | What it sets |
@@ -108,6 +122,8 @@ Prompts go to the vendor's service, and the vendor's API key is used. Choose the
 
 Pick the model id from the list or type it (**Refresh list** asks the vendor which models your key can use); the **API key** field says whether a key is found on this computer and shows the command that registers it (below). Then **Save** and **Use**.
 
+![Add model: Claude](images/models-add-vendor.png)
+
 ### Registering the API key
 
 The key is never typed into the add-in and never saved in its files. It is kept in the **Windows Credential Manager** of your Windows user, or in an environment variable. Every model of the same vendor uses the same key.
@@ -134,12 +150,12 @@ All the fields of a vendor's model (which ones show depends on the vendor):
 
 | Field | What it sets |
 |---|---|
-| **Model id** (**Claude model id**) | The vendor's name of the model — for example `claude-sonnet-5-5`, `gpt-6-astra` or `gemini-3.6-flash` |
+| **Model id** (**Claude model id**) | The vendor's name of the model — for example `claude-sonnet-5-6`, `gpt-6-astra` or `gemini-3.6-flash`. `claude-opus-5-6` needs 30-day data retention at Anthropic: an organization with zero data retention gets an error unless Anthropic has approved it — use `claude-opus-5-5` |
 | **Refresh list** (Claude, OpenAI, Gemini) | Lists the models your key can use |
 | **Endpoint** (OpenAI, Gemini) | Empty = the vendor's own service. Set it for a proxy or a private endpoint. For OpenAI, the proxy must support the Responses API (`/v1/responses`). |
 | **Temperature** (not Claude) | 0 – 2 (default 0.2). Lower = steadier answers. Claude takes none |
 | **Max tokens per answer** | The longest answer (default 8,192) |
-| **Reasoning effort** (Claude, OpenAI, Gemini) | How long the model thinks before answering: **low**, **medium**, **high**, **xhigh** — higher is slower and more careful. **Default** = the vendor's own |
+| **Reasoning effort** (Claude, OpenAI, Gemini) | How long the model thinks before answering: **low**, **medium**, **high**, **xhigh** — higher is slower and more careful. **Default** = the vendor's own (Claude Opus 5.6 and Sonnet 5.6: medium; Claude Sonnet 5.5: high) |
 | **API key** | Whether the key is found, and the command that registers it (above). |
 
 **Advanced**:

@@ -15,12 +15,15 @@
 | "Your License Key allows a limited number of conversations at the same time and they are all in use …" | Another conversation on this PC already uses the license and the key allows no more (the evaluation key allows one). Close it, then ask again — **New chat** does not free one |
 | "No model yet — add one in Settings → Models" | Add a model ([Models](04-models.md)) |
 | "Claude, OpenAI and Gemini needs a Pro license or above — this license is Basic …" | The model in use is a vendor's model and your license is Basic. In ⚙ → **Models**, press **Use** on a llama.cpp server ([Editions](08-editions.md)) |
+| "The model's provider declined this question: …" | The vendor's safety check stopped the answer, so there is none. Ask in other words, or choose another model ([Models](04-models.md)) |
 | "… cannot see images — choose a model with image input" when attaching an image | The model in use is text-only. Start the llama.cpp server with an image projector (`--mmproj`) and turn on **Image input** ([Models](04-models.md)). PDFs work with any model |
 | Dropping a file on the pane does nothing | Fusion does not pass dropped files to the pane: use the 📎 button ([Asking](05-asking.md#attaching-images-and-pdfs)) |
 | A2A does not start next to another Kudos Agent product | They use port 8765 by default — give each another **Port** ([Settings](07-settings.md#a2a)) |
 | An answer stops with "Stopped" | You pressed Stop or Esc. Questions you queued are put back in the input |
+| A tool's row shows "–" and "(no result — …)" | The question or its attempt was stopped before the tool's result came; the row says why. Nothing to fix — ask again, or ask a smaller question |
 | "Attempt 1 of 3 failed — undoing its changes…" | A script failed: the attempt is undone and the question asked again, with a rule from Fix the skill if one is found ([Fix the Skill](06-fix-the-skill.md)). Approve or reject the rule card when it comes |
 | "✗ No answer: all 3 attempts stopped at a failed script …" | Every attempt failed; the design is as before the question. Click the ✗ to fix the skill, then **Ask again** — or ask in other words ([Fix the Skill](06-fix-the-skill.md#when-there-is-no-answer)) |
+| "■ Stopped after attempt 2: the script failed the same way …", "■ Stopped: the question took more than 5 minutes" or "■ Stopped: the attempt reached 40 tool calls" | The question was stopped and the design is as before it. Ask a smaller question, or in other words |
 | "■ The attempt's changes cannot be undone: …" | The newest step on Fusion's Undo list is not the agent's (you changed the design meanwhile), or another design is active. The question was not asked again — check the design and use Fusion's **Undo** if needed |
 | A change should be taken back | Press **Undo** in Fusion (Ctrl+Z), or ask the agent "Undo that change." ([Asking](05-asking.md#undoing-a-change)) |
 | A model change has no effect | A model change applies from the next **New chat** |

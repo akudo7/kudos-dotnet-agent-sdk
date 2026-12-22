@@ -6,11 +6,15 @@ Open the settings with the gear in the pane's header. The tabs are **Instruction
 
 ## Instructions
 
+![Settings › Instructions](images/settings-instructions.png)
+
 1. **Your instructions** — added after the built-in instructions, for example "Report lengths in millimetres." **Restore the default (none)** empties it.
 2. **Replace the built-in instructions** (Advanced) — use your own text instead of the built-in instructions (how the agent reads the model with C# scripts against Navisworks' .NET API, names its changes on the Undo list, and answers with tables). An add-in update does not change your text.
 3. **Save**.
 
 ## Skills
+
+![Settings › Skills](images/settings-skills.png)
 
 1. The built-in skill `navisworks-csharp` — how to write C# for Navisworks' API (the model tree and its items, properties, searches, selection sets and viewpoints, colours / transparency / hiding as one Undo step, Clash Detective, units). **Edit** on a built-in skill saves your own copy; the built-in one comes back when you delete yours. Below it, your own skills, and `navisworks-csharp-learned`, the skill Fix the skill writes its rules to, once it has saved one.
 2. Turn a skill on or off.
@@ -22,7 +26,13 @@ Open the settings with the gear in the pane's header. The tabs are **Instruction
 
 Kudos Agent is an MCP **client** only: it does not come with an MCP server, does not install or run one by itself, and does not offer its own tools to other programs. You choose the servers it connects to — it starts or reaches a server only after you add it here and switch it on.
 
+![Settings › MCP with a server added](images/settings-mcp.png)
+
 An MCP server gives the agent more tools. It is a program on this computer, or a service at a web address. Every call of its tools asks for your approval. MCP servers need a Pro or Unlimited license; with a Basic license the tab is greyed out and the servers you added before are kept but not started. **Add server** opens the editor; **Test** starts the server and shows its tools, whether it connected and the MCP version in use.
+
+In the editor, leave **MCP version** on *Auto* for most servers; **Test** there tries the values before you save them.
+
+![Settings › MCP › Add server](images/settings-mcp-edit.png)
 
 ### Which MCP version does a server use?
 
@@ -44,6 +54,14 @@ The server's own version number is something else: a server "v2.0" does not nece
 A service on the internet gives you an MCP address (`https://…`). How you add it depends on how the service knows who you are — its documentation says which.
 
 #### With a token, or without a sign-in
+
+![Settings › MCP › Add server with a web address](images/settings-mcp-web.png)
+
+1. Press **Add server** and set **Connection** to *A web address*.
+2. **Web address**: the MCP address from the service's documentation.
+3. **Headers**: what the documentation asks for, one per line. Do not type the token itself: write a name of your choice in its place, for example `Authorization: Bearer ${TICKETS_TOKEN}`. Leave **Headers** empty if the service needs none.
+4. **Token**: says whether a token is registered under that name. If not, open **Command Prompt** (or PowerShell) as yourself — not as administrator — run the command shown there, paste the token at the password prompt (nothing is shown) and press Enter.
+5. Press **Test**, then **Save**, and start a new chat.
 
 The token is kept like a vendor's API key ([Registering the API key](04-models.md#registering-the-api-key)): in the **Windows Credential Manager** of your Windows user, or in an environment variable with the same name — never in the add-in's files.
 
@@ -80,6 +98,8 @@ Good to know:
 
 With an Unlimited license (or the evaluation license), **A2A** lets another agent — for example Claude Code on another computer — ask this agent. With other editions the tab is greyed out.
 
+![Settings › A2A](images/settings-a2a.png)
+
 1. Turn the server on — it listens on this computer only (`127.0.0.1`; another computer reaches it through an ssh tunnel, shown under **Connecting**). It introduces itself as `kudos-navisworks`.
 2. **Port** — where it listens. Kudos Agent for Revit, Inventor, AutoCAD, Civil 3D, Fusion and Navisworks use the same default port: if more than one serves A2A on one computer, give each another port.
 3. **Connecting** — how another agent connects: on this computer, or from another one through the ssh tunnel shown there.
@@ -88,6 +108,8 @@ Conversations from another agent show in the pane, one at a time with yours — 
 
 ## Agent
 
+![Settings › Agent](images/settings-agent.png)
+
 1. **Compress long conversations** — older messages are summarized before the context is full, so a long conversation can go on.
 2. **Show the model's thinking** — the Thinking rows in the pane ([Asking](05-asking.md)).
 3. **Send API descriptions to vendors' models** (off by default): when the agent looks up Navisworks' API (`nw_api_lookup`), a local model or a llama.cpp server gets the descriptions of the API documentation that Navisworks installs; Claude and the other vendors' models get the API's names and types only. Before turning it on, check that the documentation's license allows sending its text to that service. From the next new chat.
@@ -95,6 +117,8 @@ Conversations from another agent show in the pane, one at a time with yours — 
 5. **Reset to defaults** puts the tab's values back; **Save** keeps them.
 
 ## About this extension
+
+![About this extension](images/about-extension.png)
 
 The product and its version, then four buttons — **User manual** (this manual), **License agreement**, **Privacy policy** (what leaves this computer and when; opens in your browser) and **Third-party notices** — the trademark notice, and the license: see [License](03-license.md).
 

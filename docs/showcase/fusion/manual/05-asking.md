@@ -82,6 +82,8 @@ Attach files with the 📎 button in the input: Fusion opens a dialog (**Attach 
 
 Images go to models that can see images (for example a llama.cpp server started with an image projector, `--mmproj`, and **Image input** on). With a text-only model the pane tells you so — see [Troubleshooting](09-troubleshooting.md). PDFs work with any model: the agent reads them with a tool.
 
+![An image attached to a question](images/attachment-image.png)
+
 ## Past questions and commands
 
 - **↑** in an empty input lists your past questions (kept across Fusion sessions); **Tab** puts the selected one back in the input.

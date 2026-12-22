@@ -4,6 +4,8 @@
 
 Every conversation needs a license. Until one is installed, the pane's header says **No valid license**, and the gear (⚙) opens the settings, where you install the license.
 
+![The pane without a license](images/license-none.png)
+
 There are two kinds:
 
 | | Evaluation license | Commercial license |
@@ -19,6 +21,8 @@ There are two kinds:
 ## The registration code
 
 Licenses are issued for one PC, which the PC's **registration code** names. For an evaluation you send the code by e-mail.
+
+![About this extension without a license](images/about-no-key.png)
 
 1. The **About this extension** tab (⚙ → **About this extension**).
 2. **Evaluation** — the registration code of this PC. **Request by e-mail** opens a message that asks for the evaluation license; **Copy code** copies the code.
@@ -43,6 +47,8 @@ A PC and an e-mail address can have one evaluation. If you lose the file, send t
 **Buy a license…** opens the payment page (Stripe) for this PC. Navisworks is not one of the add-ins on that page yet; prices, editions and the terms of sale are the same as for the other Kudos Agent products — [Commerce disclosure (特定商取引法に基づく表記)](../../common/COMMERCE-DISCLOSURE.md). Questions before you buy? Write to us ([Contact](README.md#contact)).
 
 ## After installing
+
+![About this extension with an evaluation license](images/about-evaluation.png)
 
 1. The header shows the edition and the licensee.
 2. **Valid through** — the license's last day and the days left.

@@ -6,6 +6,8 @@ What you can do depends on the edition of your license. The edition is shown in 
 
 With the evaluation license, or before a license is installed, the evaluation version shows an advertisement over the pane the first time you open it in each Navisworks session; a countdown ("Kudos Agent is ready in 5 s") runs at the bottom, then a **Close** button appears, and the pane can be used once you close the advertisement. Clicking the advertisement opens its page in your browser. Commercial licenses (Basic, Pro and Unlimited) show none. The list of advertisements comes from the project's GitHub repository, at most once a day (a plain download — nothing about you or your license is sent).
 
+![The advertisement over the pane, with Close after the countdown](images/commercial.png)
+
 | | Basic | Pro | Unlimited (and the evaluation) |
 |---|:---:|:---:|:---:|
 | Read the model and answer, tables, past questions, `/compact` | ✓ | ✓ | ✓ |

@@ -14,6 +14,9 @@
 
 1. Start Navisworks. The add-in starts with Navisworks; it only adds its button, so Navisworks starts as fast as before.
 2. Click **Kudos Agent** on the **Tool add-ins 1** tab. The pane opens on the right edge of the window, and the add-in starts its agent process in the background (no window). The first start can take up to a minute while the agent looks for the GPU.
+
+   ![The Tool add-ins 1 tab with the Kudos Agent button](images/ribbon-tool-addins.png)
+
 3. In the evaluation version the pane first shows an advertisement: close it after 5 seconds.
 
 Without a license the pane says **No valid license** — continue with [License](03-license.md).

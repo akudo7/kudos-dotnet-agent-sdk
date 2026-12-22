@@ -4,6 +4,8 @@
 
 Open **⚙ → Models**. The **Models** tab lists the models the agent can use and marks the one that answers in new chats (**In use**). **Add model** opens the editor, **Use** on a row switches to that model (from the next **New chat**), **Edit** changes its settings. Without a model, a question gets the answer "No model yet — add one in Settings → Models".
 
+![A question before a model is added](images/no-model-answer.png)
+
 There are two kinds:
 
 - A. A llama.cpp server — on this or another computer of your network: nothing about your design leaves your network. Every edition can use it.
@@ -36,6 +38,10 @@ The Fusion add-in does not run a model inside its own process (a local model, as
 With the server running (a larger set-up with images and a longer context, for example: `llama-server -m <model>.gguf --mmproj <mmproj>.gguf --host 127.0.0.1 --port 8080 -np 1 -c 1048576 -ctk q4_0 -ctv q4_0 -fa on -ngl 999 --jinja`), add it: **Type** — **llama.cpp server (OpenAI-compatible)**, **Server URL** — the server's address ending in `/v1/`, **Read from server** fills in the model, its context size and the reasoning levels, then **Save** and **Use**.
 
 ![Add model: a llama.cpp server](images/models-add-server.png)
+
+**Save** adds the model to the list, and **Use** on its row makes it the one that answers. The list with the server added and in use:
+
+![Settings › Models after adding a server](images/models-list.png)
 
 All the fields of a llama.cpp server:
 
@@ -93,12 +99,12 @@ All the fields of a vendor's model (which ones show depends on the vendor):
 
 | Field | What it sets |
 |---|---|
-| **Model id** (**Claude model id**) | The vendor's name of the model — for example `claude-sonnet-5-5`, `gpt-6-astra` or `gemini-3.6-flash` |
+| **Model id** (**Claude model id**) | The vendor's name of the model — for example `claude-sonnet-5-6`, `gpt-6-astra` or `gemini-3.6-flash`. `claude-opus-5-6` needs 30-day data retention at Anthropic: an organization with zero data retention gets an error unless Anthropic has approved it — use `claude-opus-5-5` |
 | **Refresh list** (Claude, OpenAI, Gemini) | Lists the models your key can use |
 | **Endpoint** (OpenAI, Gemini) | Empty = the vendor's own service. Set it for a proxy or a private endpoint. For OpenAI, the proxy must support the Responses API (`/v1/responses`). |
 | **Temperature** (not Claude) | 0 – 2 (default 0.2). Lower = steadier answers. Claude takes none |
 | **Max tokens per answer** | The longest answer (default 8,192) |
-| **Reasoning effort** (Claude, OpenAI, Gemini) | How long the model thinks before answering: **low**, **medium**, **high**, **xhigh** — higher is slower and more careful. **Default** = the vendor's own |
+| **Reasoning effort** (Claude, OpenAI, Gemini) | How long the model thinks before answering: **low**, **medium**, **high**, **xhigh** — higher is slower and more careful. **Default** = the vendor's own (Claude Opus 5.6 and Sonnet 5.6: medium; Claude Sonnet 5.5: high) |
 | **API key** | Whether the key is found, and the command that registers it (above). |
 
 **Advanced**:

@@ -30,6 +30,10 @@ Kudos Agent is an MCP **client** only: it does not come with an MCP server, does
 
 An MCP server gives the agent more tools. It is a program on this computer, or a service at a web address. Every call of its tools asks for your approval. MCP servers need a Pro or Unlimited license; with a Basic license the tab is greyed out and the servers you added before are kept but not started. **Add server** opens the editor; **Test** starts the server and shows its tools, whether it connected and the MCP version in use.
 
+In the editor, leave **MCP version** on *Auto* for most servers; **Test** there tries the values before you save them.
+
+![Settings › MCP › Add server](images/settings-mcp-edit.png)
+
 ### Which MCP version does a server use?
 
 You do not need to know it: *Auto* works for almost every server, and the other fields are the same for every version. To find out — also for another company's server:
@@ -50,6 +54,14 @@ The server's own version number is something else: a server "v2.0" does not nece
 A service on the internet gives you an MCP address (`https://…`). How you add it depends on how the service knows who you are — its documentation says which.
 
 #### With a token, or without a sign-in
+
+![Settings › MCP › Add server with a web address](images/settings-mcp-web.png)
+
+1. Press **Add server** and set **Connection** to *A web address*.
+2. **Web address**: the MCP address from the service's documentation.
+3. **Headers**: what the documentation asks for, one per line. Do not type the token itself: write a name of your choice in its place, for example `Authorization: Bearer ${TICKETS_TOKEN}`. Leave **Headers** empty if the service needs none.
+4. **Token**: says whether a token is registered under that name. If not, open **Command Prompt** (or PowerShell) as yourself — not as administrator — run the command shown there, paste the token at the password prompt (nothing is shown) and press Enter.
+5. Press **Test**, then **Save**, and start a new chat.
 
 The token is kept like a vendor's API key ([Registering the API key](04-models.md#registering-the-api-key)): in the **Windows Credential Manager** of your Windows user, or in an environment variable with the same name — never in the add-in's files.
 

@@ -4,6 +4,8 @@
 
 Kudos Agent adds a **Kudos Agent** button to Navisworks' **Tool add-ins 1** tab and a **Kudos Agent** pane docked on the right edge of Navisworks' window, next to the model.
 
+![The Tool add-ins 1 tab with the Kudos Agent button](images/ribbon-tool-addins.png)
+
 1. The **Kudos Agent** button opens the pane.
 2. The pane — you ask here. The first time it opens it is docked on the window's right edge at full height, 540 pixels wide, and the view becomes narrower. It is one of Navisworks' docking windows: drag its edge to make it wider, or drag its title to dock it elsewhere or let it float — the add-in leaves it where you put it.
 
@@ -12,6 +14,8 @@ Kudos Agent adds a **Kudos Agent** button to Navisworks' **Tool add-ins 1** tab 
 ## The pane
 
 In the evaluation version, the pane first shows an advertisement in each Navisworks session; close it after 5 seconds to use the pane (see [Editions](08-editions.md)).
+
+![The pane after a first answer](images/pane-overview.png)
 
 1. A tool the agent used — click a row to see what it sent and what came back.
 2. The answer, often as a table.

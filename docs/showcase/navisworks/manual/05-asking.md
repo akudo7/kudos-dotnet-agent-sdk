@@ -42,9 +42,13 @@ Before the card of a later attempt, the add-in first rehearses the script and ta
 
 Every change the agent makes is one step of Navisworks' **Undo**, named after the change — for example "Kudos Agent: Hide for 66 items" — or after the first comment of a script. Press **Undo** in Navisworks (Ctrl+Z) to take it back, and **Redo** (Ctrl+Y) to put it back — or ask the agent:
 
+![A change, then "Undo that change."](images/undo-change.png)
+
 1. You ask: "Undo that change."
 2. The agent asks first — **Approve a change to the model?** — and lists the steps it will undo by name.
 3. It tells you what was undone.
+
+![The card before an undo lists the step by name](images/undo-card.png)
 
 The agent undoes only its own changes of this conversation, newest first: one, several ("Undo the last two changes") or all of them ("Undo every change you made in this chat"). If your own work in Navisworks is on top of its change, it refuses instead of undoing yours. "Redo it." puts an undone change back — until another change is made.
 
@@ -52,19 +56,29 @@ The agent undoes only its own changes of this conversation, newest first: one, s
 
 Turn on **⚙ → Agent → Show the model's thinking** to see a **Thinking** row above each answer or tool call. Click a row to open it.
 
+![A Thinking row and a tool row opened](images/thinking-expanded.png)
+
 ## Attaching images and PDFs
 
 Attach files with the 📎 button in the input: a dialog opens (**Attach images or PDF**). The files show as chips above the input (✕ removes one) and in your question.
 
+![The dialog of the 📎 button](images/attachment-dialog.png)
+
 Images go to models that can see images (for example a local model with an **Image projector**, or a llama.cpp server started with `--mmproj` and **Image input** on). With a text-only model the pane tells you so — see [Troubleshooting](09-troubleshooting.md). PDFs work with any model: the agent reads them with a tool.
+
+![An image attached to a question](images/attachment-image.png)
 
 ## Past questions and commands
 
 - **↑** in an empty input lists your past questions (kept across Navisworks sessions); **Tab** puts the selected one back in the input.
 - **/** starts a command — **/new**, **/compact [focus]** (summarize the conversation so far to free context), **/settings**, **/skills**, **/clear-learned-skill** (clear the rules Fix the skill learned — a copy is kept), **/help**.
 
+![/help lists the commands](images/slash-help.png)
+
 ## Bypass mode
 
 For a session you trust, bypass mode grants every approval without asking. It is shown in a warning colour (the input's frame and the mode button turn red); **Shift+Tab** or the mode button under the input turns it on and off.
+
+![Bypass mode on](images/bypass-mode.png)
 
 > **Built with the SDK** — the answer, the tool rows and the Thinking rows are the SDK's event stream (`RunTurnEventsAsync`); the approval card is the add-in's answer to the SDK's approval handler; attachments and `/compact` are SDK features. See [API — AgentEvent](../../../API.md#agentevent), [Safety](../../../SAFETY.md#the-approval-handler-contract), [Attachments](../../../ATTACHMENTS.md), [Sessions — Context compression](../../../SESSIONS.md#context-compression).
