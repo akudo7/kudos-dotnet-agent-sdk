@@ -35,6 +35,8 @@ The Fusion add-in does not run a model inside its own process (a local model, as
 
 With the server running (a larger set-up with images and a longer context, for example: `llama-server -m <model>.gguf --mmproj <mmproj>.gguf --host 127.0.0.1 --port 8080 -np 1 -c 1048576 -ctk q4_0 -ctv q4_0 -fa on -ngl 999 --jinja`), add it: **Type** — **llama.cpp server (OpenAI-compatible)**, **Server URL** — the server's address ending in `/v1/`, **Read from server** fills in the model, its context size and the reasoning levels, then **Save** and **Use**.
 
+![Add model: a llama.cpp server](images/models-add-server.png)
+
 All the fields of a llama.cpp server:
 
 | Field | What it sets |
@@ -62,6 +64,8 @@ A llama.cpp server needs no API key. If yours was started with `--api-key`, regi
 Prompts go to the vendor's service, and the vendor's API key is used. Choose the vendor in **Type** — **Anthropic Claude**, **OpenAI** or **Google Gemini** — and its model. The vendors' models need a Pro or Unlimited key ([Editions](08-editions.md)).
 
 Pick the model id from the list or type it (**Refresh list** asks the vendor which models your key can use); the **API key** field says whether a key is found on this computer and shows the command that registers it (below). Then **Save** and **Use**.
+
+![Add model: Claude](images/models-add-vendor.png)
 
 ### Registering the API key
 

@@ -12,8 +12,8 @@
 
 ## First start
 
-1. Start Fusion. The add-in starts with Fusion; it only adds its button, so Fusion starts as fast as before.
-2. Open a design, and click **Kudos Agent** in the **Add-Ins** panel of the **Utilities** tab. The palette opens on the right edge of the window, and the add-in starts its agent process in the background (no window).
+1. Start Fusion. The add-in starts with Fusion; it only adds its command, so Fusion starts as fast as before.
+2. Open a design, and click **Kudos Agent** in the **ADD-INS** menu of the **UTILITIES** tab. The palette opens on the right edge of the window, and the add-in starts its agent process in the background (no window).
 3. In the evaluation version the pane first shows an advertisement: close it after 5 seconds.
 
 Fusion removes palettes when you move between the Home screen and a design; the add-in opens the pane again by itself, and the conversation goes on.

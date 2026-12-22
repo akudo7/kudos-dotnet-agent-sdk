@@ -2,14 +2,20 @@
 
 [Manual](README.md) · Next: [Installation](02-install.md)
 
-Kudos Agent adds a **Kudos Agent** button to Fusion's **Add-Ins** panel (the **Utilities** tab of the **Design** workspace) and a **Kudos Agent** palette docked on the right edge of Fusion's window, next to the design.
+Kudos Agent adds a **Kudos Agent** command to Fusion's **ADD-INS** menu (the **UTILITIES** tab of the **Design** workspace) and a **Kudos Agent** palette docked on the right edge of Fusion's window, next to the design.
 
-1. The **Kudos Agent** button opens the palette.
+![The ADD-INS menu of the UTILITIES tab with the Kudos Agent command](images/ribbon-addins.png)
+
+![Fusion with the Kudos Agent palette docked on the right, next to the BK2-12-ASSEMBLY sample](images/fusion-window.png)
+
+1. **Kudos Agent** in the **ADD-INS** menu opens the palette.
 2. The palette — you ask here. In a design it is docked on the window's right edge at full height, and the canvas becomes narrower; drag its edge to make it wider — the add-in keeps the width you leave it at. On Fusion's Home screen it floats, and it is docked again when you open a design.
 
 ## The pane
 
 In the evaluation version, the pane first shows an advertisement in each Fusion session; close it after 5 seconds to use the pane (see [Editions](08-editions.md)).
+
+![The pane after a first answer](images/pane-overview.png)
 
 1. A tool the agent used — click a row to see what it sent and what came back.
 2. The answer, often as a table.

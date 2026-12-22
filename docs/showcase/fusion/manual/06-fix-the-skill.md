@@ -10,6 +10,8 @@ The agent answers only from an attempt in which no script failed. When a script 
 4. The same question is asked again with the rule — up to **3** attempts per question.
 5. When an attempt answers without a failed script, the answer says so (**✓ Answered without failed scripts (attempt 2)**), names what was undone, and **the rule is saved** to your skill — a rule is saved only after it worked.
 
+   ![The answer of attempt 2 says the first attempt stopped at a failed script](images/fix-answered.png)
+
 The next conversations use the saved rule, so the same mistake is not made again. The rules are in **⚙ → Skills** ([Settings](07-settings.md)); **/clear-learned-skill** clears them (a copy is kept).
 
 ## When there is no answer

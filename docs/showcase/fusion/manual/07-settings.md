@@ -6,11 +6,15 @@ Open the settings with the gear in the pane's header. The tabs are **Instruction
 
 ## Instructions
 
+![Settings › Instructions](images/settings-instructions.png)
+
 1. **Your instructions** — added after the built-in instructions, for example "Report lengths in millimetres." **Restore the default (none)** empties it.
 2. **Replace the built-in instructions** (Advanced) — use your own text instead of the built-in instructions (how the agent reads the design with Python, converts Fusion's centimetres to the design's units, names its changes on the Undo list, and answers with tables). An add-in update does not change your text.
 3. **Save**.
 
 ## Skills
+
+![Settings › Skills](images/settings-skills.png)
 
 1. The built-in skill `fusion-python` — how to write Python for Fusion's API (the design's units, components and occurrences, bodies, parameters, the timeline, changes as one Undo step). **Edit** on a built-in skill saves your own copy; the built-in one comes back when you delete yours. Below it, your own skills, and `fusion-python-learned`, the skill Fix the skill writes its rules to, once it has saved one.
 2. Turn a skill on or off.
@@ -19,6 +23,10 @@ Open the settings with the gear in the pane's header. The tabs are **Instruction
 **/clear-learned-skill** in the pane clears the rules Fix the skill saved (a copy is kept).
 
 ## MCP
+
+Kudos Agent is an MCP **client** only: it does not come with an MCP server, does not install or run one by itself, and does not offer its own tools to other programs. You choose the servers it connects to — it starts or reaches a server only after you add it here and switch it on.
+
+![Settings › MCP with a server added](images/settings-mcp.png)
 
 An MCP server gives the agent more tools. It is a program on this computer, or a service at a web address. Every call of its tools asks for your approval. MCP servers need a Pro or Unlimited license; with a Basic license the tab is greyed out and the servers you added before are kept but not started. **Add server** opens the editor; **Test** starts the server and shows its tools, whether it connected and the MCP version in use.
 
@@ -78,6 +86,8 @@ Good to know:
 
 With an Unlimited license (or the evaluation license), **A2A** lets another agent — for example Claude Code on another computer — ask this agent. With other editions the tab is greyed out.
 
+![Settings › A2A](images/settings-a2a.png)
+
 1. Turn the server on — it listens on this computer only (`127.0.0.1`; another computer reaches it through an ssh tunnel, shown under **Connecting**). It introduces itself as `kudos-fusion`.
 2. **Port** — where it listens. Kudos Agent for Revit, Inventor, AutoCAD, Civil 3D and Fusion use the same default port: if more than one serves A2A on one computer, give each another port.
 3. **Connecting** — how another agent connects: on this computer, or from another one through the ssh tunnel shown there.
@@ -86,12 +96,16 @@ Conversations from another agent show in the pane, one at a time with yours — 
 
 ## Agent
 
+![Settings › Agent](images/settings-agent.png)
+
 1. **Compress long conversations** — older messages are summarized before the context is full, so a long conversation can go on.
 2. **Show the model's thinking** — the Thinking rows in the pane ([Asking](05-asking.md)).
 3. **Limits** — **Script run time** — how long one script may run (Fusion waits meanwhile). **Tool calls per chat** limits a conversation. Further down — when a script fails ([Fix the Skill](06-fix-the-skill.md)): **Attempts per question** (1–5, default 3), **Fix the skill automatically** (on by default), **Fix the skill steps** (1–16, default 8), **Stop a repeated thought** (2–10, default 4) and the **Fix the skill request** (folded) — **Restore the built-in text** puts it back.
 4. **Reset to defaults** puts the tab's values back; **Save** keeps them.
 
 ## About this extension
+
+![About this extension](images/about-extension.png)
 
 The product and its version, then four buttons — **User manual** (this manual), **License agreement**, **Privacy policy** (what leaves this computer and when; opens in your browser) and **Third-party notices** — the trademark notice, and the license: see [License](03-license.md).
 

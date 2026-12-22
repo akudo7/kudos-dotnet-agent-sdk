@@ -61,7 +61,7 @@ A change to the design is shown on an approval card first; each approved change 
 - **Models**: a llama.cpp server or another OpenAI-compatible server, or remote models (Anthropic, OpenAI, Google Gemini). API keys are not entered in the add-in: they are read from the environment or the OS secret store. The add-in comes without a model: add one here
 - **Instructions**: add to or replace the agent's instructions
 - **Skills**: the bundled Python skills plus your own skills, each on or off (editing a bundled skill saves your own copy)
-- **MCP**: your MCP servers (add, edit, test, on / off)
+- **MCP**: your MCP servers (add, edit, test, on / off) — the add-in is an MCP client only and comes with no server
 - **Agent**: conversation compression, showing the model's thinking, and limits — how long one script may run, tool calls per chat, attempts per question when a script fails
 - **A2A**: let another agent (for example Claude Code on another computer, through an ssh tunnel) ask this agent over A2A. Off by default and on `127.0.0.1` only; its conversations show in the pane one at a time with yours, and its scripts wait for approval there like yours (Unlimited edition)
 - **Editions**: Basic (everything with a llama.cpp server and other OpenAI-compatible servers — changing the design, images, Fix the skill, skills, bypass), Pro (+ Claude and the other vendors' models, and MCP servers) and Unlimited (+ A2A) — set by the license (the evaluation license has every feature for 14 days and also works in the other Kudos Agent products); what an edition lacks stays visible with the edition it needs
