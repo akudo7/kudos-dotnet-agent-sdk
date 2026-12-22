@@ -1,10 +1,11 @@
 # Kudos Agent — Privacy Policy
 
-**Effective date:** December 18, 2026
+**Effective date:** December 23, 2026
 
-This policy covers the Kudos Agent add-ins for Autodesk® Revit®, Autodesk® Inventor® and
-Autodesk® AutoCAD® ("the add-in") and the licensing and purchases that go with
-them. The add-in is published by Akira Kudo ("we"). Contact: akirakudo911@gmail.com.
+This policy covers the Kudos Agent add-ins for Autodesk® Revit®, Autodesk® Inventor®,
+Autodesk® AutoCAD®, Autodesk® Civil 3D®, Autodesk® Fusion® and Autodesk® Navisworks®
+("the add-in") and the licensing and purchases that go with them. The add-in is published by
+Akira Kudo ("we"). Contact: akirakudo911@gmail.com.
 
 ## 1. In short
 
@@ -25,7 +26,7 @@ automatic update checks. It does not send anything to us while you work.
 ## 3. What leaves your PC, and only where you choose
 
 3.1 AI models. The add-in works with a language model that you add on the Models tab:
-  - a model file that runs on your own PC (nothing is sent);
+  - a model file that runs on your own PC (nothing is sent; not in the Fusion add-in);
   - a llama.cpp server at an address you enter (for example on your own network);
   - an AI service that you add with your own API key (Anthropic, OpenAI or
     Google Gemini).
@@ -39,8 +40,8 @@ automatic update checks. It does not send anything to us while you work.
 
 3.2 Scripts the agent writes. The agent writes code and runs it inside the Autodesk product
   after you approve it (or automatically, if you turn on "bypass"). A script can do what
-  the product's API and .NET allow, including network access. Review the code before you
-  approve it.
+  the product's API and .NET (in Fusion: Python) allow, including network access. Review the
+  code before you approve it.
 
 3.3 MCP servers. If you add a Model Context Protocol server that is a program, the add-in
   starts it on your PC and passes it the arguments of the tool calls the agent makes. What
@@ -60,7 +61,13 @@ automatic update checks. It does not send anything to us while you work.
 
 3.5 Things you open. "User manual", "Buy a license…" and links you click open in your web browser
   (the manual is hosted on GitHub, the payment page by Stripe — section 4.2). In the AutoCAD
-  add-in, "Get…" on the About tab downloads the AutoCAD API documentation package from nuget.org.
+  and Civil 3D add-ins, "Get…" on the About tab downloads the product's API documentation packages
+  from nuget.org.
+
+3.6 Other agents (A2A). If you turn on the A2A server on the A2A tab (it is off by default), other
+  agents on your PC can ask Kudos Agent questions. It accepts connections from your PC only. The
+  answers, which can contain content from your document, go to the agent that asked. What that
+  agent does with them is governed by its own terms and privacy policy.
 
 ## 4. Licensing
 
@@ -121,8 +128,9 @@ automatic update checks. It does not send anything to us while you work.
 
 ## 5. What the add-in keeps on your PC
 
-In `%LocalAppData%\Kudos\RevitAgent\`, `InventorAgent\` or `AutoCADAgent\`: the conversation
-records with attachments and captured views (`results\`), a log file that includes your
+In `%LocalAppData%\Kudos\RevitAgent\`, `InventorAgent\`, `AutoCADAgent\`, `Civil3DAgent\`,
+`FusionAgent\` or `NavisworksAgent\`: the conversation records with attachments and captured
+views (`results\`), a log file that includes your
 requests (`addin.log`), the history of your inputs, the skills the agent learned and your
 settings (MCP server settings may contain values you entered, in plain text).
 The evaluation license, API keys and the tokens of MCP servers are kept in the Windows
@@ -144,8 +152,8 @@ any time in the same way: we then delete your registration, and an evaluation or
 to it cannot be renewed. After such a request we
 keep only what tax and accounting law requires, and delete it when that period ends.
 
-To stop data going to an AI service or a server, remove it on the Models or MCP tab
-(section 3); what it already received is handled under its own privacy policy.
+To stop data going to an AI service or a server, remove it on the Models or MCP tab, or turn off the
+A2A server (section 3); what it already received is handled under its own privacy policy.
 
 The laws of the place where you live may give you further rights, such as a complaint to your
 data protection authority.
