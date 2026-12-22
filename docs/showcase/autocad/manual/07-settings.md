@@ -59,7 +59,7 @@ A service on the internet gives you an MCP address (`https://…`). How you add 
 ![Settings › MCP › Add server with a web address](images/settings-mcp-web.png)
 
 1. Press **Add server** and set **Connection** to *A web address*.
-2. **Web address**: the MCP address from the service's documentation.
+2. **Web address**: the MCP address from the service's documentation. It starts with `https://`; `http://` is accepted only for this computer and your own network.
 3. **Headers**: what the documentation asks for, one per line. Do not type the token itself: write a name of your choice in its place, for example `Authorization: Bearer ${TICKETS_TOKEN}`. Leave **Headers** empty if the service needs none.
 4. **Token**: says whether a token is registered under that name. If not, open **Command Prompt** (or PowerShell) as yourself — not as administrator — run the command shown there, paste the token at the password prompt (nothing is shown) and press Enter.
 5. Press **Test**, then **Save**, and start a new chat.

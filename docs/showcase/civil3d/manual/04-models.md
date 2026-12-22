@@ -87,7 +87,7 @@ All the fields of a llama.cpp server:
 
 | Field | What it sets |
 |---|---|
-| **Server URL (required)** | The server's address, ending in `/v1/` — for example `http://localhost:8080/v1/`, or another computer's address |
+| **Server URL (required)** | The server's address, ending in `/v1/` — for example `http://localhost:8080/v1/`, or another computer's address. `http://` works only for this computer and your own network; any other address needs `https://` |
 | **Read from server** | Asks the server for its model, context size and reasoning levels and fills the fields below |
 | **Model (as the server names it)** | The model name the server reports (filled by **Read from server**) |
 | **Context size of the server (tokens)** | The context of one request — the server's `--ctx-size` divided by its `--parallel` (a new model starts at 1,048,576 — set the server's own, or press **Read from server**). Filled by **Read from server**; long chats are compressed to fit it |

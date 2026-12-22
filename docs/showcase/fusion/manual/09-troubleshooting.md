@@ -27,6 +27,7 @@
 | "■ The attempt's changes cannot be undone: …" | The newest step on Fusion's Undo list is not the agent's (you changed the design meanwhile), or another design is active. The question was not asked again — check the design and use Fusion's **Undo** if needed |
 | A change should be taken back | Press **Undo** in Fusion (Ctrl+Z), or ask the agent "Undo that change." ([Asking](05-asking.md#undoing-a-change)) |
 | A model change has no effect | A model change applies from the next **New chat** |
+| "http:// is allowed only for this PC and your own network. Use https:// for …" | The address of an MCP server, a model's server or a license server is on the internet and starts with `http://`, which is not encrypted. Enter its `https://` address |
 | Anything else | Report it on [GitHub Issues](https://github.com/akudo7/kudos-dotnet-agent-sdk/issues) — see [Reporting a problem](README.md#reporting-a-problem). The add-in's logs are `%LocalAppData%\Kudos\FusionAgent\addin.log` and `host.log`; your settings are in the same folder |
 
 > **Built with the SDK** — every conversation is recorded by the SDK (what the model asked, what ran, what you approved) in the session folder under `%LocalAppData%\Kudos\FusionAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).

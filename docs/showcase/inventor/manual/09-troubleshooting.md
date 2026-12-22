@@ -43,6 +43,7 @@
 | "The local model did not stop when asked …" | Without a graphics card the model may still be reading a long question: wait a few minutes and ask again — the add-in uses the model again once it stops. If the message comes back, the graphics card or its driver may have stopped: save your work and restart Inventor |
 | A change should be taken back | Press **Undo** in Inventor, or ask the agent "Undo that change." ([Asking](05-asking.md#undoing-a-change)) |
 | A model change has no effect | A model change applies from the next **New chat** |
+| "http:// is allowed only for this PC and your own network. Use https:// for …" | The address of an MCP server, a model's server or a license server is on the internet and starts with `http://`, which is not encrypted. Enter its `https://` address |
 | Anything else | Report it on [GitHub Issues](https://github.com/akudo7/kudos-dotnet-agent-sdk/issues) — see [Reporting a problem](README.md#reporting-a-problem). The add-in's log is `%LocalAppData%\Kudos\InventorAgent\addin.log`; your settings are in the same folder |
 
 > **Built with the SDK** — every conversation is recorded by the SDK (what the model asked, what ran, what you approved) in the session folder under `%LocalAppData%\Kudos\InventorAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).
