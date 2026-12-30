@@ -12,10 +12,10 @@ Kudos Agent is an AI agent inside Revit: you tell it in a chat pane what to do w
 
 | What | Download | Then |
 |---|---|---|
-| The add-in | [KudosAgent-1.0.0-Revit2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/revit-agent-v1.0.0/KudosAgent-1.0.0-Revit2027.zip) | [Installation](02-install.md) — extract it and run `Install.cmd` |
+| The add-in | early access has ended | [Installation](02-install.md) |
 | The evaluation license (14 days) | Request it by e-mail from the pane's settings — the license comes back by e-mail | [License](03-license.md) — install it in the pane's settings |
 
-The add-in is on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/revit-agent-v1.0.0) with the SHA-256 of the zip. The evaluation license is issued for one PC: the pane's settings make the request with the PC's registration code, after installing ([License](03-license.md)).
+**Early access has ended:** the Revit add-in is not available for download at the moment. The evaluation license is issued for one PC: the pane's settings make the request with the PC's registration code, after installing ([License](03-license.md)).
 
 ## Contents
 
@@ -28,6 +28,7 @@ The add-in is on the [release page](https://github.com/akudo7/kudos-dotnet-agent
 7. [Settings](07-settings.md) — instructions, skills, MCP, A2A, agent options
 8. [Editions](08-editions.md) — what Basic, Pro and Unlimited include
 9. [Troubleshooting](09-troubleshooting.md)
+10. [Test Results](10-test-results.md) — what came out of our tests, with which model, time and cost, and the messages to copy
 
 Each chapter ends with **Built with the SDK**: the part of Kudos Agent SDK the feature comes from.
 

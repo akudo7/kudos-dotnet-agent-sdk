@@ -26,6 +26,7 @@ Kudos Agent is an AI agent inside Navisworks: you tell it in a chat pane what to
 7. [Settings](07-settings.md) — instructions, skills, MCP, A2A, agent options
 8. [Editions](08-editions.md) — what Basic, Pro and Unlimited include
 9. [Troubleshooting](09-troubleshooting.md)
+10. [Test Results](10-test-results.md) — what came out of our tests, with which model, time and cost, and the messages to copy
 
 Each chapter ends with **Built with the SDK**: the part of Kudos Agent SDK the feature comes from.
 

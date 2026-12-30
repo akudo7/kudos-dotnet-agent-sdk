@@ -19,8 +19,14 @@ With the evaluation license, or before a license is installed, the evaluation ve
 | Claude, OpenAI and Gemini models | | ✓ | ✓ |
 | MCP servers | | ✓ | ✓ |
 | A2A (other agents ask this one) | | | ✓ |
+| Two models in one request (one plans, the other builds) | | | ✓ |
 
 A feature your edition does not include is greyed out or marked **Needs Pro** / **Needs Unlimited**; the agent explains it when you ask for it. If the model in use is one your edition does not include — for example, you chose Claude with a Pro license and then installed a Basic one — the next question stops before anything loads and says so; press **Use** on another model in ⚙ → **Models**.
+
+![Settings › Models with a Pro license](images/editions-pro.png)
+
+1. **A2A** is greyed out: it needs Unlimited.
+2. So is **Use for work**, which chooses the second model of [two models for one request](05-asking.md#two-models-for-one-request).
 
 ## Several editions on one PC
 

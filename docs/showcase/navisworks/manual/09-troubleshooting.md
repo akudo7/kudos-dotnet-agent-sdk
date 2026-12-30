@@ -1,6 +1,6 @@
 # 9. Troubleshooting
 
-[Manual](README.md) · Previous: [Editions](08-editions.md)
+[Manual](README.md) · Previous: [Editions](08-editions.md) · Next: [Test Results](10-test-results.md)
 
 | Problem | What to do |
 |---|---|
@@ -21,9 +21,11 @@
 | A2A does not start next to another Kudos Agent product | They use port 8765 by default — give each another **Port** ([Settings](07-settings.md#a2a)) |
 | An answer stops with "Stopped" | You pressed Stop or Esc. Questions you queued are put back in the input |
 | A tool's row shows "–" and "(no result — …)" | The question or its attempt was stopped before the tool's result came; the row says why. Nothing to fix — ask again, or ask a smaller question |
+| "Navisworks is still working on the script — if it shows a window, answer it there…" | Navisworks needs longer than usual, for example to open a large file. The agent waits for it, up to 20 minutes; this time does not count for **Time per question**. If Navisworks shows a window, answer it there. **Stop** ends the waiting, not what Navisworks is doing |
 | "Attempt 1 of 3 failed — undoing its changes…" | A script failed: the attempt is undone and the question asked again, with a rule from Fix the skill if one is found ([Fix the Skill](06-fix-the-skill.md)). Approve or reject the rule card when it comes |
 | "✗ No answer: all 3 attempts stopped at a failed script …" | Every attempt failed; the model is as before the question. Click the ✗ to fix the skill, then **Ask again** — or ask in other words ([Fix the Skill](06-fix-the-skill.md#when-there-is-no-answer)) |
-| "■ Stopped after attempt 2: the script failed the same way …", "■ Stopped: the question took more than 5 minutes" or "■ Stopped: the attempt reached 40 tool calls" | The question was stopped and the model is as before it. Ask a smaller question, or in other words |
+| "■ Stopped after attempt 2: the script failed the same way …", "■ Stopped: the question took more than 5 minutes" or "■ Stopped: the attempt reached 40 tool calls" | The question was stopped and the model is as before it. Ask a smaller question, or in other words; for the time limit, raise **Time per question** in **Settings** › **Agent** |
+| "… stays in the model — Navisworks has no Undo for opening, adding or taking out files." | A script opened or added files, and then the attempt was stopped or a script failed. The other changes were undone; the files named are still there. The agent knows it and does not add them again. To be without them, open your file again without saving |
 | "■ The attempt's changes cannot be undone: …" | The newest step on Navisworks' Undo list is not the agent's (you changed the model meanwhile), or another model is open. The question was not asked again — check the model and use Navisworks' **Undo** if needed |
 | A change should be taken back | Press **Undo** in Navisworks (Ctrl+Z), or ask the agent "Undo that change." ([Asking](05-asking.md#undoing-a-change)) |
 | A model change has no effect | A model change applies from the next **New chat** |

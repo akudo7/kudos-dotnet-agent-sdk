@@ -6,7 +6,13 @@ The agent answers only from an attempt in which no script failed. When a script 
 
 1. The attempt stops at the failed script. The status line says **Attempt 1 of 3 failed — undoing its changes…**
 2. Its changes are undone in Fusion: the design is back to the state before your question. Your own work is never undone.
-3. **Fix the skill** looks for the right way, in a separate conversation: it may run read-only test scripts (you approve each — its row says **(Fix the skill's test)**; the status line shows **Fixing the skill**). Then it shows the rule it wants to add to your skill — **Add this rule to the skill?** — for your own skill `fusion-python-learned`, with the check it ran. Rules are written in English, whatever language you ask in. **Approve** gives the rule to the next attempt; **Reject** asks **Ask again without a new rule?** (**Reject** there stops the question).
+3. **Fix the skill** looks for the right way, in a separate conversation: it may run test scripts, whose changes are always taken back (you approve each — its row says **(Fix the skill's test)**; the status line shows **Fixing the skill**). Then it shows the rule it wants to add to your skill — **Add this rule to the skill?** — for your own skill `fusion-python-learned`, with the check it ran. Rules are written in English, whatever language you ask in. **Approve** gives the rule to the next attempt; **Reject** asks **Ask again without a new rule?** (**Reject** there stops the question).
+
+   ![Fix the skill proposes a rule (shown in Revit)](../../revit/manual/images/fix-proposal.png)
+
+   1. The rule for your own skill, with the check it ran.
+   2. Your decision.
+
 4. The same question is asked again with the rule — up to **3** attempts per question.
 5. When an attempt answers without a failed script, the answer says so (**✓ Answered without failed scripts (attempt 2)**), names what was undone, and **the rule is saved** to your skill — a rule is saved only after it worked.
 
@@ -16,10 +22,14 @@ The next conversations use the saved rule, so the same mistake is not made again
 
 ## When there is no answer
 
-If every attempt stops, the pane says **✗ No answer: all 3 attempts stopped at a failed script…**, lists each attempt's error and what was undone — the design is as it was before the question. A question also stops early:
+If every attempt stops, the pane says **✗ No answer: all 3 attempts stopped at a failed script…**, lists each attempt's error and what was undone — the design is as it was before the question.
+
+![No answer: what each of the three attempts failed at, and that the model is as it was (shown in Revit)](../../revit/manual/images/no-answer.png)
+
+A question also stops early:
 
 - **■ Stopped after attempt 2: the script failed the same way …** — the same failure again and no new rule was found.
-- **■ Stopped: the question took more than 5 minutes.** — the time the cards wait for you and Fix the skill takes is not counted.
+- **■ Stopped: the question took more than 5 minutes.** — the limit is **Time per question** in **Settings** › **Agent**; the time the cards wait for you and Fix the skill takes is not counted. A plan you approved has 5 minutes for each step and 30 in all ([Asking](05-asking.md#building-something-in-several-steps)).
 - **■ Stopped: the attempt reached 40 tool calls.** — the model kept calling tools without coming to an answer. The rows of calls whose result had not come yet show **–**. Ask for less at a time, or choose a larger model.
 - **■ Stopped: … failed 3 times in a row (last error: …).** — one of the add-in's own tools (not a script) got an argument it could not use three times running, for example a category name that does not exist. Fix the skill is only for scripts; ask again with the exact name (the error suggests the closest ones).
 - **■ Not asked again: the rule was rejected and you chose to stop.**

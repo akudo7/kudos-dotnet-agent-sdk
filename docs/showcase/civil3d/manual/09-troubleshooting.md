@@ -1,6 +1,6 @@
 # 9. Troubleshooting
 
-[Manual](README.md) · Previous: [Editions](08-editions.md)
+[Manual](README.md) · Previous: [Editions](08-editions.md) · Next: [Test Results](10-test-results.md)
 
 | Problem | What to do |
 |---|---|
@@ -44,12 +44,14 @@
 | A tool's row shows "–" and "(no result — …)" | The question or its attempt was stopped before the tool's result came; the row says why. Nothing to fix — ask again, or ask a smaller question |
 | "Attempt 1 of 3 failed — undoing its changes…" | A script failed: the attempt is undone and the question asked again, with a rule from Fix the skill if one is found ([Fix the Skill](06-fix-the-skill.md)). Approve or reject the rule card when it comes |
 | "✗ No answer: all 3 attempts stopped at a failed script …" | Every attempt failed; the drawing is as before the question. Click the ✗ to fix the skill, then **Ask again** — or ask in other words ([Fix the Skill](06-fix-the-skill.md#when-there-is-no-answer)) |
-| "■ Stopped after attempt 2: the script failed the same way …", "■ Stopped: the question took more than 5 minutes" or "■ Stopped: the attempt reached 40 tool calls" | The question was stopped and the drawing is as before it. Ask a smaller question, or in other words |
+| "■ Stopped after attempt 2: the script failed the same way …", "■ Stopped: the question took more than 5 minutes" or "■ Stopped: the attempt reached 40 tool calls" | The question was stopped and the drawing is as before it. Ask a smaller question, or in other words; for the time limit, raise **Time per question** in **Settings** › **Agent** |
+| "■ The plan … was stopped at step 4 of 9: …" | What was built stays in the drawing; the message lists it and what is missing. Ask to go on from there, or press **Undo all** ([Asking](05-asking.md#building-something-in-several-steps)) |
 | "■ The attempt's changes cannot be undone: …" | The newest step on Civil 3D's Undo list is not the agent's (you changed the drawing meanwhile), or another drawing is active. The question was not asked again — check the drawing and use Civil 3D's **Undo** if needed |
 | "The model gave no output for … seconds" | Ask again; if it happens again, restart Civil 3D |
 | "The local model did not stop when asked …" | Without a graphics card the model may still be reading a long question: wait a few minutes and ask again — the add-in uses the model again once it stops. If the message comes back, the graphics card or its driver may have stopped: save your work and restart Civil 3D |
 | A change should be taken back | Press **Undo** in Civil 3D (`U`), or ask the agent "Undo that change." ([Asking](05-asking.md#undoing-a-change)) |
 | A model change has no effect | A model change applies from the next **New chat** |
+| "Font missing: …" at the top of the pane, and text shown as `????` | Windows took a font away while Civil 3D was open. The conversation goes on and copied text is correct; a script waiting for approval stays readable. Restart Civil 3D; if the message stays, install the named font again in Windows |
 | "http:// is allowed only for this PC and your own network. Use https:// for …" | The address of an MCP server, a model's server or a license server is on the internet and starts with `http://`, which is not encrypted. Enter its `https://` address |
 | Anything else | Report it on [GitHub Issues](https://github.com/akudo7/kudos-dotnet-agent-sdk/issues) — see [Reporting a problem](README.md#reporting-a-problem). The add-in's log is `%LocalAppData%\Kudos\Civil3DAgent\addin.log`; your settings are in the same folder |
 

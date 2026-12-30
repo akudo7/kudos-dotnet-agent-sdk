@@ -71,9 +71,19 @@ Licenses are bound to the PC you buy them for, so decide this first:
 
 1. On the PC that keeps the licenses, open ⚙ → **About this extension** and click **Buy a license…**. The payment page (Stripe) opens in your browser. Its address carries the registration code of this PC, so you do not copy the code yourself. If someone else pays, send them the address of the page that opened.
 2. On the payment page, choose the add-in, enter the licensee (the company or person the licenses are for) and, if the license should start later, the [start date](#choose-the-start-date). Add each edition you need, and set its quantity. One order is for one add-in: for licenses of two add-ins, order once for each.
+
+   ![The payment page before anything is added: the editions on the left, the licensee and the start date on the right](../../revit/manual/images/payment-page.png)
+
+   - 1: an edition of an add-in. "Add" puts it in the order, where you set its quantity; the arrows and "View all" show the others.
+   - 2: the licensee.
+   - 3: the start date. Leave it empty to start on the day you pay.
+   - 4: completes the order.
+
 3. Pay by credit card (Visa or Mastercard; JCB, Diners Club and Discover are not accepted).
 4. The license file (`kudos-agent.license`) comes by e-mail to the address you entered on the page: soon after the payment when the license starts that day, otherwise the day before the start date. If it does not arrive, look in your spam folder, then write to us ([Contact](README.md#contact)).
 5. On the PC you bought for, click **Install key…** and choose the file.
+
+   ![Install key… in About this extension](../../revit/manual/images/install-key.png)
 
 If no license can be made for an order — the page was opened without the registration code, say, or the start date is not a date — your card is not charged, and an e-mail tells you why. Your bank may show the amount as pending for a few days.
 
@@ -95,6 +105,11 @@ A license lasts one year from its start date: one that starts on January 1 ends 
 ### Add licenses or renew
 
 Nothing renews by itself. To add licenses or to renew, click **Buy a license…** on the same PC again. The file you then receive holds every license of that PC that is still valid, the new ones and the earlier ones, each with its own number and last day. Install it with **Install key…**: it replaces the file before.
+
+![The licenses of this PC, each with its last day](images/about-licenses.png)
+
+1. Every license of this PC, with its last day.
+2. Which edition a conversation uses ([Several editions on one PC](08-editions.md#several-editions-on-one-pc)).
 
 Keep only the newest file. Once a newer file is installed, the PC refuses the earlier ones: "This license file was replaced by a newer one. Install the newest file you received."
 
@@ -136,8 +151,18 @@ Use this for a PC without Revit, Inventor and AutoCAD. On that PC, as an adminis
 2. Open PowerShell as administrator and run the script in that folder:
    `powershell -ExecutionPolicy Bypass -File "<extracted folder>\KudosAgentAutoCAD.bundle\Contents\LicenseServer\Install-LicenseServer.ps1"`
    It installs the server in `C:\Program Files\Kudos\LicenseServer`, makes the PC's key in its TPM, registers the service (it starts with Windows), opens TCP port 47800 for domain and private networks, and shows the address of the payment page for this PC.
+
+   ![What the script shows on the server PC](../../revit/manual/images/server-install.png)
+
+   1. The address of the payment page for this PC. It carries the PC's registration code: `<code>` in the picture.
+
 3. Open that address in a browser, on any PC, and buy the licenses as in [Order](#order).
 4. Run the script again with the file you receive: add `-License "<the file>"`. It lists the licenses and shows the name the other PCs enter. A file that is refused (for example one issued for another PC) installs nothing: the script says why and leaves the PC as it was.
+
+   ![What the script shows with the license file](../../revit/manual/images/server-licenses.png)
+
+   1. The licenses of this server: how many of each edition, and their last day.
+   2. What the other PCs enter as their license server.
 
 To add licenses — another product, more of the same, or a renewal — run the script without `-License` to see the address again and buy (one order per product: for two products, order twice). Then run it with `-License` and the newest file you received: it holds every license of this PC that is still valid, the earlier ones too, and replaces the file before. You never install two files side by side, and a file older than the installed one is refused.
 
@@ -146,6 +171,11 @@ The server's log is `C:\ProgramData\Kudos\LicenseServer\server.log`. To remove t
 ### On the other PCs
 
 In ⚙ → **About this extension** → **License server**, type the name of the PC that lends (`server01`, or `server01:47800`) and click **Apply**. The name is kept for your Windows user and used by Kudos Agent for Revit, Inventor and AutoCAD alike; **From** then shows "your organization's license server (server01)". An administrator can set it for every user of a PC instead, in `%ProgramData%\Kudos\license-server.json` — a text file with `{"address": "server01"}`; a value typed in the field replaces it for that user. Clear the field and click **Apply** to stop using that PC's licenses.
+
+![The name of the PC that lends, typed under License server](../../revit/manual/images/license-server.png)
+
+1. The name of the PC that lends the licenses.
+2. **Apply** keeps it.
 
 A PC that uses the licenses of another PC takes no license file: **Install key…** there says the license is installed on that PC.
 

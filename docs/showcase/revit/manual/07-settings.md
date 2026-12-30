@@ -21,6 +21,8 @@ Open the settings with the gear in the pane's header. Changes apply from the nex
 2. Turn a skill on or off.
 3. **Edit** — editing a built-in skill saves your own copy; the built-in one comes back when you delete yours.
 
+The built-in skills are `revit-csharp` (how to write C# for the Revit API) and `revit-build` (how to build levels, walls, floors, roofs, windows and columns; the agent reads it only when it builds).
+
 **Restore built-in skills** puts every built-in skill back as shipped and turns them on — it asks first; your own skills are kept. The rules Fix the skill saved are in your own skill `revit-csharp-learned` (it shows how many); **/clear-learned-skill** in the pane clears them (a copy is kept).
 
 ## MCP
@@ -38,12 +40,18 @@ Kudos Agent is an MCP **client** only: it does not come with an MCP server, does
 1. **MCP version** — *Auto* for most servers ([Which MCP version does a server use?](#which-mcp-version-does-a-server-use)).
 2. **Test** tries the values before you save them.
 
+The switch on a server's card — **Start this server in new chats** — is on at first. Turn it off to keep a server in the list without starting it.
+
 ### Which MCP version does a server use?
 
 You do not need to know it: *Auto* works for almost every server, and the other fields are the same for every version. To find out — also for another company's server:
 
 1. Add the server as its documentation says, leave **MCP version** on *Auto* and press **Test**. The result names the version in use, for example "MCP 2025-11-25".
 2. To check that it supports the newest version, choose *2026-07-28* and press **Test** again: it connects, or says why not. (With *Auto*, a server that takes more than 5 seconds to answer can end up on an earlier version.)
+
+   ![A server that does not support the chosen MCP version](images/settings-mcp-version.png)
+
+   This server supports only 2025-11-25: press **Edit** and set **MCP version** back to *Auto*.
 
 Before you install a server:
 
@@ -108,20 +116,52 @@ With an Unlimited license (or the evaluation license), **A2A** lets another agen
 2. **Port** — where it listens.
 3. **Connecting** — how another agent connects: on this computer, or from another one through the ssh tunnel shown there.
 
-Conversations from another agent show in the pane, one at a time with yours, and their approvals come to you. A question from another agent runs like your own: a failed script is undone, the skill is fixed (you approve the rule) and the question is asked again ([Fix the Skill](06-fix-the-skill.md)). The other agent gets one reply — the answer, or why there is none, so it can ask in other words.
+Conversations from another agent show in the pane, and their approvals come to you. A question that comes while the agent works is answered beside the work, like a message of your own; what reads or changes the model waits until the work has ended ([Asking](05-asking.md#asking-while-the-agent-works)). A question from another agent runs like your own: a failed script is undone, the skill is fixed (you approve the rule) and the question is asked again ([Fix the Skill](06-fix-the-skill.md)). The other agent gets one reply — the answer, or why there is none, so it can ask in other words.
 
 ## Agent
 
 ![Settings › Agent](images/settings-agent.png)
 
+![Settings › Agent, further down (shown in AutoCAD)](../../autocad/manual/images/settings-limits.png)
+
 1. **Compress long conversations** — older messages are summarized before the context is full, so a long conversation can go on.
 2. **Show the model's thinking** — the Thinking rows in the pane ([Asking](05-asking.md)).
 3. **Send API descriptions to vendors' models** (off by default): when the agent looks up the API, a local model or a llama.cpp server gets the descriptions of Autodesk's API documentation; Claude and the other vendors' models get the API's names and types only. The descriptions come from `RevitAPI.xml`, which is installed with Revit next to `RevitAPI.dll` — the add-in does not include it. Sending Autodesk's documentation text to a model — a local model, a llama.cpp server, or a vendor's service with this switch on — is your responsibility: check that the documentation's license allows it before you turn this on.
-4. **Limits** — tool calls per chat and how long a script may run. Scroll down for the rest — when a script fails ([Fix the Skill](06-fix-the-skill.md)): **Attempts per question** (1–5, default 3): a failed script stops the attempt and undoes it, then the question is asked again. **Fix the skill automatically** (on by default): a rule is looked for before the next attempt; off = the next attempt starts at once (the ✗ still fixes). **Fix the skill steps** (1–16, default 8): the API lookups and test scripts the fix may run. **Stop a repeated thought** (2–10, default 4): a model call that keeps coming back to the same line is stopped and the question asked again. **Fix the skill request** (folded) is the text the fix starts from — **Restore the built-in text** puts it back.
+4. **Limits** — tool calls per chat and how long a script may run. **Time per question** (5–60 minutes, default 5), **Time per plan step** (5–60, default 5) and **Time per plan** (30–240, default 30) — how long the agent may work before it is stopped; give a model on your own computer more. Scroll down for the rest — when a script fails ([Fix the Skill](06-fix-the-skill.md)): **Attempts per question** (1–5, default 3): a failed script stops the attempt and undoes it, then the question is asked again. **Fix the skill automatically** (on by default): a rule is looked for before the next attempt; off = the next attempt starts at once (the ✗ still fixes). **Fix the skill steps** (1–16, default 8): the API lookups and test scripts the fix may run. **Stop a repeated thought** (2–10, default 4): a model call that keeps coming back to the same line is stopped and the question asked again. **Fix the skill request** (folded) is the text the fix starts from — **Restore the built-in text** puts it back.
 5. **Save**.
+
+### When a long conversation is compressed
+
+The defaults fit most work. The box above the fields shows what they mean for the model in use.
+
+![Settings › Agent: the fields for compressing a conversation](images/settings-compression.png)
+
+| Field | What it sets |
+|---|---|
+| **Compress at (%)** | How full the context may get, after the reserved tokens (default 70) |
+| **Keep recent messages** | How many of the latest messages stay as they are (default 6; a tool call and its result count too). `/compact` keeps the last question instead |
+| **Who compresses** (Advanced) | **Agent decides + automatic** (default): the agent may also compress when a task is done. **Automatic only**: only at the point above |
+| **Reserved tokens** (Advanced) | Room for the instructions, the tools and the answer. Empty = a quarter of the context, at most 45,000 |
+| **Kept messages budget** (Advanced) | Kept messages longer than this are shortened (default 20,000 tokens; 0 = no budget) |
+| **Tokens per image** (Advanced) | How much one image counts in the conversation. Empty = the model's own value, else 1,500 |
+
+### Limits for answers and attached files
+
+| Field | What it sets |
+|---|---|
+| **Retry an answer that was cut off** | On (default): an answer that reached **Max tokens per answer** is written again once. Off: it is shown as it is |
+| **Tool call size (KB)** (Advanced) | The most one tool call may send, for example a script (default 64) |
+| **Largest file (MB)** | The size one attached file may have (default 20); a larger one is not sent |
+| **Files per message** | How many files one question may have (default 8); more are not sent |
 
 ## About this extension
 
+![About this extension with a license](images/about-evaluation.png)
+
 The product and its versions, then four buttons — **User manual**, **License agreement**, **Privacy policy** (what leaves this computer and when; opens in your browser) and **Third-party notices** — and the license: see [License](03-license.md).
+
+1. The edition and the owner of the license, as in the pane's header.
+2. The last day of the license and the days left.
+3. The edition; what it includes is listed below it.
 
 > **Built with the SDK** — the instructions are the SDK session's instructions; skills, MCP servers, A2A, compression and limits are SDK configuration (`kudos-agent.json` keys) that the add-in edits for you. See [Configuration](../../../CONFIGURATION.md), [Skills guide](../../../SKILLS-GUIDE.md), [Tools — MCP integration](../../../TOOLS.md#mcp-integration), [A2A](../../../A2A.md).

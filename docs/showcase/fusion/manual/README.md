@@ -23,11 +23,12 @@ Windows only for now: the add-in is for Autodesk Fusion on Windows. A version fo
 2. [Installation](02-install.md) — requirements, first start, opening the pane
 3. [License](03-license.md) — the evaluation license, commercial licenses and the About screen
 4. [Models](04-models.md) — a llama.cpp server (and how to install one) or a vendor's model
-5. [Asking](05-asking.md) — questions, approvals, tables, undo, attachments, past questions, commands
+5. [Asking](05-asking.md) — questions, approvals, tables, results of simulation studies, undo, attachments, past questions, commands
 6. [Fix the Skill](06-fix-the-skill.md) — a failed script: the attempt undone, a rule learned, the question asked again
 7. [Settings](07-settings.md) — instructions, skills, MCP, A2A, agent options
 8. [Editions](08-editions.md) — what Basic, Pro and Unlimited include
 9. [Troubleshooting](09-troubleshooting.md)
+10. [Test Results](10-test-results.md) — what came out of our tests, with which model, time and cost, and the messages to copy
 
 Each chapter ends with **Built with the SDK**: the part of Kudos Agent SDK the feature comes from.
 

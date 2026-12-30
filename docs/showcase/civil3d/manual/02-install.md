@@ -2,7 +2,7 @@
 
 [Manual](README.md) · Previous: [Overview](01-overview.md) · Next: [License](03-license.md)
 
-**Coming soon:** the Civil 3D add-in is not available for download yet. Its download and the evaluation license open when its release is published. The installation steps — requirements, `Install.cmd` — are in [INSTALL.md](../INSTALL.md). For a local model on the GPU, also install the **NVIDIA CUDA Toolkit 13** ([how](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — the add-in does not include NVIDIA's CUDA libraries. After installing:
+**Coming soon:** the Civil 3D add-in is not available for download yet. The installation steps — requirements, `Install.cmd` — are in [INSTALL.md](../INSTALL.md). For a local model on the GPU, also install the **NVIDIA CUDA Toolkit 13** ([how](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — the add-in does not include NVIDIA's CUDA libraries. After installing:
 
 1. Start Civil 3D 2027 (the Imperial or the Metric shortcut — the add-in is the same in both) and open a drawing. The **Add-ins** tab has the **Coding Agent** panel.
 2. Open the pane with **Add-ins → Coding Agent → kudos** — or type **`KUDOSAGENT`**. Civil 3D loads the add-in at this first click, not at start-up. If Civil 3D asks whether to load `Kudos.Civil3D.Addin.dll`, choose **Always Load** (the add-in is not code-signed yet).

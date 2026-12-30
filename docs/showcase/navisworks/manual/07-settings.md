@@ -20,7 +20,7 @@ Open the settings with the gear in the pane's header. The tabs are **Instruction
 2. Turn a skill on or off.
 3. **New skill** — write your own procedure or rules: a **Name** (for example `item-report`), a **Description** that tells the agent when to read it, and the steps.
 
-**/clear-learned-skill** in the pane clears the rules Fix the skill saved (a copy is kept).
+**Restore built-in skills** puts every built-in skill back as shipped and turns them on — it asks first; your own skills are kept. **/clear-learned-skill** in the pane clears the rules Fix the skill saved (a copy is kept).
 
 ## MCP
 
@@ -34,12 +34,18 @@ In the editor, leave **MCP version** on *Auto* for most servers; **Test** there 
 
 ![Settings › MCP › Add server](images/settings-mcp-edit.png)
 
+The box on a server's card — **Start this server in new chats** — is on at first. Turn it off to keep a server in the list without starting it.
+
 ### Which MCP version does a server use?
 
 You do not need to know it: *Auto* works for almost every server, and the other fields are the same for every version. To find out — also for another company's server:
 
 1. Add the server as its documentation says, leave **MCP version** on *Auto* and press **Test**. The result names the version in use, for example "MCP 2025-11-25".
 2. To check that it supports the newest version, choose *2026-07-28* and press **Test** again: it connects, or says why not. (With *Auto*, a server that takes more than 5 seconds to answer can end up on an earlier version.)
+
+   ![A server that does not support the chosen MCP version](../../fusion/manual/images/settings-mcp-version.png)
+
+   This server supports only 2025-11-25: press **Edit** and set **MCP version** back to *Auto*.
 
 Before you install a server:
 
@@ -104,17 +110,43 @@ With an Unlimited license (or the evaluation license), **A2A** lets another agen
 2. **Port** — where it listens. Kudos Agent for Revit, Inventor, AutoCAD, Civil 3D, Fusion and Navisworks use the same default port: if more than one serves A2A on one computer, give each another port.
 3. **Connecting** — how another agent connects: on this computer, or from another one through the ssh tunnel shown there.
 
-Conversations from another agent show in the pane, one at a time with yours — the question is marked **A2A Client request** — and their approvals come to you. A question from another agent runs like your own: a failed script is undone, the skill is fixed (you approve the rule) and the question is asked again ([Fix the Skill](06-fix-the-skill.md)). The other agent gets one reply — the answer, or why there is none, so it can ask in other words.
+Conversations from another agent show in the pane — the question is marked **A2A Client request** — and their approvals come to you. A question that comes while the agent works is answered beside the work, like a message of your own; what reads or changes the model waits until the work has ended ([Asking](05-asking.md#asking-while-the-agent-works)). A question from another agent runs like your own: a failed script is undone, the skill is fixed (you approve the rule) and the question is asked again ([Fix the Skill](06-fix-the-skill.md)). The other agent gets one reply — the answer, or why there is none, so it can ask in other words.
 
 ## Agent
 
-![Settings › Agent](images/settings-agent.png)
+![Settings › Agent, the upper part](images/settings-agent.png)
+
+![Settings › Agent, further down](images/settings-limits.png)
 
 1. **Compress long conversations** — older messages are summarized before the context is full, so a long conversation can go on.
 2. **Show the model's thinking** — the Thinking rows in the pane ([Asking](05-asking.md)).
 3. **Send API descriptions to vendors' models** (off by default): when the agent looks up Navisworks' API (`nw_api_lookup`), a local model or a llama.cpp server gets the descriptions of the API documentation that Navisworks installs; Claude and the other vendors' models get the API's names and types only. Before turning it on, check that the documentation's license allows sending its text to that service. From the next new chat.
-4. **Limits** — **Script run time** — how long one script may run (Navisworks waits meanwhile). **Tool calls per chat** limits a conversation. Further down — when a script fails ([Fix the Skill](06-fix-the-skill.md)): **Attempts per question** (1–5, default 3), **Fix the skill automatically** (on by default), **Fix the skill steps** (1–16, default 8), **Stop a repeated thought** (2–10, default 4) and the **Fix the skill request** (folded) — **Restore the built-in text** puts it back.
+4. **Limits** — **Script run time** — how long one script may run (Navisworks waits meanwhile). **Tool calls per chat** limits a conversation. **Time per question** (5–60 minutes, default 5), **Time per plan step** (5–60, default 5) and **Time per plan** (30–240, default 30) — how long the agent may work before it is stopped; give a model on your own computer more. Further down — when a script fails ([Fix the Skill](06-fix-the-skill.md)): **Attempts per question** (1–5, default 3), **Fix the skill automatically** (on by default), **Fix the skill steps** (1–16, default 8), **Stop a repeated thought** (2–10, default 4) and the **Fix the skill request** (folded) — **Restore the built-in text** puts it back.
 5. **Reset to defaults** puts the tab's values back; **Save** keeps them.
+
+### When a long conversation is compressed
+
+The defaults fit most work. The box above the fields shows what they mean for the model in use.
+
+![Settings › Agent: the fields for compressing a conversation](images/settings-compression.png)
+
+| Field | What it sets |
+|---|---|
+| **Compress at (%)** | How full the context may get, after the reserved tokens (default 70) |
+| **Keep recent messages** | How many of the latest messages stay as they are (default 6; a tool call and its result count too). `/compact` keeps the last question instead |
+| **Who compresses** (Advanced) | **Agent decides + automatic** (default): the agent may also compress when a task is done. **Automatic only**: only at the point above |
+| **Reserved tokens** (Advanced) | Room for the instructions, the tools and the answer. Empty = a quarter of the context, at most 45,000 |
+| **Kept messages budget** (Advanced) | Kept messages longer than this are shortened (default 20,000 tokens; 0 = no budget) |
+| **Tokens per image** (Advanced) | How much one image counts in the conversation. Empty = the model's own value, else 1,500 |
+
+### Limits for answers and attached files
+
+| Field | What it sets |
+|---|---|
+| **Retry an answer that was cut off** | On (default): an answer that reached **Max tokens per answer** is written again once. Off: it is shown as it is |
+| **Tool call size (KB)** (Advanced) | The most one tool call may send, for example a script (default 64) |
+| **Largest file (MB)** | The size one attached file may have (default 20); a larger one is not sent |
+| **Files per message** | How many files one question may have (default 8); more are not sent |
 
 ## About this extension
 

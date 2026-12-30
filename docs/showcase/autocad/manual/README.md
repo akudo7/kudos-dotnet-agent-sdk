@@ -4,7 +4,7 @@ Version 1.0.0 · Autodesk AutoCAD 2027 · [Built with Kudos Agent SDK](../BUILT-
 
 Kudos Agent is an AI agent inside AutoCAD: you tell it in a chat pane what to do with the open drawing, the agent writes AutoCAD .NET API C# code, runs it after you approve it, and reports the result — often with a table.
 
-[![AutoCAD with the Kudos Agent palette: a drawing and the agent's answer as a table](images/autocad-window.png)](https://www.youtube.com/watch?v=JokgPIHajRs)
+[![A two-storey house that the agent built in 3D on its floor plan, in AutoCAD with the Kudos Agent palette](images/autocad-window.png)](https://www.youtube.com/watch?v=JokgPIHajRs)
 
 **Demo video (YouTube):** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent over A2A; a local LLM writes C# code, runs it inside the host application, and the table comes back. The video shows Kudos Agent for Revit: the AutoCAD add-in has the same pane and the same A2A ([A2A in Settings](07-settings.md)).
 
@@ -12,10 +12,10 @@ Kudos Agent is an AI agent inside AutoCAD: you tell it in a chat pane what to do
 
 | What | Download | Then |
 |---|---|---|
-| The add-in | [KudosAgent-1.0.0-AutoCAD2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/autocad-agent-v1.0.0/KudosAgent-1.0.0-AutoCAD2027.zip) | [Installation](02-install.md) — extract it, run `Install.cmd`, start AutoCAD |
+| The add-in | early access has ended | [Installation](02-install.md) |
 | The evaluation license (14 days) | Request it by e-mail from the pane's settings — the license comes back by e-mail | [License](03-license.md) — install it in the pane's settings |
 
-The add-in is on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/autocad-agent-v1.0.0) with the SHA-256 of the zip. The evaluation license is issued for one PC: the pane's settings make the request with the PC's registration code, after installing ([License](03-license.md)). The key also works for Kudos Agent for Revit and for Inventor.
+**Early access has ended:** the AutoCAD add-in is not available for download at the moment. The evaluation license is issued for one PC: the pane's settings make the request with the PC's registration code, after installing ([License](03-license.md)). The key also works for Kudos Agent for Revit and for Inventor.
 
 ## Contents
 
@@ -28,6 +28,7 @@ The add-in is on the [release page](https://github.com/akudo7/kudos-dotnet-agent
 7. [Settings](07-settings.md) — instructions, skills, MCP, A2A, agent options
 8. [Editions](08-editions.md) — what Basic, Pro and Unlimited include
 9. [Troubleshooting](09-troubleshooting.md)
+10. [Test Results](10-test-results.md) — what came out of our tests, with which model, time and cost, and the messages to copy
 
 Each chapter ends with **Built with the SDK**: the part of Kudos Agent SDK the feature comes from.
 

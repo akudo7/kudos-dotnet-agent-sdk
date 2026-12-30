@@ -7,24 +7,27 @@ Kudos Agent adds a **Coding Agent** panel to AutoCAD's **Add-ins** tab and a **K
 ![The Add-ins tab with the Coding Agent panel](images/ribbon-addins.png)
 
 1. The **Add-ins** tab.
-2. The **kudos** button in the **Coding Agent** panel opens the palette. The command **`KUDOSAGENT`** does the same.
+2. The **kudos** button in the **Coding Agent** panel opens the palette. The command **`KUDOSAGENT`** does the same. **F1** with the pointer on the button opens a help page that leads to this manual.
 
-![AutoCAD with the Kudos Agent palette](images/autocad-window.png)
+![A two-storey house that the agent built in 3D on its floor plan, in AutoCAD with the Kudos Agent palette](images/autocad-window.png)
 
-1. The **Kudos Agent** palette — you ask here.
-2. The button that opens it.
+1. What the agent built: a two-storey house as 3D solids, on the floor plan it was made from. Here it has just changed the colors of the roof and the walls. The drawing and the request for the house are in [Test Results](10-test-results.md#p2-house-two-storeys).
+2. The **Kudos Agent** palette — you ask here, and the agent answers here.
+3. The button that opens it.
 
 ## The pane
 
 In the evaluation version, the pane first shows an advertisement in each AutoCAD session; close it after 5 seconds to use the pane (see [Editions](08-editions.md)).
 
-![The pane after a first answer](images/pane-overview.png)
+![The pane next to the house: a request to change its colors, and the script that waits for approval](images/pane-modeling.png)
 
-1. A tool the agent used — click a row to see what it sent and what came back.
-2. The answer, here as a table.
-3. Type your question. **Enter** sends it, **Shift+Enter** starts a new line, **↑** in an empty input lists your past questions, **/** starts a command.
-4. The model in use. Left of it: whether scripts need your approval (**Ask before running**).
-5. How much of the model's context the conversation uses.
+1. Your question.
+2. The agent's work: each row is a tool it used — click a row to see what it sent and what came back.
+3. A script that changes the drawing waits here for your decision: **Approve** runs it, **Reject** does not.
+4. Type your question here. **Enter** sends it, **Shift+Enter** starts a new line, **↑** in an empty input lists your past questions, **/** starts a command.
+5. Whether scripts need your approval (**Ask before running**), the model in use, and how much of the model's context the conversation uses.
+
+The answer comes below the work, often with tables, as in the first picture. **Copy** copies it; when a table was listed, the button beside **Copy** saves every row ([Asking](05-asking.md#saving-every-row-of-a-table)).
 
 The header shows the edition of your license and its owner (a warning appears there when the license is close to its last day), **New chat** and the settings (⚙).
 
@@ -32,9 +35,17 @@ The header shows the edition of your license and its owner (a warning appears th
 
 - Reads the active drawing with read-only AutoCAD tools (the drawing's file, units and layouts, its layers with their entities, entities by kind, layer or block, and one entity's properties).
 - Looks up the AutoCAD .NET API before writing code — with Autodesk's descriptions once you get the API reference ([Installation](02-install.md#the-autocad-net-api-reference)).
-- Writes C# and runs it inside AutoCAD *only after you approve it*. Code that changes the drawing runs in one transaction — one step of AutoCAD's **Undo** — and is rolled back on an error; runaway scripts are stopped.
+- Writes C# and runs it inside AutoCAD. An approval card shows you the full code first, and the drawing changes *only after you approve* ([Asking](05-asking.md#approving-a-script)). Code that changes the drawing runs in one transaction — one step of AutoCAD's **Undo** — and is rolled back on an error; runaway scripts are stopped. After a failed script, the next one may be tried out before its card; the trial is always taken back.
 - Inserts a block with a dedicated tool (after your approval), and undoes its own changes when you ask.
+- Builds larger things step by step from one plan that you approve — for example a floor plan into 3D solids ([Asking](05-asking.md#from-a-2d-floor-plan-to-a-3d-model)). Its steps then run without a card each; a step that changes or deletes what was in the drawing before, or that reaches outside AutoCAD, still asks.
 - Answers only from an attempt in which no script failed: a failed script's changes are undone, the skill is fixed and the question asked again ([Fix the Skill](06-fix-the-skill.md)).
-- Answers in the pane, with tables you can copy to Excel.
+- Answers in the pane, with tables you can copy to Excel or save with every row ([Asking](05-asking.md#saving-every-row-of-a-table)).
+
+Before a larger piece of work the agent shows its plan ([Asking](05-asking.md#building-something-in-several-steps)):
+
+![The card of a plan: a two-storey house, from slabs to roof](images/plan-card.png)
+
+1. The steps, with their sizes and what the agent assumed.
+2. **Approve** covers the steps of the plan; **Reject** changes nothing.
 
 > **Built with the SDK** — the pane is the add-in's own WPF window inside an AutoCAD palette; the conversation behind it is a `CodingAgentSession` from Kudos Agent SDK, and every row is an event of its stream. See [Built with Kudos Agent SDK](../BUILT-WITH-SDK.md).

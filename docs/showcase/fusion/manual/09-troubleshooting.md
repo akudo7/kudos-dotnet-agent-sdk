@@ -1,6 +1,6 @@
 # 9. Troubleshooting
 
-[Manual](README.md) · Previous: [Editions](08-editions.md)
+[Manual](README.md) · Previous: [Editions](08-editions.md) · Next: [Test Results](10-test-results.md)
 
 | Problem | What to do |
 |---|---|
@@ -18,12 +18,16 @@
 | "The model's provider declined this question: …" | The vendor's safety check stopped the answer, so there is none. Ask in other words, or choose another model ([Models](04-models.md)) |
 | "… cannot see images — choose a model with image input" when attaching an image | The model in use is text-only. Start the llama.cpp server with an image projector (`--mmproj`) and turn on **Image input** ([Models](04-models.md)). PDFs work with any model |
 | Dropping a file on the pane does nothing | Fusion does not pass dropped files to the pane: use the 📎 button ([Asking](05-asking.md#attaching-images-and-pdfs)) |
+| The agent finds no report of a simulation study | Save it as in [Asking](05-asking.md#the-results-of-a-simulation-study), or write in which folder it is. The report has to be of the design that is open |
+| The agent says the report's table of results is empty | It was saved without **Show Min** and **Show Max**. Tick both in Fusion's **Report** window and save it again ([Asking](05-asking.md#the-results-of-a-simulation-study)) |
 | A2A does not start next to another Kudos Agent product | They use port 8765 by default — give each another **Port** ([Settings](07-settings.md#a2a)) |
 | An answer stops with "Stopped" | You pressed Stop or Esc. Questions you queued are put back in the input |
 | A tool's row shows "–" and "(no result — …)" | The question or its attempt was stopped before the tool's result came; the row says why. Nothing to fix — ask again, or ask a smaller question |
+| "Fusion is still working on the script — if it shows a window, answer it there…" | Fusion needs longer than usual, for example to import a large file. The agent waits for it, up to 20 minutes; this time does not count for **Time per question**. If Fusion shows a window, answer it there. While Fusion is busy, the pane may stand still too |
 | "Attempt 1 of 3 failed — undoing its changes…" | A script failed: the attempt is undone and the question asked again, with a rule from Fix the skill if one is found ([Fix the Skill](06-fix-the-skill.md)). Approve or reject the rule card when it comes |
 | "✗ No answer: all 3 attempts stopped at a failed script …" | Every attempt failed; the design is as before the question. Click the ✗ to fix the skill, then **Ask again** — or ask in other words ([Fix the Skill](06-fix-the-skill.md#when-there-is-no-answer)) |
-| "■ Stopped after attempt 2: the script failed the same way …", "■ Stopped: the question took more than 5 minutes" or "■ Stopped: the attempt reached 40 tool calls" | The question was stopped and the design is as before it. Ask a smaller question, or in other words |
+| "■ Stopped after attempt 2: the script failed the same way …", "■ Stopped: the question took more than 5 minutes" or "■ Stopped: the attempt reached 40 tool calls" | The question was stopped and the design is as before it. Ask a smaller question, or in other words; for the time limit, raise **Time per question** in **Settings** › **Agent** |
+| "■ The plan … was stopped at step 4 of 9: …" | What was built stays in the design; the message lists it and what is missing. Ask to go on from there, or press **Undo all** ([Asking](05-asking.md#building-something-in-several-steps)) |
 | "■ The attempt's changes cannot be undone: …" | The newest step on Fusion's Undo list is not the agent's (you changed the design meanwhile), or another design is active. The question was not asked again — check the design and use Fusion's **Undo** if needed |
 | A change should be taken back | Press **Undo** in Fusion (Ctrl+Z), or ask the agent "Undo that change." ([Asking](05-asking.md#undoing-a-change)) |
 | A model change has no effect | A model change applies from the next **New chat** |
