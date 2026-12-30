@@ -47,7 +47,7 @@ NVIDIA also publishes the cuBLAS library alone. Download the newest `libcublas-w
 
 ## 2. Download
 
-**Early access has ended:** the add-in is not available for download at the moment.
+**Early access has ended.** The release version is coming soon.
 
 ## 3. Install
 

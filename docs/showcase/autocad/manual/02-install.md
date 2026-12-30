@@ -2,7 +2,7 @@
 
 [Manual](README.md) · Previous: [Overview](01-overview.md) · Next: [License](03-license.md)
 
-**Early access has ended:** the AutoCAD add-in is not available for download at the moment. The installation steps — requirements, `Install.cmd` — are in [INSTALL.md](../INSTALL.md). For a local model on the GPU, also install the **NVIDIA CUDA Toolkit 13** ([how](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — the add-in does not include NVIDIA's CUDA libraries. After installing:
+**Early access has ended.** The release version is coming soon. The installation steps — requirements, `Install.cmd` — are in [INSTALL.md](../INSTALL.md). For a local model on the GPU, also install the **NVIDIA CUDA Toolkit 13** ([how](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — the add-in does not include NVIDIA's CUDA libraries. After installing:
 
 1. Start AutoCAD 2027 and open a drawing. The **Add-ins** tab has the **Coding Agent** panel.
 2. Open the pane with **Add-ins → Coding Agent → kudos** — or type **`KUDOSAGENT`**. AutoCAD loads the add-in at this first click, not at start-up. If AutoCAD asks whether to load `Kudos.AutoCAD.Addin.dll`, choose **Always Load** (the add-in is not code-signed yet).

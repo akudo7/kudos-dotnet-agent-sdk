@@ -6,10 +6,10 @@ An application built on Kudos Agent SDK: an AI agent add-in that runs **inside A
 
 | What | Download | Then |
 |---|---|---|
-| The add-in | early access has ended | [Installation](INSTALL.md) |
+| The add-in | coming soon | [Installation](INSTALL.md) |
 | The evaluation license (14 days) | Click **Request by e-mail** in **⚙ Settings → About this extension** and send the message that opens — the license comes back by e-mail | [License](manual/03-license.md) — install it with **Install key…** in the same tab |
 
-**Early access has ended:** the add-in is not available for download at the moment. The evaluation license includes every feature for 14 days, works only on the PC you registered, and also works for Kudos Agent for Autodesk® Revit® and Inventor®.
+**Early access has ended.** The release version is coming soon. The evaluation license includes every feature for 14 days, works only on the PC you registered, and also works for Kudos Agent for Autodesk® Revit® and Inventor®.
 
 You need Windows 11, AutoCAD 2027 and a model: a local one on an NVIDIA GPU, a llama.cpp server or a model vendor's API key ([what you need](INSTALL.md#1-what-you-need)).
 

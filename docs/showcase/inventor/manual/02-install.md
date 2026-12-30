@@ -2,7 +2,7 @@
 
 [Manual](README.md) · Previous: [Overview](01-overview.md) · Next: [License](03-license.md)
 
-**Early access has ended:** the Inventor add-in is not available for download at the moment. The installation steps — requirements, `Install.cmd` — are in [INSTALL.md](../INSTALL.md). For a local model on the GPU, also install the **NVIDIA CUDA Toolkit 13** ([how](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — the add-in does not include NVIDIA's CUDA libraries. After installing:
+**Early access has ended.** The release version is coming soon. The installation steps — requirements, `Install.cmd` — are in [INSTALL.md](../INSTALL.md). For a local model on the GPU, also install the **NVIDIA CUDA Toolkit 13** ([how](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — the add-in does not include NVIDIA's CUDA libraries. After installing:
 
 ## Unblock the add-in (once)
 

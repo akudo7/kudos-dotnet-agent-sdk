@@ -12,10 +12,10 @@ Kudos Agent is an AI agent inside AutoCAD: you tell it in a chat pane what to do
 
 | What | Download | Then |
 |---|---|---|
-| The add-in | early access has ended | [Installation](02-install.md) |
+| The add-in | coming soon | [Installation](02-install.md) |
 | The evaluation license (14 days) | Request it by e-mail from the pane's settings — the license comes back by e-mail | [License](03-license.md) — install it in the pane's settings |
 
-**Early access has ended:** the AutoCAD add-in is not available for download at the moment. The evaluation license is issued for one PC: the pane's settings make the request with the PC's registration code, after installing ([License](03-license.md)). The key also works for Kudos Agent for Revit and for Inventor.
+**Early access has ended.** The release version is coming soon. The evaluation license is issued for one PC: the pane's settings make the request with the PC's registration code, after installing ([License](03-license.md)). The key also works for Kudos Agent for Revit and for Inventor.
 
 ## Contents
 
