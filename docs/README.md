@@ -67,11 +67,12 @@ The core use case: an instruction goes in, the agent writes and runs a script, a
 Applications built on the SDK — what each does, how it is built with the SDK, its user manual.
 
 - **[Kudos Agent for Revit](showcase/revit/README.md)** — an AI coding agent inside Autodesk Revit, built on this SDK
-- **[Kudos Agent for Inventor](showcase/inventor/README.md)** — the same agent inside Autodesk Inventor 2027 (evaluation download), sharing its pane and settings with the Revit add-in
-- **[Kudos Agent for AutoCAD](showcase/autocad/README.md)** — the same agent inside Autodesk AutoCAD 2027 (evaluation download): it reads the open drawing and writes AutoCAD .NET API code
+- **[Kudos Agent for Inventor](showcase/inventor/README.md)** — the same agent inside Autodesk Inventor 2027, sharing its pane and settings with the Revit add-in
+- **[Kudos Agent for AutoCAD](showcase/autocad/README.md)** — the same agent inside Autodesk AutoCAD 2027: it reads the open drawing and writes AutoCAD .NET API code
 - **[Kudos Agent for Civil 3D](showcase/civil3d/README.md)** — the same agent inside Autodesk Civil 3D 2027 (coming soon): it reads alignments, surfaces and profiles and writes Civil 3D .NET API code
 - **[Kudos Agent for Fusion](showcase/fusion/README.md)** — the same agent inside Autodesk Fusion on Windows (coming soon): it reads the open design and writes Python against Fusion's API, with the model in a llama.cpp server
 - **[Kudos Agent for Navisworks](showcase/navisworks/README.md)** — the same agent inside Autodesk Navisworks Manage and Simulate 2027 (coming soon): it reads the open model — its items, properties, selection sets and clashes — and writes Navisworks .NET API code
+- **[Kudos Agent for 3ds Max](showcase/3dsmax/manual/README.md)** — the same agent inside Autodesk 3ds Max 2027 (coming soon), with skills made for AEC work: buildings from floor plans, models from Revit and pictures of buildings, in C#, MAXScript or Python
 - [Privacy policy of the add-ins](showcase/common/PRIVACY.md) — what leaves the PC, and what is received for licensing and purchases
 - [Commerce disclosure of the add-ins (特定商取引法に基づく表記)](showcase/common/COMMERCE-DISCLOSURE.md) — the seller, prices, payment, delivery and refunds
 

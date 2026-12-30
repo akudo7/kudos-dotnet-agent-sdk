@@ -6,11 +6,11 @@
 
 **Demo video (YouTube):** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent inside Revit over A2A; a local LLM writes Revit API C# code, runs it inside Revit, and the table comes back ([details](docs/showcase/revit/README.md))
 
-**Showcase — Kudos Agent for Autodesk® Revit®:** [overview](docs/showcase/revit/README.md) · [user manual](docs/showcase/revit/manual/README.md) · [installing for evaluation](docs/showcase/revit/INSTALL.md) · [built with the SDK](docs/showcase/revit/BUILT-WITH-SDK.md)
+**Showcase — Kudos Agent for Autodesk® Revit®:** [overview](docs/showcase/revit/README.md) · [user manual](docs/showcase/revit/manual/README.md) · [installation](docs/showcase/revit/INSTALL.md) · [built with the SDK](docs/showcase/revit/BUILT-WITH-SDK.md)
 
-**Showcase — Kudos Agent for Autodesk® Inventor®:** [overview](docs/showcase/inventor/README.md) · [user manual](docs/showcase/inventor/manual/README.md) · [installing for evaluation](docs/showcase/inventor/INSTALL.md) · [built with the SDK](docs/showcase/inventor/BUILT-WITH-SDK.md)
+**Showcase — Kudos Agent for Autodesk® Inventor®:** [overview](docs/showcase/inventor/README.md) · [user manual](docs/showcase/inventor/manual/README.md) · [installation](docs/showcase/inventor/INSTALL.md) · [built with the SDK](docs/showcase/inventor/BUILT-WITH-SDK.md)
 
-**Showcase — Kudos Agent for Autodesk® AutoCAD®:** [overview](docs/showcase/autocad/README.md) · [user manual](docs/showcase/autocad/manual/README.md) · [installing for evaluation](docs/showcase/autocad/INSTALL.md) · [built with the SDK](docs/showcase/autocad/BUILT-WITH-SDK.md)
+**Showcase — Kudos Agent for Autodesk® AutoCAD®:** [overview](docs/showcase/autocad/README.md) · [user manual](docs/showcase/autocad/manual/README.md) · [installation](docs/showcase/autocad/INSTALL.md) · [built with the SDK](docs/showcase/autocad/BUILT-WITH-SDK.md)
 
 **Buying the add-ins:** [prices and how to buy](docs/showcase/revit/manual/03-license.md#buy-a-license) · [commerce disclosure (特定商取引法に基づく表記)](docs/showcase/common/COMMERCE-DISCLOSURE.md) · [privacy policy](docs/showcase/common/PRIVACY.md)
 
@@ -133,33 +133,33 @@ See [docs/QUICK-START.md](docs/QUICK-START.md) for the complete example, [sample
 
 An application built on the SDK: an AI agent add-in **inside Autodesk Revit 2027**. A local LLM writes Revit API C# code, the user approves it, and the answer comes back as a table.
 
-[![Kudos Agent for Revit: the chat pane docked in Revit 2027 next to the model](docs/showcase/revit/manual/images/revit-window.png)](docs/showcase/revit/README.md)
+[![Kudos Agent for Revit: the chat pane docked in Revit 2027 next to a house that the agent built from its floor plan](docs/showcase/revit/manual/images/revit-window.png)](docs/showcase/revit/README.md)
 
 - **[Overview](docs/showcase/revit/README.md)** — what the add-in does: the chat pane, approvals, Fix the skill, settings, editions
-- **[User manual](docs/showcase/revit/manual/README.md)** — nine chapters with screenshots, from installation to troubleshooting
-- **[Installing for evaluation](docs/showcase/revit/INSTALL.md)** — requirements, install, the evaluation License Key, choosing a model
+- **[User manual](docs/showcase/revit/manual/README.md)** — ten chapters with screenshots, from installation to troubleshooting
+- **[Installation](docs/showcase/revit/INSTALL.md)** — requirements, install, the evaluation License Key, choosing a model
 - **[Built with Kudos Agent SDK](docs/showcase/revit/BUILT-WITH-SDK.md)** — each feature you see in Revit mapped to the SDK part behind it
 
 ### Kudos Agent for Autodesk® Inventor®
 
 The same agent **inside Autodesk Inventor 2027**, sharing its pane and settings with the Revit add-in: it reads the open part, assembly or drawing, writes Inventor API C# code, the user approves it, and each change is one step of Inventor's Undo.
 
-[![Kudos Agent for Inventor: the chat pane docked in Inventor 2027 next to an assembly, with an answer as a table](docs/showcase/inventor/manual/images/inventor-window.png)](docs/showcase/inventor/README.md)
+[![Kudos Agent for Inventor: the chat pane docked in Inventor 2027 next to a gear reducer housing that the agent built from its drawing](docs/showcase/inventor/manual/images/inventor-window.png)](docs/showcase/inventor/README.md)
 
-- **[Overview](docs/showcase/inventor/README.md)** — what the add-in does, the download, the chat pane, settings, editions
-- **[User manual](docs/showcase/inventor/manual/README.md)** — nine chapters with 27 screenshots, from installation to troubleshooting
-- **[Installing for evaluation](docs/showcase/inventor/INSTALL.md)** — requirements, install, unblocking the add-in once, the evaluation License Key, choosing a model
+- **[Overview](docs/showcase/inventor/README.md)** — what the add-in does, the chat pane, settings, editions
+- **[User manual](docs/showcase/inventor/manual/README.md)** — ten chapters with screenshots, from installation to troubleshooting
+- **[Installation](docs/showcase/inventor/INSTALL.md)** — requirements, install, unblocking the add-in once, the evaluation License Key, choosing a model
 - **[Built with Kudos Agent SDK](docs/showcase/inventor/BUILT-WITH-SDK.md)** — each feature you see in Inventor mapped to the SDK part behind it
 
 ### Kudos Agent for Autodesk® AutoCAD®
 
 The same agent **inside Autodesk AutoCAD 2027**, sharing its pane and settings with the Revit and Inventor add-ins: it reads the open drawing, writes AutoCAD .NET API C# code, the user approves it, and each change is one step of AutoCAD's Undo.
 
-[![Kudos Agent for AutoCAD: the chat pane docked in AutoCAD 2027 next to a drawing, with an answer as a table](docs/showcase/autocad/manual/images/autocad-window.png)](docs/showcase/autocad/README.md)
+[![Kudos Agent for AutoCAD: the chat pane docked in AutoCAD 2027 next to a house that the agent built in 3D on its floor plan](docs/showcase/autocad/manual/images/autocad-window.png)](docs/showcase/autocad/README.md)
 
-- **[Overview](docs/showcase/autocad/README.md)** — what the add-in does, the download, the chat pane, settings, editions
-- **[User manual](docs/showcase/autocad/manual/README.md)** — nine chapters with 28 screenshots, from installation to troubleshooting
-- **[Installing for evaluation](docs/showcase/autocad/INSTALL.md)** — requirements, install, the evaluation License Key, the AutoCAD .NET API reference, choosing a model
+- **[Overview](docs/showcase/autocad/README.md)** — what the add-in does, the chat pane, settings, editions
+- **[User manual](docs/showcase/autocad/manual/README.md)** — ten chapters with screenshots, from installation to troubleshooting
+- **[Installation](docs/showcase/autocad/INSTALL.md)** — requirements, install, the evaluation License Key, the AutoCAD .NET API reference, choosing a model
 - **[Built with Kudos Agent SDK](docs/showcase/autocad/BUILT-WITH-SDK.md)** — each feature you see in AutoCAD mapped to the SDK part behind it
 
 ---
