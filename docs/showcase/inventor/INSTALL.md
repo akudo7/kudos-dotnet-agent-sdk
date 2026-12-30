@@ -47,9 +47,7 @@ NVIDIA also publishes the cuBLAS library alone. Download the newest `libcublas-w
 
 ## 2. Download
 
-From the [release page of Kudos Agent for Inventor 1.0.0](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/inventor-agent-v1.0.0) (the Releases page also lists the Revit versions), download:
-
-- `KudosAgent-1.0.0-Inventor2027.zip` — the add-in
+**Early access has ended:** the add-in is not available for download at the moment.
 
 ## 3. Install
 

@@ -6,10 +6,10 @@ An application built on Kudos Agent SDK: an AI agent add-in that runs **inside A
 
 | What | Download | Then |
 |---|---|---|
-| The add-in | [KudosAgent-1.0.0-Inventor2027.zip](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/download/inventor-agent-v1.0.0/KudosAgent-1.0.0-Inventor2027.zip) | [Installing for evaluation](INSTALL.md) — extract it, run `Install.cmd`, start Inventor 2027 and unblock the add-in once in **Tools → Add-Ins** |
+| The add-in | early access has ended | [Installing for evaluation](INSTALL.md) |
 | The evaluation license (14 days) | Click **Request by e-mail** in **⚙ Settings → About this extension** and send the message that opens — the license comes back by e-mail | [License](manual/03-license.md) — install it with **Install key…** in the same tab |
 
-The add-in is on the [release page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases/tag/inventor-agent-v1.0.0) with the SHA-256 of the zip. The evaluation license includes every feature for 14 days, works only on the PC you registered, and also works for Kudos Agent for Autodesk® Revit® and AutoCAD®.
+**Early access has ended:** the add-in is not available for download at the moment. The evaluation license includes every feature for 14 days, works only on the PC you registered, and also works for Kudos Agent for Autodesk® Revit® and AutoCAD®.
 
 You need Windows 11, Inventor 2027 and a model: a local one on an NVIDIA GPU, a llama.cpp server or a model vendor's API key ([what you need](INSTALL.md#1-what-you-need)).
 

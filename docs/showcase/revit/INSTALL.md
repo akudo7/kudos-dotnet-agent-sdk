@@ -47,9 +47,7 @@ NVIDIA also publishes the cuBLAS library alone. Download the newest `libcublas-w
 
 ## 2. Download
 
-From the [Releases page](https://github.com/akudo7/kudos-dotnet-agent-sdk/releases) of the latest version, download:
-
-- `KudosAgent-1.0.0-Revit2027.zip` — the add-in
+**Early access has ended:** the add-in is not available for download at the moment.
 
 ## 3. Install
 
