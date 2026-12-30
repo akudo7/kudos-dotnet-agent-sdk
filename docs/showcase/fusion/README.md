@@ -1,6 +1,6 @@
-# Kudos Agent for Autodesk® Fusion® (Evaluation)
+# Kudos Agent for Autodesk® Fusion®
 
-An application built on Kudos Agent SDK: an AI agent add-in that works **inside Autodesk Fusion on Windows**. This page describes the add-in; it will be available for evaluation.
+An application built on Kudos Agent SDK: an AI agent add-in that works **inside Autodesk Fusion on Windows**. This page describes the add-in.
 
 **Windows only for now:** the add-in is for Autodesk Fusion on Windows. A version for Fusion on the Mac is under consideration.
 
@@ -8,7 +8,7 @@ An application built on Kudos Agent SDK: an AI agent add-in that works **inside 
 
 | What | Download | Then |
 |---|---|---|
-| The add-in | coming soon | [Installing for evaluation](INSTALL.md) |
+| The add-in | coming soon | [Installation](INSTALL.md) |
 | The evaluation license (14 days) | Click **Request by e-mail** in **⚙ Settings → About this extension** and send the message that opens — the license comes back by e-mail | [License](manual/03-license.md) — install it with **Install key…** in the same tab |
 
 **Coming soon:** the Fusion add-in is not available for download yet. The evaluation license includes every feature for 14 days, works only on the PC you registered, and also works for Kudos Agent for Autodesk® Revit®, Inventor®, AutoCAD® and Civil 3D®.
@@ -17,7 +17,7 @@ You need Windows 10 or 11, Autodesk Fusion and a model: a llama.cpp server on th
 
 ## Documentation
 
-- [User manual](manual/README.md) (with screenshots) · [Installing for evaluation](INSTALL.md) · [Built with Kudos Agent SDK](BUILT-WITH-SDK.md) — which SDK part is behind each feature
+- [User manual](manual/README.md) (with screenshots) · [Installation](INSTALL.md) · [Built with Kudos Agent SDK](BUILT-WITH-SDK.md) — which SDK part is behind each feature
 - **Demo video:** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent over A2A (shown with Kudos Agent for Autodesk® Revit® — the Fusion add-in has the same pane and A2A)
 
 ---

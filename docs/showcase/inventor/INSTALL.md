@@ -1,4 +1,4 @@
-# Installing Kudos Agent for Autodesk® Inventor® (Evaluation)
+# Installing Kudos Agent for Autodesk® Inventor®
 
 Kudos Agent is an AI agent that runs inside **Autodesk Inventor 2027**: it reads the open part, assembly or drawing, writes Inventor API C# code, runs it after you approve it, and reports the result. This page takes you from the download to the first answer.
 

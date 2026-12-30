@@ -1,12 +1,12 @@
-# Kudos Agent for Autodesk® Inventor® (Evaluation)
+# Kudos Agent for Autodesk® Inventor®
 
-An application built on Kudos Agent SDK: an AI agent add-in that runs **inside Autodesk Inventor 2027**. This page describes the add-in; it is available for evaluation.
+An application built on Kudos Agent SDK: an AI agent add-in that runs **inside Autodesk Inventor 2027**. This page describes the add-in.
 
 ## Download
 
 | What | Download | Then |
 |---|---|---|
-| The add-in | early access has ended | [Installing for evaluation](INSTALL.md) |
+| The add-in | early access has ended | [Installation](INSTALL.md) |
 | The evaluation license (14 days) | Click **Request by e-mail** in **⚙ Settings → About this extension** and send the message that opens — the license comes back by e-mail | [License](manual/03-license.md) — install it with **Install key…** in the same tab |
 
 **Early access has ended:** the add-in is not available for download at the moment. The evaluation license includes every feature for 14 days, works only on the PC you registered, and also works for Kudos Agent for Autodesk® Revit® and AutoCAD®.
@@ -15,7 +15,7 @@ You need Windows 11, Inventor 2027 and a model: a local one on an NVIDIA GPU, a 
 
 ## Documentation
 
-- [User manual](manual/README.md) (with screenshots) · [Installing for evaluation](INSTALL.md) · [Built with Kudos Agent SDK](BUILT-WITH-SDK.md) — which SDK part is behind each feature
+- [User manual](manual/README.md) (with screenshots) · [Installation](INSTALL.md) · [Built with Kudos Agent SDK](BUILT-WITH-SDK.md) — which SDK part is behind each feature
 - **Demo video:** https://www.youtube.com/watch?v=JokgPIHajRs — Claude Code on another computer asks the agent over A2A (shown with Kudos Agent for Autodesk® Revit® — the Inventor add-in has the same pane and A2A)
 
 ---

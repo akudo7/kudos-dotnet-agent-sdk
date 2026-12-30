@@ -1,4 +1,4 @@
-# Installing Kudos Agent for Autodesk® AutoCAD® (Evaluation)
+# Installing Kudos Agent for Autodesk® AutoCAD®
 
 Kudos Agent is an AI agent that runs inside **Autodesk AutoCAD 2027**: it reads the open drawing, writes AutoCAD .NET API C# code, runs it after you approve it, and reports the result. This page takes you from the download to the first answer.
 

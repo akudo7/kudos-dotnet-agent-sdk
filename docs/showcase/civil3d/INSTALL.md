@@ -1,4 +1,4 @@
-# Installing Kudos Agent for Autodesk® Civil 3D® (Evaluation)
+# Installing Kudos Agent for Autodesk® Civil 3D®
 
 Kudos Agent is an AI agent that runs inside **Autodesk Civil 3D 2027**: it reads the open drawing, writes Civil 3D and AutoCAD .NET API C# code, runs it after you approve it, and reports the result. This page takes you from the download to the first answer.
 

@@ -1,4 +1,4 @@
-# Installing Kudos Agent for Autodesk® Fusion® (Evaluation)
+# Installing Kudos Agent for Autodesk® Fusion®
 
 Kudos Agent is an AI agent that works inside **Autodesk Fusion on Windows**: it reads the open design, writes Python against Fusion's API, runs it after you approve it, and reports the result. This page takes you from the download to the first answer.
 
