@@ -55,4 +55,4 @@ Before a larger piece of work the agent shows its plan ([Asking](05-asking.md#bu
 
 ![The card of a plan: a picture of a room, with what the agent assumed](images/plan-card.png)
 
-> **Built with the SDK** — the pane is an HTML page in a docked window of 3ds Max; the conversation behind it is a `CodingAgentSession` from Kudos Agent SDK in 3ds Max's own process, and every row is an event of its stream.
+> **Built with the SDK** — the pane is an HTML page in a docked window of 3ds Max; the conversation behind it is a `CodingAgentSession` from Kudos Agent SDK in 3ds Max's own process, and every row is an event of its stream. See [Built with Kudos Agent SDK](../BUILT-WITH-SDK.md).

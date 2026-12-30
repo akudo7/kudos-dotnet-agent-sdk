@@ -1,6 +1,6 @@
 # Kudos Agent for Autodesk® 3ds Max® — User Manual
 
-Version 1.0.0 · Autodesk 3ds Max 2027 · Windows
+Version 1.0.0 · Autodesk 3ds Max 2027 · Windows · [Built with Kudos Agent SDK](../BUILT-WITH-SDK.md)
 
 Kudos Agent is an AI agent inside 3ds Max: you tell it in a chat pane what to do with the open scene, the agent writes a script (C#, MAXScript or Python), runs it after you approve it, and reports the result — often with a table. Its bundled skills are made for AEC — architecture, engineering and construction ([what that covers](01-overview.md#made-for-aec)).
 

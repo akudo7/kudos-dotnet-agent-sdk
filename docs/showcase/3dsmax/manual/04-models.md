@@ -18,7 +18,7 @@ There are three kinds of models:
 
 ## A. A local model
 
-The example in this chapter, [Qwen4 35B-A3B](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS) (IQ4_XS — two files, about 32 GB, Apache-2.0), needs two NVIDIA GPUs with 24 GB of memory each and the NVIDIA CUDA Toolkit 13 ([installing it](../../navisworks/INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — without the toolkit the model runs on the CPU and the model's line in the list says "runs on the CPU"; a small model also runs on the CPU (set **Run on** to **CPU**). It loads with the first question, which therefore takes longer: about two minutes on our test PC.
+The example in this chapter, [Qwen4 35B-A3B](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS) (IQ4_XS — two files, about 32 GB, Apache-2.0), needs two NVIDIA GPUs with 24 GB of memory each and the NVIDIA CUDA Toolkit 13 ([installing it](../INSTALL.md#local-models-on-the-gpu-install-the-nvidia-cuda-toolkit-13)) — without the toolkit the model runs on the CPU and the model's line in the list says "runs on the CPU"; a small model also runs on the CPU (set **Run on** to **CPU**). It loads with the first question, which therefore takes longer: about two minutes on our test PC.
 
 A new model starts at a 1,048,576-token **Context size** — Qwen4's own — with **KV cache type** q4_0 (under **Advanced**): so Qwen4 35B-A3B fits two 24 GB GPUs. A larger context needs more GPU memory; with the f16 cache (**Default**) a 1,048,576-token context does not fit. For a smaller model, or one on the CPU, set a smaller **Context size** — at most the model's own — before you save it.
 
