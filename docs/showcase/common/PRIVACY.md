@@ -1,10 +1,10 @@
 # Kudos Agent — Privacy Policy
 
-**Effective date:** December 23, 2026
+**Effective date:** December 30, 2026
 
 This policy covers the Kudos Agent add-ins for Autodesk® Revit®, Autodesk® Inventor®,
-Autodesk® AutoCAD®, Autodesk® Civil 3D®, Autodesk® Fusion® and Autodesk® Navisworks®
-("the add-in") and the licensing and purchases that go with them. The add-in is published by
+Autodesk® AutoCAD®, Autodesk® Civil 3D®, Autodesk® Fusion®, Autodesk® Navisworks® and
+Autodesk® 3ds Max® ("the add-in") and the licensing and purchases that go with them. The add-in is published by
 Akira Kudo ("we"). Contact: akirakudo911@gmail.com.
 
 ## 1. In short
@@ -35,11 +35,15 @@ automatic update checks. It does not send anything to us while you work.
   the results of the tools — which include data the agent read from the open drawing,
   model or document — and images you attach or views the agent captures. These services
   process the data under their own terms and privacy policies, which you accept with them.
+  If you send a request with "Two models" on, the add-in sends these to both models: the one
+  in use, which plans and helps, and the one you marked with "Use for work".
   When you refresh the list of models on the Models tab, the add-in asks the service you chose
   for its list and sends it your API key. Until you add a model, no model is contacted.
 
 3.2 Scripts the agent writes. The agent writes code and runs it inside the Autodesk product
-  after you approve it (or automatically, if you turn on "bypass"). A script can do what
+  after you approve it (or automatically, if you turn on "bypass"). When you approve a plan of
+  several steps, its steps run without asking again, except a step that changes what was in the
+  document before the plan or whose code uses files or the network. A script can do what
   the product's API and .NET (in Fusion: Python) allow, including network access. Review the
   code before you approve it.
 
@@ -129,7 +133,7 @@ automatic update checks. It does not send anything to us while you work.
 ## 5. What the add-in keeps on your PC
 
 In `%LocalAppData%\Kudos\RevitAgent\`, `InventorAgent\`, `AutoCADAgent\`, `Civil3DAgent\`,
-`FusionAgent\` or `NavisworksAgent\`: the conversation records with attachments and captured
+`FusionAgent\`, `NavisworksAgent\` or `3dsMaxAgent\`: the conversation records with attachments and captured
 views (`results\`), a log file that includes your
 requests (`addin.log`), the history of your inputs, the skills the agent learned and your
 settings (MCP server settings may contain values you entered, in plain text).
