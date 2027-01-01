@@ -46,6 +46,7 @@ Before a larger piece of work the agent shows its plan ([Asking](05-asking.md#pr
 ![The card of a plan: a file for a review: two models and eight viewpoints](images/plan-card.png)
 
 1. The steps, with their sizes and what the agent assumed.
-2. **Approve** covers the steps of the plan; **Reject** changes nothing.
+2. A place to write what should be different: the agent writes the plan again.
+3. **Approve** covers the steps of the plan; **Reject** changes nothing.
 
 > **Built with the SDK** — the pane is an HTML page in a Navisworks docking window; the conversation behind it is a `CodingAgentSession` from Kudos Agent SDK in the add-in's own .NET process, and every row is an event of its stream. See [Built with Kudos Agent SDK](../BUILT-WITH-SDK.md).

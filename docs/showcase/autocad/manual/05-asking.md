@@ -56,6 +56,23 @@ Select objects in the drawing, then ask about them: "What is the total length of
 1. The selected object in the drawing.
 2. The answer: which object it is, and its size.
 
+## When the agent asks you
+
+A short request leaves things open. A size, a type or a place that has a usual value does not stop the agent: it takes a usual one and marks it "(assumed)". When it is open **what** to build, and a wrong guess would mean doing it again, the agent asks first, on a card with up to four questions.
+
+The card, here in Revit, after the request "We need somewhere to keep our bicycles at the office. Please model it.":
+
+![The card with the agent's questions about a bicycle shelter, here in Revit](../../revit/manual/images/question-card.png)
+
+1. Choose an answer to each question. The first one is what the agent recommends.
+2. Or write your own under **Other**, in any language. It can have several lines: Enter starts a new one.
+3. Press **Continue**. For what you left open, the agent takes the answer it recommends and marks it "(assumed)". **You decide** does that for every question.
+
+- The card comes in bypass mode, too: it asks what you want, not whether something may run.
+- The time the card waits for you is not counted. Your answers stand in the chat, and they hold when the agent has to start again.
+- When another agent asks over [A2A](07-settings.md#a2a), no card shows: it gets the questions back as the answer and answers them in its next message of the same conversation.
+- How often the agent may ask during one request: **Settings** › **Agent** › **Limits** › **Questions per request**. Empty = no limit; 0 = it never asks and goes on with usual values.
+
 ## Building something in several steps
 
 For work that takes several changes — a floor plan made 3D, a row of desks — the agent first shows a plan: **Build this in AutoCAD?** with every step, the numbers and the sizes, and what it assumed.
@@ -63,9 +80,22 @@ For work that takes several changes — a floor plan made 3D, a row of desks —
 ![The card of a plan: a two-storey house, from slabs to roof](images/plan-card.png)
 
 1. The steps, with their sizes and what the agent assumed. Scroll to see all of them.
-2. Your decision.
+2. What should be different, when you want to change the plan.
+3. Your decision.
 
-- **Approve** covers all steps of the plan: they run one after the other without a card each. **Reject** builds nothing; say what you want changed.
+To change the plan, write what should be different under **Change something**. **Approve** then becomes **Send changes**. Here, in Revit, the roof of a clinic was to be lower:
+
+```text
+The underside of the roof should be at 3000 mm, not 3300 mm.
+```
+
+![A change written on the card of a plan, here in Revit: a lower roof](../../revit/manual/images/plan-change.png)
+
+1. What should be different. Write all changes at once: every new plan costs time and tokens.
+2. **Send changes**. The agent writes the whole plan again, and nothing runs until you approve it. In the new plan of this clinic, the walls and the columns were lower, too; the doors and windows stayed as they were.
+
+- **Approve** covers all steps of the plan: they run one after the other without a card each. **Reject** builds nothing.
+- With [two models for one request](#two-models-for-one-request) the card has no field for a change: press **Reject** and ask again.
 - A step that changes or deletes what was in your drawing before, or that reaches outside AutoCAD (files, network), still asks.
 - When a step fails, only that step is written again. The steps before it stay. To correct a step, the agent may take back its own steps of the plan without another card; it never takes back your work that way.
 - While the plan runs, the view moves only when the model has outgrown it, so that everything built is in sight. Between those moments it stays where you put it.
@@ -222,7 +252,7 @@ One file may have up to 20 MB, and one question up to 8 files; you can change bo
 
 ## Bypass mode
 
-For a session you trust, bypass mode grants every approval without asking. It is shown in a warning colour; **Shift+Tab** or the mode button under the input turns it on and off.
+For a session you trust, bypass mode grants every approval without asking. It is shown in a warning colour; **Shift+Tab** or the mode button under the input turns it on and off. Only the agent's own questions still wait for you ([When the agent asks you](#when-the-agent-asks-you)).
 
 ![Bypass mode on](images/bypass-mode.png)
 

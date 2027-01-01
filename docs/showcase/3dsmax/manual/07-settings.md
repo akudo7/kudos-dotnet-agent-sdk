@@ -123,13 +123,15 @@ Conversations from another agent show in the pane — the question is marked **A
 
 ![Settings › Agent, the upper part](images/settings-agent.png)
 
-![Settings › Agent, further down](images/settings-limits.png)
+![Settings › Agent, further down: the API documentation](images/settings-api.png)
+
+![Settings › Agent, further down: the limits](images/settings-limits.png)
 
 1. **Script language** — what the agent writes its scripts in: C# (the default), MAXScript or Python. Choose the one you can read, or want to keep. Each language has its own bundled skill and its own learned rules. The choice applies from the next new chat; a conversation keeps its language.
 2. **Compress long conversations** — older messages are summarized before the context is full, so a long conversation can go on.
 3. **Show the model's thinking** — the Thinking rows in the pane ([Asking](05-asking.md#seeing-how-the-agent-thinks)).
 4. **Send API descriptions to vendors' models** (off by default): when the agent looks up 3ds Max's API (`max_api_lookup`, for C#), a local model or a llama.cpp server gets the descriptions of the installed API documentation; Claude and the other vendors' models get the API's names and types only. Before turning it on, check that the documentation's license allows sending its text to that service. From the next new chat.
-5. **Limits** — **Script run time** — how long one script may run (30 seconds at first; 3ds Max waits meanwhile). Rendering a picture has its own limit of 30 minutes. **Tool calls per chat** limits a conversation. **Time per question** (5–60 minutes, default 5), **Time per plan step** (5–60, default 5) and **Time per plan** (30–240, default 30) — how long the agent may work before it is stopped; give a model on your own computer more. Further down — when a script fails ([Fix the Skill](06-fix-the-skill.md)): **Attempts per question** (1–5, default 3), **Fix the skill automatically** (on by default), **Fix the skill steps** (1–16, default 8), **Stop a repeated thought** (2–10, default 4) and the **Fix the skill request** (folded) — **Restore the built-in text** puts it back.
+5. **Limits** — **Script run time** — how long one script may run (30 seconds at first; 3ds Max waits meanwhile). Rendering a picture has its own limit of 30 minutes. **Tool calls per chat** limits a conversation. **Time per question** (5–60 minutes, default 5), **Time per plan step** (5–60, default 5) and **Time per plan** (30–240, default 30) — how long the agent may work before it is stopped; give a model on your own computer more. **Questions per request** — how often the agent may ask you something before it goes on (empty = no limit, 0 = never; [When the agent asks you](05-asking.md#when-the-agent-asks-you)). Further down — when a script fails ([Fix the Skill](06-fix-the-skill.md)): **Attempts per question** (1–5, default 3), **Fix the skill automatically** (on by default), **Fix the skill steps** (1–16, default 8), **Stop a repeated thought** (2–10, default 4) and the **Fix the skill request** (folded) — **Restore the built-in text** puts it back.
 6. **Reset to defaults** puts the tab's values back; **Save** keeps them.
 
 ### When a long conversation is compressed
