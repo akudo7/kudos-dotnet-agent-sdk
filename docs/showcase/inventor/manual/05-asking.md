@@ -108,7 +108,7 @@ The underside of the roof should be at 3000 mm, not 3300 mm.
 
 The agent can read the drawing of a machine part and build it as a solid with parameters: turned and milled parts, castings with bosses and ribs, holes from any side. From an assembly drawing with its part drawings it makes the parts and puts them in their places.
 
-We recommend Claude Opus 5.6 for this work ([Models](04-models.md#c-claude-or-another-vendors-model)); it needs a Pro or Unlimited license, or the evaluation license. In our tests it built all three test drawings, and the local model Qwen4 35B-A3B got none of them right. The [test results](10-test-results.md) show each drawing and what came out, with the time, the cost and the messages to copy.
+We recommend Claude Opus 5.6 for this work ([Models](04-models.md#c-claude-or-another-vendors-model)); it needs a Pro or Unlimited license, or the evaluation license. In our tests it built every part and assembly we asked for, and the local model Qwen4 35B-A3B got none of the three we gave it right. The [test results](10-test-results.md) show each drawing and what came out, with the time, the cost and the messages to copy.
 
 ![A gear reducer housing in the window of Inventor with the pane of Kudos Agent; below it the drawing that was given, and the part from above and from below](images/test-k1-housing.png)
 

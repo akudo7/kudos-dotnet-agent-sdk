@@ -128,7 +128,7 @@ Good to know:
 
 A model that comes from Revit brings Autodesk Materials, which can render grey in Arnold. Ask "Convert the materials of this model so that they render." The agent turns them into Physical Materials with the same names, pictures and real sizes; the shape of the model stays as it is. It asks first, because it changes objects that were there before.
 
-![From an answer: the materials the agent converted and changed for a picture of a room](images/answer-table.png)
+![A request for a picture of a room, and from the answer the materials that the agent converted and changed](images/answer-table.png)
 
 For new surfaces it has building materials in real size, such as brick, wood, concrete or grass — or give it a picture of your own and its size in metres.
 
@@ -138,7 +138,7 @@ Ask for a picture and say what matters: from outside or of a room, the time of d
 
 The agent sets the sun and sky (or your own photo as background), the ground, lamps and exposure, places a level camera at eye height, renders a small test picture, looks at it, corrects, and then renders the full size with Arnold. You need a model that takes images for this ([Models](04-models.md)).
 
-![Arnold's window with a test picture of Snowdon Towers shortly after sunset, 49 seconds at 960 x 540](images/rendered-picture.png)
+![A request for a picture of Snowdon Towers shortly after sunset in the pane, and in front of it Arnold's window with the agent's test picture, 49 seconds at 960 x 540](images/rendered-picture.png)
 
 The [test results](10-test-results.md#v1-picture-from-outside-by-day) show three more pictures, with the messages to copy.
 

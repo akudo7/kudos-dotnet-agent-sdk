@@ -4,7 +4,7 @@
 
 Every conversation needs a license. Until one is installed, the pane's header says **No valid license**, and the gear (⚙) opens the settings, where you install the license.
 
-![The pane without a license](images/license-none.png)
+![The header of the pane without a license](images/license-none.png)
 
 There are two kinds:
 

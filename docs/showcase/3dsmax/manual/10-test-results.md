@@ -19,6 +19,7 @@ We gave Kudos Agent for 3ds Max three floor plans (DXF) and asked for a 3D model
 - The pictures passed with both models, but passing means only what the program can measure. We also showed the three pictures of Opus 5.6 to an AI agent that did not know how they were made: none of them passes for a photograph. The weakest points are the ground and floor surfaces and the missing surroundings. Qwen4's pictures were not judged.
 - With Opus 5.6, only V1 passed at the first run. V2 first stopped at a limit on tool calls. The first run of V3 we stopped ourselves to correct the add-in. Both passed with the corrected add-in.
 - We ran the three pictures once more with Qwen4 on another development build: V1 and V3 passed again, V2 did not, because the camera was tilted up by 6 degrees.
+- Reference data measured with large drawings, without a language model: [Reference: drawing size and processing time](#reference-drawing-size-and-processing-time).
 - Each task ran only once to three times, so this is not a success rate: the same message can end differently the next time. Always check the result before you use it.
 
 ## How we tested
@@ -190,4 +191,44 @@ choose.
 
 ![Picture from outside at dusk: the picture that Qwen4 35B-A3B rendered](images/test-v3-dusk-qwen4.png)
 
-> **Built with the SDK** — the SDK recorded every run of this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\3dsMaxAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).
+## Reference: drawing size and processing time
+
+This section is reference material. It gives processing times and memory use, measured with drawings of three sizes. The figures apply to the conditions below and are not guaranteed values.
+
+### Conditions
+
+| Item | Condition |
+|---|---|
+| Method | The add-in's tools were run directly, without a language model. Every two seconds it was recorded whether 3ds Max answered. |
+| Operations | The plans of a drawing were built as one storey with a floor and compared with the drawing. Boxes were then added until the scene was large. Everything was undone. |
+| Date | January 2, 2027. This is the repeat of a test of December 31, 2026, after the add-in was made faster. |
+| Software | Development build of the add-in |
+| Environment | Virtual machine with 10 processor cores and 24 GB of memory |
+| Scope | The add-in and 3ds Max together. The times also depend on the speed of the PC and on the content of the drawing. |
+
+### Results
+
+|  | Small | Medium | Large |
+|---|---|---|---|
+| Drawing | old wooden house with four plans, elevations and sections | one floor of a residential building | all seven plans of that building side by side, 28 MB |
+| Reading the plan | 3.1 s<br>97 walls, 75 doors and windows, 8 columns | 2.0 s<br>149 walls, 52 doors and windows, 12 columns | 30.2 s<br>879 walls, 253 doors and windows, 59 columns |
+| Building walls and floor | 0.5 s<br>181 objects, as drawn | 0.4 s<br>214 objects, as drawn | 2.3 s<br>1,192 objects, as drawn |
+| Adding boxes in one script | 0.3 s for 100 | 1.0 s for 1,600 | 5.5 s for 5,000 |
+| Saving a table of every object | 281 rows | 1,814 rows | 6,192 rows |
+| Longest time without an answer from 3ds Max | 9.1 s | 8.1 s | 12.8 s |
+| Most memory used | 3.4 GB | 3.3 GB | 4.0 GB |
+| Changes left by a script that ran out of time | none | none | none |
+| After the undo | no object left | no object left | no object left |
+
+### Notes
+
+- 3ds Max did not crash. The drawing files were unchanged.
+- "As drawn" means that every wall, door, window and column that the add-in read is in its place. What it could not read for certain, it reports in the answer.
+- Large drawings and many objects: 3ds Max does not answer while a script reads a very large drawing or adds thousands of objects. This took 12 seconds for the large drawing and 4 seconds for 5,000 boxes. Several steps are recommended for such work.
+
+### Sources
+
+*House: our own drawing, made from the measured drawings of the Zane Grey House, Lackawaxen, Pennsylvania (HABS PA-5371), Historic American Buildings Survey, National Park Service; Anne Guerette, Scott Barber, Brian D. Bartholomew, Elizabeth F. Knowlan, delineators, 1988.*  
+*Residential building: plans exported from Autodesk's sample project Snowdon Towers.*
+
+> **Built with the SDK** — the SDK recorded every run with a language model in this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\3dsMaxAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).

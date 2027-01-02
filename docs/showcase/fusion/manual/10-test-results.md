@@ -14,6 +14,7 @@ We gave Kudos Agent for Fusion the drawings (DXF) of two parts and of one assemb
 
 - Claude Opus 5.6 built all three at the first run, and it is the model we recommend for this work.
 - Qwen4 35B-A3B passed none of them. We ran K1 once and K2 twice more with it, with changes to the add-in that were meant to help it: none of these runs passed.
+- Reference data measured with large drawings and designs, without a language model: [Reference: drawing and design size and processing time](#reference-drawing-and-design-size-and-processing-time).
 - Each task ran only once to three times, so this is not a success rate: the same message can end differently the next time. Always check the result before you use it.
 
 ## How we tested
@@ -118,7 +119,7 @@ stay where they are from the front.
 
 ![Assembly of 23 parts: the window of Fusion with the pane and the result of Qwen4 35B-A3B](images/test-k3-assembly-qwen4.png)
 
-> **Built with the SDK** — the SDK recorded every run of this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\FusionAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).
+> **Built with the SDK** — the SDK recorded every run with a language model in this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\FusionAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).
 
 ## Simulation reports compared with the screen
 
@@ -135,3 +136,47 @@ Three studies that Autodesk supplies already solved with Fusion's samples, and o
 
 - With a model: Claude Opus 5.6 read the fan's report for the [picture in chapter 5](05-asking.md#the-results-of-a-simulation-study). It took 25 seconds, cost $0.23, and every number in its answer is in the report. The report does not say where the largest values are or which faces are held, and the answer said so.
 - With a design that has no report, the script gives no numbers, even when reports of other designs lie in the same folder.
+
+## Reference: drawing and design size and processing time
+
+This section is reference material. It gives processing times and memory use, measured with drawings and designs of three sizes. The figures apply to the conditions below and are not guaranteed values.
+
+These are mainly the limits of Fusion's own processing. The add-in sets only one of them: one script may run for at most 2 minutes. How many seconds something takes also depends on how fast your PC is.
+
+### Conditions
+
+| Item | Condition |
+|---|---|
+| Method | The add-in's tools were run directly, without a language model. Every two seconds it was recorded whether Fusion answered. |
+| Operations | Part drawings (DXF) were read. One part was added to a design again and again: a heat sink from a STEP file of NIST, a solid with 89 faces. |
+| Date | January 2, 2027 |
+| Software | Development build of the add-in |
+| Environment | Virtual machine with 10 processor cores and 24 GB of memory |
+| Scope | The add-in and Fusion together. The times also depend on the speed of the PC and on the content of the drawing. |
+
+### Results
+
+|  | Small | Medium | Large |
+|---|---|---|---|
+| Drawing | one part, one sheet | one part, three sheets | 42 sheets in one file, 102,677 elements, 36 MB |
+| Reading the drawing | 0.7 s | 0.2 s | 6.2 s |
+| Adding heat sinks in one script | 1.5 s for 100 | 31.8 s for 1,600 | 76.9 s for 3,000 |
+| Listing the bodies | less than 0.1 s | 1.2 s | 9.6 s |
+| Saving a table of all bodies | 100 rows | 1,600 rows | 3,000 rows |
+| Longest time without an answer from Fusion | less than 2 s | 12.2 s | 27.2 s |
+| Most memory used, with a sample assembly open beside it | 6.6 GB | 13.6 GB | 19.8 GB |
+| Changes left by a script that ran out of time | none | none | none |
+| After the undo | no body left | no body left | no body left |
+
+### Notes
+
+- Fusion did not crash. The drawing files were unchanged.
+- The design of heat sinks is a measurement, not an example of a design: one real part was added repeatedly, to show how the time grows with the number of bodies. A design of many different parts may take longer; this was not measured.
+- 5,000 heat sinks in one script: the add-in stopped the script at its limit of 2 minutes and took everything back. Fusion did not answer for up to 55 seconds meanwhile. Several steps are recommended for such a number.
+- Progress window: while a script adds bodies, Fusion shows a progress window. **Cancel** there stops the script and takes its bodies back ([chapter 5](05-asking.md)). When all bodies are added, Fusion finishes them in one go and does not answer until that is done. The time for each body grows with the number of bodies in the design.
+- What the add-in cannot read in a drawing, it reports in the answer.
+- Drawings of many sheets: one sheet at a time is recommended where possible. The answer for the 42 sheets has more than 100,000 characters, which a language model has to read and which are charged.
+
+### Sources
+
+*Part drawings and the heat sink: National Institute of Standards and Technology (NIST), United States, public domain. The texts of the two single drawings were typed again, because the originals hold them as lines.*

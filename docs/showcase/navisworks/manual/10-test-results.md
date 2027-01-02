@@ -14,6 +14,7 @@ We gave Kudos Agent for Navisworks the IFC models of three buildings and asked f
 
 - Claude Opus 5.6 passed all three. N1 and N2 passed at the first run. N3 did not: the time for a question ran out before the file was saved. We corrected the add-in, and the second run passed.
 - Qwen4 35B-A3B passed N1 and N2, but not reliably. When we ran them once more on another development build, neither passed: one of the 18 search sets held 49 beams instead of 29, and the clash check found 15 of the 16 clashes. N3 did not pass in two runs.
+- Reference data measured with large models, without a language model: [Reference: model size and processing time](#reference-model-size-and-processing-time).
 - Each task ran only once to three times, so this is not a success rate: the same message can end differently the next time. Always check the result before you use it.
 
 ## How we tested
@@ -138,4 +139,39 @@ the room has.
 
 ![Kindergarten, viewpoints for the review: the window of Navisworks with the pane and the result of Qwen4 35B-A3B](images/test-n3-kindergarten-qwen4.png)
 
-> **Built with the SDK** — the SDK recorded every run of this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\NavisworksAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).
+## Reference: model size and processing time
+
+This section is reference material. It gives processing times and memory use, measured with models of three sizes. The figures apply to the conditions below and are not guaranteed values.
+
+### Conditions
+
+| Item | Condition |
+|---|---|
+| Method | The add-in's tools were run directly, without a language model. Every two seconds it was recorded whether Navisworks answered. |
+| Operations | The models are samples that come with Navisworks. They were searched, a clash test was run, and a table of every item was saved. |
+| Date | January 2, 2027. This is the repeat of a test of December 31, 2026, after the add-in was made faster. |
+| Software | Development build of the add-in |
+| Environment | Virtual machine with 10 processor cores and 24 GB of memory |
+| Scope | The add-in and Navisworks together. The times also depend on the speed of the PC and on the content of the model. |
+
+### Results
+
+|  | Small | Medium | Large |
+|---|---|---|---|
+| Model | enviro-dome, 11,411 items | architecture of a hospital, 53,763 items | architecture and structure of that hospital with seven more samples, 155,953 items |
+| Reading the facts about the model | 0.4 s | 0.7 s | 3.4 s |
+| Searching by name, first 500 rows | 0.4 s | 2.1 s | 8.0 s |
+| Clash test | 853 clashes | 3,696 clashes | 7,177 clashes in 14.5 s, 40,561 items against each other |
+| Saving a table of every item | 11,411 rows | 53,763 rows | 100,000 rows, the most a table can have |
+| Longest time without an answer from Navisworks | 10.1 s | 9.4 s | 22.6 s |
+| Most memory used | 1.0 GB | 1.2 GB | 1.2 GB |
+| Changes left by a script that ran out of time | none | none | none |
+
+### Notes
+
+- Navisworks did not crash with these models. Their files were unchanged.
+- Not tested: one more sample, `north.nwd` in the folder `Samples\bathcity`. It closes Navisworks 2027 when it is opened or appended. The add-in is not the cause: with the add-in removed, Navisworks closed as well, when the file was appended by hand on December 31, 2026, and when it was opened by hand on January 2, 2027. Autodesk lists an issue with opening this file as fixed in Navisworks 2026.3 (NW-63045, see [Fixes in Navisworks 2026.3](https://help.autodesk.com/cloudhelp/2026/ENU/Navisworks-Release-Notes/files/Navisworks_2026.3_fixes.htm)). On January 2, 2027, neither [Fixes in Navisworks 2027](https://help.autodesk.com/cloudhelp/2027/ENU/Navisworks-Release-Notes/files/Navisworks_2027_fixes.htm) nor [Known Issues in Navisworks 2027](https://help.autodesk.com/cloudhelp/2027/ENU/Navisworks-Release-Notes/files/Navisworks_2027_known_issues.htm) named it.
+- Very large models: Navisworks does not answer while the add-in goes through every item. With 156,000 items this took 6 seconds in a search by name, 10 seconds for counting the items of each type, and up to 23 seconds for a table of every item. A question about a part of the model is recommended, for example one level or one file.
+- Saved tables have up to 100,000 rows. A longer table is cut there, and its last row gives the full number.
+
+> **Built with the SDK** — the SDK recorded every run with a language model in this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\NavisworksAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).

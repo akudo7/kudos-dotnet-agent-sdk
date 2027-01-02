@@ -4,7 +4,7 @@
 
 Every conversation needs a license. Until one is installed, the pane's header says **No valid license**.
 
-![The pane without a license](images/license-none.png)
+![The header of the pane without a license](images/license-none.png)
 
 1. **No valid license** — no license is installed for this Windows user.
 2. The gear opens the settings, where you install the license.

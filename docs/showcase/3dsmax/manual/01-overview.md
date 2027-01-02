@@ -9,7 +9,9 @@ Kudos Agent adds a **Kudos Agent** menu to 3ds Max's main menu bar, before **Hel
 1. **Kudos Agent** in the **Kudos Agent** menu shows the pane; choosing it again hides it. A check mark says that the pane is open. Hiding the pane does not end the conversation.
 2. The pane — you ask here. The first time it opens it is docked on the right side, 540 pixels wide, and the viewports become narrower. You can dock it elsewhere or let it float: 3ds Max keeps the place you gave it, and opens the pane again at the next start if it was open when you closed 3ds Max.
 
-In the picture the agent was asked for a photorealistic picture of the building on a sunny day. It has made the street and the lawn around the building, and asks before it renders a small check picture. The request and the finished picture are in [Test Results](10-test-results.md#v1-picture-from-outside-by-day).
+In the picture the agent was asked for a photorealistic picture of the building on a sunny day. It has made the street and the lawn around the building, and asks before it renders a small check picture. The finished picture is below; the whole request is in [Test Results](10-test-results.md#v1-picture-from-outside-by-day).
+
+![The scene that came from Revit, and the picture that the agent made of it in this conversation](images/test-v1-day.png)
 
 ## Made for AEC
 
@@ -18,8 +20,6 @@ The bundled skills — what the agent knows about working in 3ds Max — are wri
 - building parts and whole buildings from a floor plan (DXF)
 - the materials of a model that comes from Revit
 - pictures of buildings: sun, sky, ground, lamps, camera and rendering
-
-![A model that came from Revit in the viewport of 3ds Max, and the picture that the agent made of it](images/test-v1-day.png)
 
 **Not covered:** animation, rigging, characters, particles, and assets for games or film. The agent can write a script for such work, but no bundled skill guides it there and we have not tested it. You can add a skill of your own ([Settings](07-settings.md#skills)).
 

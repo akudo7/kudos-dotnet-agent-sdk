@@ -111,7 +111,7 @@ The agent can turn a flat drawing — lines, texts and tables — into Civil 3D'
 - *A road.* An alignment, its design profile and a corridor, from the plan and its tables.
 - *Pipes.* A pipe network with its structures, from a drainage plan.
 
-We recommend Claude Opus 5.6 for this work ([Models](04-models.md#c-claude-or-another-vendors-model)); it needs a Pro or Unlimited license, or the evaluation license. In our tests it built all three test drawings — two at the first run, the storm drain at the second, after a correction of the add-in. The local model Qwen4 35B-A3B got none of them right. The [test results](10-test-results.md) show each drawing and what came out, with the time, the cost and the messages to copy.
+We recommend Claude Opus 5.6 for this work ([Models](04-models.md#c-claude-or-another-vendors-model)); it needs a Pro or Unlimited license, or the evaluation license. In our tests it built all four test drawings — three at the first run, the storm drain at the second, after a correction of the add-in. The local model Qwen4 35B-A3B got none of the three we gave it right. The [test results](10-test-results.md) show each drawing and what came out, with the time, the cost and the messages to copy.
 
 ![An access road in the window of Civil 3D with the pane of Kudos Agent; below it the site plan that was given, and the road at an angle](images/test-s2-access-road.png)
 

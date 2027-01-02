@@ -29,6 +29,16 @@ When the agent wants to run code inside Fusion, it stops and shows the code:
 
 Before the card of a later attempt, the add-in first rehearses the script inside a Fusion command that is always rolled back, so a script that would fail is caught before you are asked.
 
+### While a long script runs
+
+When a script runs longer than 3 seconds, Fusion's own progress window opens over the design. It says what the agent does, how long the script has run and how long it may run at most:
+
+![Fusion's progress window while the agent reads a large design](images/long-script.png)
+
+- Fusion goes on drawing, but takes no other clicks until the script has ended, so nothing is changed in the middle of it.
+- **Cancel** ends the script, and everything it made is taken back. The agent does not run it again; it asks how to go on.
+- One single step of Fusion that takes long, such as a large import, cannot be interrupted: the window stands still until that step is done.
+
 ## Answers as tables
 
 ![An answer with a table](images/answer-table.png)
@@ -137,8 +147,6 @@ The agent reads more than the design's bodies and parameters:
   ![The operations of a milling setup as a table](images/ask-manufacture.png)
 
 - *Linked components.* It tells which components come from another file, which version of it they use and whether a newer one exists.
-
-  ![The linked components of an assembly](images/ask-linked-components.png)
 
 - *Electronics.* In a schematic it lists the parts with their packages and values, and the nets that join them.
 - *Simulation.* Fusion's API does not give add-ins the loads, constraints or results of a simulation study, but the report that you save from Fusion does: see [The results of a simulation study](#the-results-of-a-simulation-study). Without a report the agent says so rather than guessing, and reports what the design itself shows — bodies, materials, volume.

@@ -14,6 +14,7 @@ We gave Kudos Agent for AutoCAD three floor plans and asked for a 3D model of ea
 
 - Claude Opus 5.6 built all three, and it is the model we recommend for this work. All three passed at the first run and again at the second. The table and the pictures show the second runs; the first took 3 to 5 minutes and cost $0.64, $0.80 and $1.07.
 - Qwen4 35B-A3B passed none of them, though it came close with P1.
+- Reference data measured with large drawings, without a language model: [Reference: drawing size and processing time](#reference-drawing-size-and-processing-time).
 - Each task ran only once to three times, so this is not a success rate: the same message can end differently the next time. Always check the result before you use it.
 
 ## How we tested
@@ -110,4 +111,45 @@ overhang, no parapet).
 
 *Qwen4 35B-A3B: not passed, 36 min.* Nothing is left. The upper floor was put 3.25 cm up instead of 3.25 m, everything was undone, and then the time ran out.
 
-> **Built with the SDK** — the SDK recorded every run of this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\AutoCADAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).
+## Reference: drawing size and processing time
+
+This section is reference material. It gives processing times and memory use, measured with drawings of three sizes. The figures apply to the conditions below and are not guaranteed values.
+
+### Conditions
+
+| Item | Condition |
+|---|---|
+| Method | The add-in's tools were run directly, without a language model. Every two seconds it was recorded whether AutoCAD answered. |
+| Operations | The walls, doors and windows were read, built as solids, compared with the drawing, then undone. |
+| Date | December 31, 2026. Repeated on January 1, 2027, after a change to the 3D picture that the agent takes of a drawing; reading and building gave the same results. The times for the picture are from the second day. The time without an answer and the memory are the higher value of the two days. |
+| Software | Development build of the add-in |
+| Environment | Virtual machine with 10 processor cores and 24 GB of memory |
+| Scope | The add-in and AutoCAD together. The times also depend on the speed of the PC and on the content of the drawing. |
+
+### Results
+
+|  | Small | Medium | Large |
+|---|---|---|---|
+| Drawing | old wooden house with four plans, elevations and sections, 4,333 elements | one floor of a residential building, 2,932 elements (8,331 with the blocks opened) | all seven plans of that building side by side, 21,403 elements (78,117 with the blocks opened), 28 MB |
+| Reading the doors and windows | 2.6 s | 5.6 s | 38.9 s |
+| Building the walls | 1.8 s<br>273.9 m, all of them | 1.5 s<br>422.0 m, all of them | 18.1 s<br>2,428.9 m, all of them |
+| Doors and windows open in the walls | 74 of 75 | 45 of 58 | 187 of 249 |
+| Saving a table of every element | 4,333 rows | 2,932 rows | 21,403 rows |
+| Taking a picture of the drawing in 3D | 1.6 s | 1.1 s | 6.4 s |
+| Longest time without an answer from AutoCAD | 9.0 s | 9.5 s | 17.0 s |
+| Most memory used | 2.2 GB | 3.4 GB | 2.8 GB |
+| Changes left by a script that ran out of time | none | none | none |
+| After the undo | no solid left | no solid left | no solid left |
+
+### Notes
+
+- AutoCAD did not crash. The drawing files were unchanged.
+- Drawings with very much text: the agent's 3D picture leaves the texts out, because AutoCAD does not answer for a long time while it draws them. The plan of a whole city with 200,517 elements took about 10 seconds this way. The texts stay in the drawing and on the screen.
+- "All of them" means all walls that the add-in read in the drawing. Where a wall still closes a door or a window, the add-in reports the places, up to eight, and the number of the others. These places need a check before the model is used.
+
+### Sources
+
+*House: our own drawing, made from the measured drawings of the Zane Grey House, Lackawaxen, Pennsylvania (HABS PA-5371), Historic American Buildings Survey, National Park Service; Anne Guerette, Scott Barber, Brian D. Bartholomew, Elizabeth F. Knowlan, delineators, 1988.*  
+*Residential building: plans exported from Autodesk's sample project Snowdon Towers.*
+
+> **Built with the SDK** — the SDK recorded every run with a language model in this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\AutoCADAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).

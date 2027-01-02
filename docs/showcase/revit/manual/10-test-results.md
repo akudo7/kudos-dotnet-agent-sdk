@@ -2,7 +2,7 @@
 
 [Manual](README.md) · Previous: [Troubleshooting](09-troubleshooting.md)
 
-We gave Kudos Agent for Revit three floor plans (DWG) and asked for a 3D model of each. This chapter shows what came out, with which model, and what it took in time and money. The messages we sent are printed in full, so you can copy one and change it for your own work.
+We gave Kudos Agent for Revit four drawings (DWG and DXF) and asked for a 3D model of each. This chapter shows what came out, with which model, and what it took in time and money. The messages we sent are printed in full, so you can copy one and change it for your own work.
 
 ## Results at a glance
 
@@ -11,17 +11,20 @@ We gave Kudos Agent for Revit three floor plans (DWG) and asked for a 3D model o
 | [P1: Clinic, one storey](#p1-clinic-one-storey) | Passed · 5 min · $1.01 | Not tested | Not passed · 7 min<br>Nothing was made |
 | [P2: House, two storeys](#p2-house-two-storeys) | Passed at the 2nd run · 6 min · $1.11 | Passed · 7 min · $1.47 | Not passed · 17 min<br>No building |
 | [P3: Kindergarten, two storeys](#p3-kindergarten-two-storeys) | Passed · 9 min · $1.67 | Not tested | Not passed · 11 min<br>Ground floor only |
+| [P4: Old house, four levels](#p4-old-house-four-levels) | Passed · 25 min · $6.15 | Not tested | Not tested |
 
-- Claude Opus 5.6 built all three, and it is the model we recommend for this work. P1 and P3 passed at the first run. P2 did not: the first run made nothing. We corrected the add-in, and the second run passed.
+- Claude Opus 5.6 built all four, and it is the model we recommend for this work. P1, P3 and P4 passed at the first run. P2 did not: the first run made nothing. We corrected the add-in, and the second run passed.
+- P4 is the hardest of the four: a real house with a basement, an attic and a roof of many parts, where most heights have to be read from the elevations and sections. It cost more than P1 to P3 together ($3.79).
 - Two models together were tried on P2 only. The house passed as well, but cost more than with Opus 5.6 alone. Haiku 5.5 built one wall on the wrong storey and Opus 5.6 helped; then it helped once more without need, because of a fault in the add-in that we have corrected since. We have not measured the cost again.
-- Qwen4 35B-A3B passed none of them. We ran P2 and P3 once more with it, with changes to the add-in that were meant to help it: neither passed.
+- Qwen4 35B-A3B passed none of P1 to P3. We ran P2 and P3 once more with it, with changes to the add-in that were meant to help it: neither passed.
+- Reference data measured with large drawings, without a language model: [Reference: drawing size and processing time](#reference-drawing-size-and-processing-time).
 - Each task ran only once to three times, so this is not a success rate: the same message can end differently the next time. Always check the result before you use it.
 
 ## How we tested
 
-- The drawings were made for this test. Each task is one message in a new chat. We approved the cards (in the run with two models, bypass mode was on) and did nothing by hand.
-- A program of ours, not the agent, measured the finished model against the sizes of the drawing: a wall wherever the drawing has one, openings where the doors and windows are, floors, roof, columns and heights, and no wall where the drawing has none. To pass, 85 % of the wall places, 80 % of the doors, windows and columns and 90 % of the floor and roof places had to be right, and heights within 5 cm. In the runs that passed, every place was right.
-- The tests ran from December 25 to 28, 2026, with development builds of the add-in. Where a fault of the add-in stopped a run and we corrected it, this chapter says so.
+- The drawings were made for this test, the one of P4 from the measured drawings of a real house. Each task is one message in a new chat. We approved the cards (in the run with two models, bypass mode was on) and did nothing by hand.
+- A program of ours, not the agent, measured the finished model against the sizes of the drawing: a wall wherever the drawing has one, openings where the doors and windows are, floors, roof, columns and heights, and no wall where the drawing has none. To pass, 85 % of the wall places, 80 % of the doors, windows and columns and 90 % of the floor and roof places had to be right, and heights within 5 cm. In the runs of P1 to P3 that passed, every place was right; for P4, this chapter says what was not. A height counts only where the drawing or the message gives one.
+- P1 to P3 ran from December 25 to 28, 2026, P4 on January 1, 2027, with development builds of the add-in. Where a fault of the add-in stopped a run and we corrected it, this chapter says so.
 - The time runs from sending the message to the end of the answer. The cost is calculated from the tokens used and Anthropic's prices in December 2026: for Opus 5.6, $4 per million input tokens and $20 per million output tokens, for Haiku 5.5 $0.10 and $0.50, with other prices for cached input. Prices change. Qwen4 ran on our own PC, so it has no price per token.
 
 | Setting | Claude Opus 5.6 | Opus 5.6 plans, Haiku 5.5 builds | Qwen4 35B-A3B |
@@ -113,4 +116,81 @@ overhang, no parapet).
 
 ![Kindergarten, two storeys: the window of Revit with the pane and the result of Qwen4 35B-A3B](images/test-p3-kindergarten-qwen4.png)
 
-> **Built with the SDK** — the SDK recorded every run of this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\RevitAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).
+## P4: Old house, four levels
+
+One sheet with four floor plans, four elevations and two sections of an old wooden house, in feet and inches. The message gives the heights of the floors; the others have to be read from the elevations and sections, and there is no roof plan. The message:
+
+```text
+The drawing is C:\Plans\p-house\house.dxf.
+Please build a 3D model of this whole house from the drawing I have open. It is an old wooden house in
+Lackawaxen, Pennsylvania, measured as it stood in 1988: the drawing has the basement, first floor, second
+floor and attic plans side by side, below them the four elevations, and below those the two sections. I need
+all four levels and the roof in one model, in the right place and at real size.
+
+Take the heights from the elevations and sections. The first floor is zero, the second floor is at 9'-8" and
+the attic floor at 18'-4"; the south part of the basement lies at 7'-8" below the first floor and the north
+part at 7'-2".
+
+Please include the stone basement walls with the slanting wall on the west side, the outside and inside walls
+of every floor, all doors and windows at the sizes and heights shown, the stairs from the basement up to the
+attic, the outside steps down to the basement on the west side, the two chimneys with their fireplaces, the
+open porch along the east front with its posts, railings and steps, and the screened porch at the back with
+the small room on top of it.
+
+The roof matters most to me. There is no roof plan, so work it out from the elevations, the sections and the
+dashed lines in the attic plan: the steep hip roof around the big chimney with its gables to the east and
+south, the lower roof over the north part, the dormers, the eaves standing out about a foot all around, and
+the low roofs over the back porch.
+
+Leave out the furniture, kitchen and bathroom fixtures, the downspouts and the ground. If something on the
+drawing does not agree or cannot be read from it, make a sensible choice and tell me at the end what you
+assumed.
+```
+
+*Claude Opus 5.6: passed, 25 min, $6.15.* All 60 windows and 53 doors are in their places, and so are the two chimneys, the stairs, both porches and the roof with its gables and four dormers. The walls of the first and the second floor are all there, 99 % of those in the basement and 96 % in the attic. Three things are not as drawn: one low wall in the attic is missing, the floor of the small room over the back porch is 4" too low, and in a small area where the south and the north roof meet, the roof is up to about 6' too high (4 % of the points we measured on the north roof).
+
+The answer lists what was assumed, such as the heights of six basement windows, which the drawing does not show, and asks to check one stair with little headroom. It also says that the stairs, railings, chimneys and most parts of the porches are fixed shapes, which cannot be edited with Revit's own stair and railing tools, and that Revit still shows minor warnings. Six scripts failed on the way and were written again; a failed script changes nothing. Revit did not crash, the drawing file was unchanged, and the longest time without an answer from Revit was 24 s.
+
+![Old house, four levels: the window of Revit with the pane and the result of Claude Opus 5.6, and the drawing that was given](images/test-p4-old-house.png)
+
+*The source of the drawing is named at the end of this chapter.*
+
+## Reference: drawing size and processing time
+
+This section is reference material. It gives processing times and memory use, measured with drawings of three sizes. The figures apply to the conditions below and are not guaranteed values.
+
+### Conditions
+
+| Item | Condition |
+|---|---|
+| Method | The add-in's tools were run directly, without a language model. Every two seconds it was recorded whether Revit answered. |
+| Operations | The drawing was linked to the model. Its walls were read and built, then undone. |
+| Date | December 31, 2026 |
+| Software | Development build of the add-in |
+| Environment | Virtual machine with 10 processor cores and 24 GB of memory |
+| Scope | The add-in and Revit together. The times also depend on the speed of the PC and on the content of the drawing. |
+
+### Results
+
+|  | Small | Medium | Large |
+|---|---|---|---|
+| Drawing | the old house of P4, an earlier version of the drawing with 4,165 elements | one floor of a residential building, 8,331 elements | all seven plans of that building side by side, 78,117 elements, 28 MB |
+| Reading the walls, doors and windows | 2.7 s<br>98 walls, 74 doors and windows | 6.5 s<br>149 walls, 50 doors and windows | 39 s<br>941 walls, 240 doors and windows |
+| Building the walls | 5.9 s | 2.8 s | 9 to 10 s for each storey, 765 walls on five storeys |
+| Longest time without an answer from Revit | 8.5 s | 8.4 s | 14.1 s |
+| Most memory used | 4.5 GB | 4.7 GB | 5.4 GB |
+| Changes left by a script that ran out of time | none | none | none |
+| After the undo | no wall left | no wall left | no wall left |
+
+### Notes
+
+- Revit did not crash. The drawing files were unchanged.
+- Buildings of several storeys: building them storey by storey is recommended. On December 31, 2026, one wall that Revit could not make cancelled the whole step, also for the roof plan. Since January 2, 2027, the add-in leaves such a wall out, reports its position and keeps the rest. With this version, all seven plans of the large drawing built in one step gave 936 of 941 walls. The five walls left out are shorter than half a metre.
+- Completeness: on the medium drawing, the walls that were read were compared with those of the original Revit model. 84 % of their length was found. The rest is drawn with one line only or not at all. The add-in reports such places, up to eight of each kind, and the number of the others.
+
+### Sources
+
+*Old house: our own drawing, made from the measured drawings of the Zane Grey House, Lackawaxen, Pennsylvania (HABS PA-5371), Historic American Buildings Survey, National Park Service; Anne Guerette, Scott Barber, Brian D. Bartholomew, Elizabeth F. Knowlan, delineators, 1988.*  
+*Residential building: plans exported from Autodesk's sample project Snowdon Towers.*
+
+> **Built with the SDK** — the SDK recorded every run with a language model in this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\RevitAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).

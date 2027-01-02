@@ -2,7 +2,7 @@
 
 [Manual](README.md) · Previous: [Troubleshooting](09-troubleshooting.md)
 
-We gave Kudos Agent for Inventor the drawings (DXF) of two parts and of one assembly and asked for 3D models with sizes that can be changed later. This chapter shows what came out, with which model, and what it took in time and money. The messages we sent are printed in full, so you can copy one and change it for your own work.
+We gave Kudos Agent for Inventor drawings (DXF) of parts and of an assembly, and the STEP files of an equipment box, and asked for 3D models with sizes that can be changed later. This chapter shows what came out, with which model, and what it took in time and money. The messages we sent are printed in full, so you can copy one and change it for your own work.
 
 ## Results at a glance
 
@@ -11,24 +11,26 @@ We gave Kudos Agent for Inventor the drawings (DXF) of two parts and of one asse
 | [K1: Gear reducer housing](#k1-gear-reducer-housing) | Passed · 11 min · $2.40 | Not tested | Not passed · 11 min<br>An open box |
 | [K2: Hydraulic manifold](#k2-hydraulic-manifold) | Passed · 5 min · $1.76 | Not tested | Not passed · 21 min<br>Nothing was made |
 | [K3: Assembly of 23 parts](#k3-assembly-of-23-parts) | Passed · 13 min · $3.45 | Not tested | Not passed · 21 min<br>Nothing was made |
+| [K4: Two parts and an equipment box](#k4-two-parts-and-an-equipment-box-six-messages-in-one-chat) | 5 of 6 requests right · 23 min · $5.68<br>One had no answer, a fault of the add-in, since corrected | Not tested | Not tested |
 
-- Claude Opus 5.6 built all three at the first run, and it is the model we recommend for this work.
-- Qwen4 35B-A3B passed none of them. We ran K2 once more with it, with changes to the add-in that were meant to help it: it did not pass either.
+- Claude Opus 5.6 built K1 to K3 at the first run and every part and the assembly of K4, and it is the model we recommend for this work.
+- Qwen4 35B-A3B passed none of the first three. We ran K2 once more with it, with changes to the add-in that were meant to help it: it did not pass either.
+- Reference data measured with large drawings and assemblies, without a language model: [Reference: drawing and assembly size and processing time](#reference-drawing-and-assembly-size-and-processing-time).
 - Each task ran only once to three times, so this is not a success rate: the same message can end differently the next time. Always check the result before you use it.
 
 ## How we tested
 
-- The drawings were made for this test. Each task is one message in a new chat. We approved the cards and did nothing by hand.
+- The drawings of K1 to K3 were made for this test; K4 uses published drawings and files. Each task is one message in a new chat; K4 is six messages in one chat. We approved the cards and did nothing by hand.
 - A program of ours, not the agent, measured the finished part against the sizes of the drawing: the outline (within 0.1 mm), the volume (within 1 %), the number, diameter, place and depth of every hole, and the shape at thousands of points. Then it changed each size named in the message, one at a time, and measured again. For the assembly it also checked that every part is there, in its place, and that no two parts overlap where the drawing does not show it.
 - For K2 and K3 our measuring program was wrong at first. We corrected it and measured the same result again.
-- The tests ran from December 25 to 27, 2026, with development builds of the add-in. Where a fault of the add-in stopped a run and we corrected it, this chapter says so.
+- K1 to K3 ran from December 25 to 27, 2026, and K4 on January 2, 2027, with development builds of the add-in. Where a fault of the add-in stopped a run and we corrected it, this chapter says so.
 - The time runs from sending the message to the end of the answer. The cost is calculated from the tokens used and Anthropic's prices in December 2026: for Opus 5.6, $4 per million input tokens and $20 per million output tokens, with other prices for cached input. Prices change. Qwen4 ran on our own PC, so it has no price per token.
 
 | Setting | Claude Opus 5.6 | Qwen4 35B-A3B |
 |---|---|---|
 | Where the model runs | Anthropic's API | a llama.cpp server on our own PC with two NVIDIA RTX 3090 (24 GB each), model file IQ4_XS |
 | Reasoning effort | Default (medium) | high |
-| Max tokens per answer | 16,000 | 32,000 |
+| Max tokens per answer | 16,000 in K1 to K3, 32,000 in K4 | 32,000 |
 | Time per question, plan step, plan | 5, 5 and 30 minutes | 20, 15 and 90 minutes |
 | Can look at pictures | yes | no |
 
@@ -118,6 +120,96 @@ stay where they are from the front.
 ![Assembly of 23 parts: the window of Inventor with the pane and the result of Claude Opus 5.6, and the drawing that was given](images/test-k3-assembly.png)
 
 *Qwen4 35B-A3B: not passed, 21 min.* Nothing was made: the 20 minutes for a question ran out before there was a plan.
+
+## K4: Two parts and an equipment box, six messages in one chat
+
+Real drawings and files instead of ones made for the test: the drawings of a spacer and of a heat sink in inches, and the STEP files of a small equipment box with a cover, a mounting plate and a module. We sent six messages one after the other in the same chat, as in a working session. Of the drawings, the picture shows one sheet of the heat sink only. The messages:
+
+1. The spacer
+
+```text
+The drawing is C:\Plans\k-box\905.dxf.
+Please make a 3D solid model of the shouldered spacer on this drawing (part 827-9999-905), in inches.
+The drawing gives only limits for the diameters: use the middle of each range. Make the R.005 MAX corner .005,
+and end the large bore with a normal 118 degree drill point.
+I want to change the length of the large body later, so make the .910 a parameter called BodyLength. When it
+changes, the shoulder end stays as it is and the large bore gets longer with the body.
+```
+
+2. The heat sink
+
+```text
+The drawing is C:\Plans\k-box\906.dxf.
+Next is the heat sink, part 827-9999-906, also in inches. Its drawing has three sheets side by side. Please
+model it as a separate solid part.
+Two sizes are missing on the drawing, so take them from here: the four round pins are .1875 in diameter with a
+half-round end, and the inside corner of the small L-shaped pad on the underside has a radius of .135.
+Where the drawing gives only limits, use the middle of the range. The two blind holes end in a normal 118
+degree drill point, and the four small holes in the feet go right through. Leave out the part marking.
+```
+
+3. The box as an assembly
+
+```text
+Now an assembly. The four STEP files of a small equipment box are in C:\Plans\k-box\step:
+nist_ftc_07_asme1_rd.stp is the box, nist_ftc_08_asme1_rc.stp the cover, nist_ftc_09_asme1_rd.stp the mounting
+plate and nist_ftc_10_asme1_rb.stp the module that goes on the plate. The module is in millimetres, the other
+three are in inches.
+Please put them together in a new assembly the way they were designed: the plate lies on the four raised pads
+inside the box, the module is screwed down flat on the plate, and the cover closes the box. The mating faces
+must sit flat on each other, all the screw holes must line up, and no part may run into another.
+The screw patterns also fit the other way round, so please watch the direction: the module sits at the end of
+the box away from the wall with the three large cable holes, with its open pocket over the big cut-out in the
+plate. The plate has the chamfered side of its corner holes facing up, and the big opening in the cover is
+right above the module.
+When it is together, give me a parts list with the length, width and height of each part in inches, and the
+outside size of the closed box.
+```
+
+4. A hole list
+
+```text
+For the shop I need a hole list of these four parts. For each part, please make a table with one line per hole
+size: diameter, how many, through or blind, the depth of the blind ones, and the diameter and depth of any
+counterbore. Only the round holes, no slots or cut-outs. Give the module in millimetres and the other three in
+inches.
+```
+
+5. Clearances
+
+```text
+Before we order the cables I need three clearances in the closed box, in inches to three decimals: from the
+highest point of the module up to the underside of the top panel of the cover, from the underside of the plate
+down to the floor of the box, and the smallest gap between the outer edge of the plate and the side walls of
+the box. Please also check whether any two of the parts run into each other.
+```
+
+6. A change
+
+```text
+One change to the spacer from the first drawing: the large body has to be 1.010 long instead of .910. The
+shoulder end, all diameters and the .075 from the shoulder to the step in the bore stay as they are. Leave the
+heat sink and the box alone. Tell me the new overall length, how deep the large bore is now, and by how much
+the volume has grown.
+```
+
+*Claude Opus 5.6: five of the six right, one without an answer, 23 min, $5.68 for all six.*
+
+| Message | Result |
+|---|---|
+| 1. Spacer | Right: all sizes, the volume and the parameter `BodyLength`. The first script failed, and the agent built the part again by itself |
+| 2. Heat sink | Right: 4.037 x 2.738 x 0.768 in, all 19 round faces and holes, all 39 flat faces, and the volume |
+| 3. Assembly | Right: the four parts are in their places, and the closed box measures 12.268 x 8.768 x 7.250 in. The answer names an overlap of 0.000001 in³ between the plate and the box, which comes from the shape of the parts themselves |
+| 4. Hole list | **No answer.** The agent had counted the holes, but the add-in stopped its answer by mistake |
+| 5. Clearances | Right: 5.025, 0.450 and 0.054 in, and the small overlap named again |
+| 6. Change | Right: 1.095 in overall, the large bore 0.935 in deep, 0.00173 in³ more volume. The other parts were not touched |
+
+- The hole list failed because of a fault of the add-in, not of the model: four tables with the same heading were taken for a model that repeats itself. We corrected this. The corrected add-in shows such an answer to its end; we checked that with a prepared answer and did not run the request with Claude again.
+- Inventor did not crash, and the six files we gave were unchanged. While the clearances were calculated, Inventor did not respond for about 40 seconds, twice. That is longer than the 30 seconds we aim for: the script compared the faces of the parts pair by pair, and the add-in ran it twice. We corrected both on January 2, 2027. The add-in now tells the model to measure the distance between two parts in one step, and such a script runs only once. Between two parts of Autodesk's jet engine sample with about 3,000 faces together, that step took 0.7 seconds. We did not run this request with Claude again.
+
+![Two parts and an equipment box: the box in Inventor, the pane with the answer of Claude Opus 5.6 about it, the drawing of the heat sink, and the finished heat sink and spacer](images/test-k4-box.png)
+
+*The sources of the drawings and files are named at the end of this chapter.*
 
 ## Stress analysis compared with hand calculations
 
@@ -265,4 +357,44 @@ In the picture, bypass mode is on: the button on the left says **Bypass permissi
 - The force only sets the flaps and levers in motion. The agent wrote that the gas pressure is not included and that no drive should be chosen from this number.
 - An earlier development version of the add-in, asked the same question, began to delete parts from its copy, and we stopped it. The agent is now told to keep the whole assembly.
 
-> **Built with the SDK** — the SDK recorded every run of this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\InventorAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).
+## Reference: drawing and assembly size and processing time
+
+This section is reference material. It gives processing times and memory use, measured with drawings and assemblies of three sizes. The figures apply to the conditions below and are not guaranteed values.
+
+### Conditions
+
+| Item | Condition |
+|---|---|
+| Method | The add-in's tools were run directly, without a language model. Every two seconds it was recorded whether Inventor answered. |
+| Operations | Part drawings (DXF) were read. One part was placed in an assembly again and again: the heat sink of K4, from NIST's STEP file, a solid with 89 faces. |
+| Date | January 2, 2027 |
+| Software | Development build of the add-in |
+| Environment | Virtual machine with 10 processor cores and 24 GB of memory |
+| Scope | The add-in and Inventor together. The times also depend on the speed of the PC and on the content of the drawing. |
+
+### Results
+
+|  | Small | Medium | Large |
+|---|---|---|---|
+| Drawing | one part, one sheet | one part, three sheets | 42 sheets in one file, 102,677 elements, 36 MB |
+| Reading the drawing | 0.5 s | 0.2 s | 7.0 s |
+| Placing heat sinks in an assembly | 1.5 s for 100 | 12.0 s for 1,600 | 67.7 s for 5,000 |
+| Listing the parts | less than 0.1 s | less than 0.1 s | 0.3 s |
+| Saving a table of all parts | 100 rows | 1,600 rows | 5,000 rows |
+| Longest time without an answer from Inventor | 8.7 s | 9.8 s | 9.3 s |
+| Most memory used | 2.9 GB | 3.1 GB | 3.6 GB |
+| Changes left by a script that ran out of time | none | none | none |
+| After the undo | no part left | no part left | no part left |
+
+### Notes
+
+- Inventor did not crash. The drawing files were unchanged.
+- The assembly of heat sinks is a measurement, not an example of a design: one real part was placed repeatedly, to show how the time grows with the number of parts. An assembly of many different parts may take longer; this was not measured.
+- What the add-in cannot read, it reports in the answer: no dimension to take the scale from, a view with too many lines to follow its outline, and the number of small symbols left out.
+- Drawings of many sheets: one sheet at a time is recommended where possible. The answer for the 42 sheets has more than 100,000 characters, which a language model has to read and which are charged.
+
+### Sources
+
+*Part drawings, the heat sink, and the drawings and STEP files of K4: National Institute of Standards and Technology (NIST), United States, public domain. The texts of the two single drawings were typed again, because the originals hold them as lines; K4 uses the same two drawings.*
+
+> **Built with the SDK** — the SDK recorded every run with a language model in this chapter: the messages, the scripts and what they returned. It does the same with your conversations, in the session folder under `%LocalAppData%\Kudos\InventorAgent`. See [Sessions — Rollout recording](../../../SESSIONS.md#rollout-recording).

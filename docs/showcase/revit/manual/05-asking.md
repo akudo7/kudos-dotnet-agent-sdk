@@ -111,7 +111,7 @@ The underside of the roof should be at 3000 mm, not 3300 mm.
 
 The agent can read a floor plan in a DWG file and build it: walls as thick as they are drawn, doors and windows in their places, floors and a roof.
 
-We recommend Claude Opus 5.6 for this work ([Models](04-models.md#c-claude-or-another-vendors-model)); it needs a Pro or Unlimited license, or the evaluation license. In our tests it built all three test drawings — two at the first run, the two-storey house below at the second, after a correction of the add-in. The local model Qwen4 35B-A3B got none of them right. The [test results](10-test-results.md) show each drawing and what came out, with the time, the cost and the messages to copy.
+We recommend Claude Opus 5.6 for this work ([Models](04-models.md#c-claude-or-another-vendors-model)); it needs a Pro or Unlimited license, or the evaluation license. In our tests it built all four test drawings — three at the first run, the two-storey house below at the second, after a correction of the add-in. The local model Qwen4 35B-A3B got none of the three we gave it right. The [test results](10-test-results.md) show each drawing and what came out, with the time, the cost and the messages to copy.
 
 ![A two-storey house in the window of Revit with the pane of Kudos Agent; below it the drawing that was given, the building, and the building without its roof](images/test-p2-house.png)
 
